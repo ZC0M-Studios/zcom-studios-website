@@ -103,11 +103,17 @@ try {
 }
 ?>
 
-    <!-- Tools -->
-    <url>
-        <loc><?php echo $site_url; ?>/tools/json-formatter.php</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
+    <!-- Tools (driven by data/tools.json) -->
+<?php
+require_once __DIR__ . '/includes/tool_helper.php';
+
+foreach (zcom_get_tools() as $tool) {
+    echo "    <url>\n";
+    echo "        <loc>{$site_url}" . htmlspecialchars($tool['url'], ENT_XML1) . "</loc>\n";
+    echo "        <changefreq>monthly</changefreq>\n";
+    echo "        <priority>0.7</priority>\n";
+    echo "    </url>\n";
+}
+?>
 </urlset>
 

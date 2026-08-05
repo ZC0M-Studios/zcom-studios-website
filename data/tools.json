@@ -1,0 +1,155 @@
+[
+    {
+        "name": "JSON Formatter",
+        "slug": "json-formatter",
+        "description": "Format, validate, minify and beautify JSON data with instant error reporting",
+        "category": "Data",
+        "icon": "{ }",
+        "url": "/tools/json-formatter.php",
+        "keywords": "json beautify validate minify parse"
+    },
+    {
+        "name": "CSV / JSON Converter",
+        "slug": "csv-json-converter",
+        "description": "Convert CSV to JSON and back with proper quoted-field parsing, type inference and SQL export",
+        "category": "Data",
+        "icon": "≡",
+        "url": "/tools/csv-json-converter.php",
+        "keywords": "csv json tsv spreadsheet excel sql convert"
+    },
+    {
+        "name": "Base64 Encoder",
+        "slug": "base64-encoder",
+        "description": "UTF-8 safe Base64 and Base64URL encoding, plus file to data URI conversion",
+        "category": "Encoding",
+        "icon": "64",
+        "url": "/tools/base64-encoder.php",
+        "keywords": "base64 encode decode data uri file"
+    },
+    {
+        "name": "URL Encoder",
+        "slug": "url-encoder",
+        "description": "Percent-encode and decode URLs, with a full component and query parameter breakdown",
+        "category": "Encoding",
+        "icon": "%",
+        "url": "/tools/url-encoder.php",
+        "keywords": "url encode decode percent query string parse uri"
+    },
+    {
+        "name": "JWT Decoder",
+        "slug": "jwt-decoder",
+        "description": "Decode JSON Web Tokens, read expiry claims in human time and verify HMAC signatures",
+        "category": "Security",
+        "icon": "•••",
+        "url": "/tools/jwt-decoder.php",
+        "keywords": "jwt json web token decode verify auth bearer"
+    },
+    {
+        "name": "Hash Generator",
+        "slug": "hash-generator",
+        "description": "MD5, SHA-1, SHA-256/384/512, CRC32 and HMAC for text or files, computed locally",
+        "category": "Security",
+        "icon": "#",
+        "url": "/tools/hash-generator.php",
+        "keywords": "hash md5 sha256 sha512 checksum hmac crc32 file"
+    },
+    {
+        "name": "UUID Generator",
+        "slug": "uuid-generator",
+        "description": "Bulk generate UUID v4, time-sortable v7, ULIDs and NanoIDs, plus a UUID inspector",
+        "category": "Generators",
+        "icon": "ID",
+        "url": "/tools/uuid-generator.php",
+        "keywords": "uuid guid ulid nanoid identifier random generate bulk"
+    },
+    {
+        "name": "Meta Tag Generator",
+        "slug": "meta-tag-generator",
+        "description": "Build SEO, Open Graph and Twitter Card markup with live search and social previews",
+        "category": "Generators",
+        "icon": "‹›",
+        "url": "/tools/meta-tag-generator.php",
+        "keywords": "meta tags seo open graph twitter card json-ld serp preview"
+    },
+    {
+        "name": "Regex Tester",
+        "slug": "regex-tester",
+        "description": "Live match highlighting, capture group tables and replace preview with timeout protection",
+        "category": "Testing",
+        "icon": ".*",
+        "url": "/tools/regex-tester.php",
+        "keywords": "regex regular expression test match replace capture groups"
+    },
+    {
+        "name": "Diff Checker",
+        "slug": "diff-checker",
+        "description": "Compare two texts with line and word level highlighting and unified diff export",
+        "category": "Testing",
+        "icon": "±",
+        "url": "/tools/diff-checker.php",
+        "keywords": "diff compare text code difference merge patch unified"
+    },
+    {
+        "name": ".htaccess Tester",
+        "slug": "htaccess-tester",
+        "description": "Trace which mod_rewrite rule fires for a URL and see the final rewritten path",
+        "category": "Testing",
+        "icon": "⇄",
+        "url": "/tools/htaccess-tester.php",
+        "keywords": "htaccess apache mod_rewrite rewriterule redirect 301 trace"
+    },
+    {
+        "name": "Cron Parser",
+        "slug": "cron-parser",
+        "description": "Translate any crontab expression into plain English and preview the next ten run times",
+        "category": "Time",
+        "icon": "⏱",
+        "url": "/tools/cron-parser.php",
+        "keywords": "cron crontab schedule expression parser next run job"
+    },
+    {
+        "name": "Timestamp Converter",
+        "slug": "timestamp-converter",
+        "description": "Convert Unix epoch to human dates and back across any timezone, with a live clock",
+        "category": "Time",
+        "icon": "⧗",
+        "url": "/tools/timestamp-converter.php",
+        "keywords": "unix timestamp epoch date time convert iso 8601 timezone"
+    },
+    {
+        "name": "Color Converter",
+        "slug": "color-converter",
+        "description": "HEX, RGB, HSL, HSV, CMYK and OKLCH conversion with WCAG contrast grading and palettes",
+        "category": "Design",
+        "icon": "◉",
+        "url": "/tools/color-converter.php",
+        "keywords": "color hex rgb hsl oklch contrast wcag accessibility palette"
+    },
+    {
+        "name": "Image Compressor",
+        "slug": "image-compressor",
+        "description": "Compress, resize and convert images to WebP or JPEG entirely in your browser",
+        "category": "Design",
+        "icon": "▣",
+        "url": "/tools/image-compressor.php",
+        "keywords": "image compress resize webp jpeg png optimize photo"
+    },
+    {
+        "name": "Markdown Previewer",
+        "slug": "markdown-previewer",
+        "description": "Write Markdown with live split preview and export clean HTML, tables and task lists included",
+        "category": "Text",
+        "icon": "M↓",
+        "url": "/tools/markdown-previewer.php",
+        "keywords": "markdown md preview editor html readme convert"
+    },
+    {
+        "name": "Word Counter",
+        "slug": "word-counter",
+        "description": "Live word, character and readability stats plus keyword density analysis",
+        "category": "Text",
+        "icon": "Aa",
+        "url": "/tools/word-counter.php",
+        "keywords": "word count character counter reading time readability seo density"
+    }
+]
