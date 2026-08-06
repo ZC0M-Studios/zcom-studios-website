@@ -20,6 +20,25 @@ if ($item['kind'] === 'folder' && !empty($item['meta']['thumbnail'])) {
     if (is_file($item['path'] . '/' . $rel)) $pageImage = '/' . $item['webdir'] . '/' . $rel;
 }
 
+/* Markdown items: optional "image:" (alias "header:") front-matter key.
+   A bare filename resolves to the conventional per-post asset folder
+   content/<type>/img/<slug>/; a leading slash means a site-root path.
+   Only used when the file actually exists — becomes the article banner
+   and the social share image. */
+$banner = null;
+if ($item['kind'] === 'markdown') {
+    $fmImage = $item['meta']['image'] ?? $item['meta']['header'] ?? null;
+    if (is_string($fmImage) && $fmImage !== '' && strpos($fmImage, '..') === false) {
+        $rel = $fmImage[0] === '/'
+            ? ltrim($fmImage, '/')
+            : 'content/' . $type . '/img/' . $item['slug'] . '/' . $fmImage;
+        if (is_file(__DIR__ . '/' . $rel)) {
+            $banner = '/' . $rel;
+            $pageImage = $banner;
+        }
+    }
+}
+
 /* Pre-render markdown so the outline, TOC, and reading time are available
    before the page header prints. */
 $html = null; $tocHeadings = []; $mins = null;
@@ -81,6 +100,9 @@ include __DIR__ . '/inc/header.php';
     </header>
 
     <?php if ($item['kind'] === 'markdown'): ?>
+        <?php if ($banner): ?>
+            <img class="zl-article-banner" src="<?= e($banner) ?>" alt="<?= e($item['title']) ?>">
+        <?php endif; ?>
         <?php if (count($tocHeadings) >= 3): ?>
         <nav class="zl-toc" aria-label="Table of contents">
             <p class="zl-eyebrow">INDEX.</p>

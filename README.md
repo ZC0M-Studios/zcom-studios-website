@@ -19,11 +19,33 @@ title: My Post Title
 date: 2026-06-10
 tags: [php, seo]
 excerpt: Optional. Auto-generated from the body if omitted.
+image: header.png
 draft: false
 ---
 
 Markdown body here.
 ```
+
+`image:` (alias `header:`) is optional. A bare filename resolves to the post's
+asset folder `content/<type>/img/<post-slug>/` — so the example above loads
+`content/blog/img/my-post-title/header.png` (folder named exactly after the
+`.md` filename). A value starting with `/` is used as a site-root path instead.
+When the file exists it renders as the article banner AND becomes the page's
+social share image (og:image / Twitter card / Article JSON-LD); when it doesn't,
+the page silently falls back to the site logo.
+
+### Where images live
+
+- **Belongs to a post** (headers, in-body screenshots) →
+  `content/<type>/img/<post-slug>/`, referenced in markdown as
+  `![Alt text](/content/blog/img/<post-slug>/pic.png)`.
+- **Belongs to the site or a standalone page** (about, testimonials, chrome) →
+  `img/<section>/` (like the existing `img/logo/` and `img/bg/`).
+- **Folder items** (themes, utilities, portfolio, clients) → inside their own
+  item folder, as always.
+
+Compress images before committing (the image-compressor utility works well);
+keep headers ≤ ~1600px wide.
 
 **Portfolio project / Web utility** — drop a whole folder into
 `content/portfolio/` or `content/utilities/` containing your project files
