@@ -1,0 +1,10 @@
+{
+  "title": "Hash Generator - MD5, SHA-1, SHA-256, SHA-512",
+  "date": "2026-08-06",
+  "description": "Compute MD5, SHA-1, SHA-256/384/512, CRC32 and HMAC digests for text or files directly in your browser — nothing is uploaded.",
+  "body": "Type or paste text to watch CRC32, MD5 and the full SHA family update live, or drop a file to compute its checksums and compare the result against a published hash for an instant match/no-match verdict. SHA digests use the browser's SubtleCrypto API; MD5 and CRC32 are computed in pure JavaScript.\n\nAn HMAC section signs the input text with a shared secret using HMAC-SHA1/256/384/512, useful for webhook verification. Everything is computed locally, so files and secrets never leave your machine.",
+  "category": "Security",
+  "tags": ["utilities", "dev-tools", "hash", "checksum", "hmac"],
+  "thumbnail": "thumb.svg",
+  "entry": "tool.html"
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Regex Tester & Debugger",
+  "date": "2026-08-06",
+  "description": "Test regular expressions with live match highlighting, capture group tables, replace preview and a built-in cheat sheet — matching runs in a Web Worker with backtracking timeout protection, 100% client-side.",
+  "body": "Type a pattern and flags and matches highlight live in your test string, with every match, its index and its capture groups (numbered or named) laid out in a table. A replace preview shows exactly what String.replace() would produce, and a two-column cheat sheet covers classes, anchors, quantifiers, groups, lookarounds and backreferences.\n\nMatching uses the real JavaScript regex engine inside a Web Worker with a hard 2-second time limit, so catastrophically backtracking patterns like (a+)+$ abort cleanly instead of freezing the tab. Nothing you test ever leaves your browser.",
+  "category": "Testing",
+  "tags": ["utilities", "dev-tools", "regex", "capture-groups", "testing"],
+  "thumbnail": "thumb.svg",
+  "entry": "tool.html"
+}

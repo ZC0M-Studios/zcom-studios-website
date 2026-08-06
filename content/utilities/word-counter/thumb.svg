@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+<rect width="320" height="180" fill="#000810"/>
+<rect x="10" y="10" width="300" height="160" fill="none" stroke="#4a9ead" stroke-width="1" opacity="0.5"/>
+<g font-family="monospace" font-size="9" fill="#4a9ead" opacity="0.55">
+<text x="24" y="32">1,024 WORDS</text>
+<text x="24" y="46">5,891 CHARS / 42 SENTENCES</text>
+</g>
+<g fill="#4a9ead" opacity="0.4">
+<rect x="220" y="150" width="14" height="10"/>
+<rect x="238" y="144" width="14" height="16"/>
+<rect x="256" y="138" width="14" height="22"/>
+<rect x="274" y="132" width="14" height="28"/>
+</g>
+<text x="160" y="92" text-anchor="middle" fill="#4a9ead" font-family="monospace" font-size="20">WORD COUNTER</text>
+<text x="160" y="116" text-anchor="middle" fill="#7090a8" font-family="monospace" font-size="11">TEXT — CLIENT-SIDE</text>
+</svg>

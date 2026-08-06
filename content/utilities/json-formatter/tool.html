@@ -4,103 +4,66 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JSON Formatter &amp; Validator — ZCOM Studios</title>
-<meta name="description" content="Format, validate and minify JSON in your browser with precise error locations, key sorting and one-click copy. 100% client-side — your data is never uploaded.">
+<meta name="description" content="Free online JSON formatter and validator. Beautify, minify, and validate JSON data instantly in your browser. No data is sent to any server.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tool-shell.css">
+<link rel="stylesheet" href="/css/style-tools.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JSON Formatter & Validator","description":"Free online JSON formatter and validator. Beautify, minify, and validate JSON data instantly in your browser. No data is sent to any server.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"ZCOM Studios","url":"https://zcomstudios.com"}}
+</script>
 <style>
-:root{
-  --bg:#000810; --panel:#0a1018; --panel2:#0d1520; --border:#2a4050;
-  --text:#c8d8e8; --dim:#5a7080; --accent:#4a9ead; --accent-glow:rgba(74,158,173,.35);
-  --green:#5ad88a; --red:#e05a6a; --amber:#e0b05a;
+.tool-container {
+    max-width: 1200px;
+    margin: 0 auto;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{font-size:16px;-webkit-font-smoothing:antialiased}
-body{
-  font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.55;color:var(--text);
-  min-height:100vh;
-  background:radial-gradient(ellipse at 20% 20%,rgba(58,96,128,.08) 0%,transparent 50%),
-             radial-gradient(ellipse at 80% 80%,rgba(74,158,173,.05) 0%,transparent 50%),var(--bg);
+.json-textarea {
+    width: 100%;
+    min-height: 300px;
+    font-family: 'Courier New', monospace;
+    background: rgba(15, 20, 40, 0.9);
+    border: 1px solid #64b5f6;
+    color: #e0e0e0;
+    padding: 1rem;
+    border-radius: 8px;
+    resize: vertical;
 }
-body::after{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;
-  background-image:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,8,16,.15) 3px,rgba(0,8,16,.15) 6px);
-  opacity:.35;
+.json-output {
+    background: rgba(15, 20, 40, 0.9);
+    border: 1px solid #64b5f6;
+    padding: 1rem;
+    border-radius: 8px;
+    min-height: 300px;
+    overflow-x: auto;
 }
-.topbar{
-  background:var(--panel);border-bottom:1px solid var(--border);
-  padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  font-family:"Share Tech Mono",monospace;
+.json-output pre {
+    margin: 0;
+    color: #e0e0e0;
+    font-family: 'Courier New', monospace;
 }
-.topbar a{color:var(--accent);text-decoration:none}
-.topbar a:hover{text-shadow:0 0 8px var(--accent-glow)}
-.crumb{color:var(--dim);letter-spacing:.08em}
-.crumb b{color:var(--text);font-weight:400}
-.badge{border:1px solid var(--accent);color:var(--accent);padding:2px 10px;font-size:11px;letter-spacing:.12em;box-shadow:0 0 10px rgba(74,158,173,.15) inset}
-.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
-.panel{border:1px solid var(--border);background:var(--panel);margin-bottom:22px}
-.panel-head{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
-  border-bottom:1px solid var(--border);background:var(--panel2);padding:8px 14px;
-  font-family:"Share Tech Mono",monospace;letter-spacing:.12em;font-size:12px;
+.error-message {
+    color: #f44336;
+    padding: 1rem;
+    background: rgba(244, 67, 54, 0.1);
+    border: 1px solid #f44336;
+    border-radius: 4px;
+    margin-top: 1rem;
 }
-.panel-head .t{color:var(--accent)}
-.panel-head .s{color:var(--dim);font-size:11px}
-h1{font-family:"Share Tech Mono",monospace;font-size:20px;letter-spacing:.1em;margin-bottom:6px}
-.lede{color:var(--dim)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:820px){.cols{grid-template-columns:1fr}}
-label{display:block;color:var(--dim);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
-textarea{
-  width:100%;background:#050d16;border:1px solid var(--border);color:var(--text);
-  font-family:inherit;font-size:12.5px;padding:10px;outline:none;resize:vertical;border-radius:0;
-  min-height:320px;white-space:pre;overflow:auto;
+.success-message {
+    color: #4caf50;
+    padding: 1rem;
+    background: rgba(76, 175, 80, 0.1);
+    border: 1px solid #4caf50;
+    border-radius: 4px;
+    margin-top: 1rem;
 }
-textarea:focus{border-color:var(--accent);box-shadow:0 0 8px rgba(74,158,173,.2)}
-pre{
-  background:#050d16;border:1px solid var(--border);color:var(--text);
-  font-family:inherit;font-size:12.5px;padding:10px;min-height:320px;max-height:560px;overflow:auto;
-  white-space:pre;
+.tool-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
 }
-.jk{color:var(--accent)} .js{color:var(--green)} .jn{color:var(--amber)} .jb{color:var(--red)}
-.toolrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 0}
-.btn{
-  display:inline-block;background:transparent;border:1px solid var(--accent);color:var(--accent);
-  font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.15em;padding:8px 16px;cursor:pointer;
-  transition:all .15s;border-radius:0;
-}
-.btn:hover{background:rgba(74,158,173,.12);box-shadow:0 0 12px rgba(74,158,173,.25)}
-.btn.small{padding:4px 12px;font-size:11px}
-.chk{display:flex;align-items:center;gap:7px;color:var(--dim);font-size:12px;cursor:pointer;user-select:none}
-.chk input{accent-color:var(--accent)}
-select{
-  background:#050d16;border:1px solid var(--border);color:var(--text);
-  font-family:inherit;font-size:12px;padding:7px 10px;outline:none;appearance:none;cursor:pointer;border-radius:0;
-}
-.status{
-  font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.1em;padding:8px 12px;margin-top:12px;
-  border:1px solid var(--border);display:none;
-}
-.status.ok{display:block;color:var(--green);border-color:rgba(90,216,138,.4);background:rgba(90,216,138,.05)}
-.status.bad{display:block;color:var(--red);border-color:rgba(224,90,106,.4);background:rgba(224,90,106,.05)}
-.panel-body{padding:16px 14px}
-.copied-toast{
-  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:10000;
-  background:var(--panel2);border:1px solid var(--accent);color:var(--accent);
-  font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.15em;padding:8px 20px;
-  opacity:0;transition:opacity .2s;pointer-events:none;
-}
-.copied-toast.show{opacity:1}
-.prose h2{font-family:"Share Tech Mono",monospace;font-size:15px;color:var(--accent);letter-spacing:.1em;margin:18px 0 8px}
-.prose h2:first-child{margin-top:0}
-.prose p{margin-bottom:10px}
-.prose code{background:#050d16;border:1px solid var(--border);padding:1px 5px;font-size:12px}
-.footer{
-  border-top:1px solid var(--border);margin-top:8px;padding:18px 20px;display:flex;gap:18px;flex-wrap:wrap;
-  font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.1em;
-}
-.footer a{color:var(--accent);text-decoration:none}
-.footer a:hover{text-shadow:0 0 8px var(--accent-glow)}
 </style>
 </head>
 <body>
@@ -110,162 +73,154 @@ select{
   <span class="badge">100% CLIENT-SIDE</span>
 </div>
 
-<div class="wrap">
-  <div style="margin-bottom:14px">
-    <h1>JSON FORMATTER &amp; VALIDATOR</h1>
-    <p class="lede">Pretty-print, validate, minify. Errors located to line &amp; column. Nothing leaves your browser.</p>
-  </div>
+<main class="tool-container">
+    <section class="text-center mb-5">
+        <h1 class="page-title">JSON FORMATTER & VALIDATOR</h1>
+        <p class="lead text-muted">Format, validate, and beautify JSON data instantly</p>
+    </section>
 
-  <div class="panel">
-    <div class="panel-head"><span class="t">JSON.INPUT</span><span class="s"><button class="btn small" id="btnSample" type="button">LOAD SAMPLE</button> <button class="btn small" id="btnClear" type="button">CLEAR</button></span></div>
-    <div class="panel-body">
-      <div class="cols">
-        <div>
-          <label for="jIn">Input</label>
-          <textarea id="jIn" spellcheck="false" placeholder='{"paste":"your JSON here"}'></textarea>
+    <section>
+        <h2 class="section-title mb-3">INPUT JSON</h2>
+        <textarea id="jsonInput" class="json-textarea" placeholder='Paste your JSON here... e.g., {"name":"John","age":30}'></textarea>
+
+        <div class="tool-actions">
+            <button onclick="formatJSON()" class="btn-scifi-primary">FORMAT JSON</button>
+            <button onclick="minifyJSON()" class="btn-scifi">MINIFY</button>
+            <button onclick="validateJSON()" class="btn-scifi">VALIDATE</button>
+            <button onclick="copyOutput()" class="btn-scifi">COPY OUTPUT</button>
+            <button onclick="clearAll()" class="btn-scifi-danger">CLEAR</button>
         </div>
-        <div>
-          <label>Output</label>
-          <pre id="jOut"></pre>
+
+        <div id="message"></div>
+
+        <h2 class="section-title mb-3 mt-4">OUTPUT</h2>
+        <div id="jsonOutput" class="json-output">
+            <pre id="outputPre">Formatted JSON will appear here...</pre>
         </div>
-      </div>
-      <div class="toolrow">
-        <button class="btn" id="btnFormat" type="button">FORMAT</button>
-        <button class="btn" id="btnMinify" type="button">MINIFY</button>
-        <button class="btn" id="btnCopy" type="button">COPY OUTPUT</button>
-        <select id="indent">
-          <option value="2">INDENT: 2 SPACES</option>
-          <option value="4">INDENT: 4 SPACES</option>
-          <option value="tab">INDENT: TABS</option>
-        </select>
-        <label class="chk"><input type="checkbox" id="sortKeys"> sort keys A→Z</label>
-        <label class="chk"><input type="checkbox" id="autoFmt" checked> format as I type</label>
-      </div>
-      <div class="status" id="status"></div>
-    </div>
-  </div>
+    </section>
 
-  <div class="panel">
-    <div class="panel-head"><span class="t">ABOUT.THIS.TOOL</span><span class="s">REFERENCE</span></div>
-    <div class="panel-body prose">
-      <h2>Validate and locate errors precisely</h2>
-      <p>Malformed JSON usually fails with an unhelpful message deep inside whatever app tried to parse it. This tool validates as you type and converts the parser's character offset into a <strong>line and column number</strong>, with a caret preview of the offending spot &mdash; so a missing comma on line 214 takes seconds to find instead of minutes. Common culprits: trailing commas (illegal in JSON), single quotes instead of double, unquoted keys, and comments (JSON has none &mdash; that's JSON5/JSONC).</p>
-      <h2>Format, minify, sort</h2>
-      <p><strong>FORMAT</strong> pretty-prints with your chosen indentation (2 spaces, 4 spaces, or tabs). <strong>MINIFY</strong> strips all insignificant whitespace &mdash; typically 20&ndash;40% smaller, useful for payload limits and config embedding. <strong>Sort keys</strong> alphabetizes every object recursively, which gives you <em>stable, diff-friendly</em> output: two JSON documents with the same data but different key order become byte-identical, so version-control diffs show only real changes. Pair it with our <a href="/item.php?type=utilities&amp;slug=diff-checker" style="color:var(--accent)">diff checker</a> for comparing API responses.</p>
-      <h2>Privacy</h2>
-      <p>Parsing and formatting use your browser's native <code>JSON</code> object, locally. Nothing is uploaded, logged or stored &mdash; safe for API responses, database dumps and anything else you shouldn't paste into a random website.</p>
-    </div>
-  </div>
+    <section class="my-5">
+        <h2 class="section-title mb-3">HOW TO USE</h2>
+        <ul class="feature-list">
+            <li>Paste your JSON data into the input textarea</li>
+            <li>Click "FORMAT JSON" to beautify and indent your JSON</li>
+            <li>Click "MINIFY" to compress JSON into a single line</li>
+            <li>Click "VALIDATE" to check if your JSON is valid</li>
+            <li>Click "COPY OUTPUT" to copy the formatted result</li>
+        </ul>
+    </section>
 
-  <div class="footer">
+    <section class="my-5">
+        <h2 class="section-title mb-3">BENEFITS</h2>
+        <p>This tool helps developers quickly format and validate JSON data without needing external services. All processing happens in your browser - your data never leaves your computer, ensuring privacy and security.</p>
+    </section>
+</main>
+
+<div class="footer">
     <a href="/listing.php?type=utilities">&larr; ALL UTILITIES</a>
     <a href="/item.php?type=utilities&amp;slug=json-formatter">TOOL PAGE</a>
     <a href="/">ZCOM STUDIOS</a>
-  </div>
 </div>
 
-<div class="copied-toast" id="toast">COPIED TO CLIPBOARD</div>
-
+<script src="/js/tool-common.js"></script>
 <script>
-(function(){
-  "use strict";
-  var $ = function(id){ return document.getElementById(id); };
-  var lastOutput = "";
+/* ========================================================
+    //ANCHOR [JSON_FORMATTER_LOGIC]
+    FUNCTION: JSON Formatter Tool Logic
+-----------------------------------------------------------
+    Parameters: N/A
+    Returns: N/A
+    Description: Client-side JSON formatting, validation, and manipulation
+    UniqueID: 900061
+=========================================================== */
 
-  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-  function highlight(json){
-    return esc(json).replace(
-      /("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,
-      function(match, str, colon, bool){
-        if (str)  return colon ? '<span class="jk">' + str + '</span>' + colon : '<span class="js">' + str + '</span>';
-        if (bool) return '<span class="jb">' + bool + '</span>';
-        return '<span class="jn">' + match + '</span>';
-      }
-    );
-  }
-  function sortDeep(v){
-    if (Array.isArray(v)) return v.map(sortDeep);
-    if (v && typeof v === "object") {
-      var out = {};
-      Object.keys(v).sort().forEach(function(k){ out[k] = sortDeep(v[k]); });
-      return out;
+function showMessage(message, type = 'success') {
+    const messageDiv = document.getElementById('message');
+    messageDiv.className = type === 'error' ? 'error-message' : 'success-message';
+    messageDiv.textContent = message;
+    messageDiv.style.display = 'block';
+
+    setTimeout(() => {
+        messageDiv.style.display = 'none';
+    }, 3000);
+}
+
+function formatJSON() {
+    const input = document.getElementById('jsonInput').value.trim();
+    const output = document.getElementById('outputPre');
+
+    if (!input) {
+        showMessage('Please enter JSON data', 'error');
+        return;
     }
-    return v;
-  }
-  function errorPos(src, message){
-    var m = message.match(/position\s+(\d+)/i);
-    if (!m) return null;
-    var pos = Math.min(+m[1], src.length);
-    var before = src.slice(0, pos);
-    var line = before.split("\n").length;
-    var col = pos - before.lastIndexOf("\n");
-    var lineText = src.split("\n")[line - 1] || "";
-    var from = Math.max(0, col - 30);
-    var snippet = lineText.slice(from, from + 60);
-    var caret = " ".repeat(Math.min(col - 1 - from, snippet.length)) + "^";
-    return { line: line, col: col, snippet: snippet, caret: caret };
-  }
 
-  function run(mode){
-    var src = $("jIn").value;
-    var st = $("status"), out = $("jOut");
-    if (!src.trim()) { st.className = "status"; out.innerHTML = ""; lastOutput = ""; return; }
-    var parsed;
-    try { parsed = JSON.parse(src); }
-    catch(e){
-      var msg = String(e.message || e);
-      var loc = errorPos(src, msg);
-      st.className = "status bad";
-      st.innerHTML = "&#10008; INVALID JSON — " + esc(msg) +
-        (loc ? "<br>LINE " + loc.line + ", COLUMN " + loc.col +
-               "<br><span style='color:var(--dim)'>" + esc(loc.snippet) + "<br>" + loc.caret + "</span>" : "");
-      out.innerHTML = ""; lastOutput = "";
-      return;
+    try {
+        const parsed = JSON.parse(input);
+        const formatted = JSON.stringify(parsed, null, 2);
+        output.textContent = formatted;
+        showMessage('JSON formatted successfully!');
+    } catch (error) {
+        showMessage('Invalid JSON: ' + error.message, 'error');
+        output.textContent = 'Error: ' + error.message;
     }
-    if ($("sortKeys").checked) parsed = sortDeep(parsed);
-    var indentSel = $("indent").value;
-    var indent = indentSel === "tab" ? "\t" : +indentSel;
-    lastOutput = mode === "minify" ? JSON.stringify(parsed) : JSON.stringify(parsed, null, indent);
-    out.innerHTML = highlight(lastOutput);
-    var bytes = new Blob([lastOutput]).size;
-    st.className = "status ok";
-    st.textContent = "✔ VALID JSON · " + bytes.toLocaleString() + " BYTES" + (mode === "minify" ? " (MINIFIED)" : "");
-  }
+}
 
-  var debounce = null;
-  $("jIn").addEventListener("input", function(){
-    if (!$("autoFmt").checked) return;
-    clearTimeout(debounce); debounce = setTimeout(function(){ run("format"); }, 300);
-  });
-  $("btnFormat").addEventListener("click", function(){ run("format"); });
-  $("btnMinify").addEventListener("click", function(){ run("minify"); });
-  ["indent","sortKeys"].forEach(function(id){ $(id).addEventListener("change", function(){ if (lastOutput) run("format"); }); });
+function minifyJSON() {
+    const input = document.getElementById('jsonInput').value.trim();
+    const output = document.getElementById('outputPre');
 
-  $("btnClear").addEventListener("click", function(){
-    $("jIn").value = ""; $("jOut").innerHTML = ""; $("status").className = "status"; lastOutput = "";
-  });
-  $("btnSample").addEventListener("click", function(){
-    $("jIn").value = JSON.stringify({
-      name: "zcms", type: "flat-file cms", database: null, cached: true,
-      types: ["blog","tutorials","prompts","portfolio","utilities","themes"],
-      stats: { items: 42, tags: 17, buildMs: 3.2 }
+    if (!input) {
+        showMessage('Please enter JSON data', 'error');
+        return;
+    }
+
+    try {
+        const parsed = JSON.parse(input);
+        const minified = JSON.stringify(parsed);
+        output.textContent = minified;
+        showMessage('JSON minified successfully!');
+    } catch (error) {
+        showMessage('Invalid JSON: ' + error.message, 'error');
+    }
+}
+
+function validateJSON() {
+    const input = document.getElementById('jsonInput').value.trim();
+
+    if (!input) {
+        showMessage('Please enter JSON data', 'error');
+        return;
+    }
+
+    try {
+        JSON.parse(input);
+        showMessage('✓ Valid JSON!');
+    } catch (error) {
+        showMessage('✗ Invalid JSON: ' + error.message, 'error');
+    }
+}
+
+function copyOutput() {
+    const output = document.getElementById('outputPre').textContent;
+
+    if (output === 'Formatted JSON will appear here...') {
+        showMessage('No output to copy', 'error');
+        return;
+    }
+
+    navigator.clipboard.writeText(output).then(() => {
+        showMessage('Copied to clipboard!');
+    }).catch(() => {
+        showMessage('Failed to copy', 'error');
     });
-    run("format");
-  });
+}
 
-  var toastTimer = null;
-  $("btnCopy").addEventListener("click", function(){
-    if (!lastOutput) return;
-    function done(){
-      var t = $("toast"); t.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 1200);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(lastOutput).then(done, function(){});
-    }
-  });
-})();
+function clearAll() {
+    document.getElementById('jsonInput').value = '';
+    document.getElementById('outputPre').textContent = 'Formatted JSON will appear here...';
+    showMessage('Cleared!');
+}
 </script>
+
 </body>
 </html>

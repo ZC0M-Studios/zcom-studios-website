@@ -1,9 +1,10 @@
 {
   "title": "JSON Formatter & Validator",
   "date": "2026-08-03",
-  "description": "Format, validate and minify JSON with precise line-and-column error locations, recursive key sorting and one-click copy — 100% client-side, your data is never uploaded.",
-  "body": "Paste JSON and get instant validation with the exact line, column and a caret preview of any syntax error — no more hunting for the missing comma. Pretty-print with 2-space, 4-space or tab indentation, minify for payload limits, and recursively sort keys for stable, diff-friendly output.\n\nParsing uses the browser's native JSON engine, locally. Nothing is uploaded or stored, making it safe for API responses and database dumps.",
-  "tags": ["utilities", "dev-tools", "json", "converter"],
+  "description": "Format, validate and minify JSON data instantly in your browser — no data is sent to any server.",
+  "body": "Paste JSON data and format it into indented, readable output, compress it into a single minified line, or validate it and get the parser's error message when the input is invalid. The formatted result can be copied to the clipboard with one click.\n\nAll processing happens in the browser using the native JSON engine — your data never leaves your computer.",
+  "category": "Data",
+  "tags": ["utilities", "dev-tools", "json", "converter", "validate", "minify"],
   "thumbnail": "thumb.svg",
   "entry": "tool.html"
 }

@@ -1,0 +1,10 @@
+{
+  "title": "UUID, ULID & NanoID Generator",
+  "date": "2026-08-06",
+  "description": "Bulk generate UUID v4, time-sortable UUID v7, ULIDs and NanoIDs with your browser's cryptographic random source, plus a UUID inspector — 100% client-side.",
+  "body": "Generate up to 1000 identifiers at once: UUID v4 for the safe random default, RFC 9562 UUID v7 with a monotonic sub-millisecond counter so bulk batches sort chronologically, monotonic-mode ULIDs, NanoIDs and short IDs. Output as plain lines, uppercase, braced GUIDs, quoted lists, JSON arrays or SQL INSERT values.\n\nThe inspector identifies any pasted UUID's version and variant and extracts embedded timestamps from v1 and v7. Everything runs on crypto.getRandomValues() locally — no identifier ever leaves your browser.",
+  "category": "Generators",
+  "tags": ["utilities", "dev-tools", "uuid", "generator"],
+  "thumbnail": "thumb.svg",
+  "entry": "tool.html"
+}

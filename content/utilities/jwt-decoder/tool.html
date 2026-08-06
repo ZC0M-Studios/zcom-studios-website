@@ -3,119 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JWT Decoder — ZCOM Studios</title>
-<meta name="description" content="Decode and inspect JSON Web Tokens in your browser: header, payload, expiry status and optional HMAC signature verification (HS256/384/512). 100% client-side — your token never leaves your machine.">
+<title>JWT Decoder &amp; Verifier — ZCOM Studios</title>
+<meta name="description" content="Free online JWT decoder. Decode JSON Web Token headers and payloads, read expiry claims in human time, and verify HMAC signatures entirely in your browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tool-shell.css">
+<link rel="stylesheet" href="/css/style-tools.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JWT Decoder & Verifier","description":"Free online JWT decoder. Decode JSON Web Token headers and payloads, read expiry claims in human time, and verify HMAC signatures entirely in your browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"ZCOM Studios","url":"https://zcomstudios.com"}}
+</script>
 <style>
-:root{
-  --bg:#000810; --panel:#0a1018; --panel2:#0d1520; --border:#2a4050;
-  --text:#c8d8e8; --dim:#5a7080; --accent:#4a9ead; --accent-glow:rgba(74,158,173,.35);
-  --green:#5ad88a; --red:#e05a6a; --amber:#e0b05a; --mag:#c86ad8;
+.jwt-parts {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 12px;
+    word-break: break-all;
+    background: #0a1018;
+    border: 1px solid #2a4050;
+    padding: 12px;
+    line-height: 1.7;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{font-size:16px;-webkit-font-smoothing:antialiased}
-body{
-  font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.55;color:var(--text);
-  min-height:100vh;
-  background:radial-gradient(ellipse at 20% 20%,rgba(58,96,128,.08) 0%,transparent 50%),
-             radial-gradient(ellipse at 80% 80%,rgba(74,158,173,.05) 0%,transparent 50%),var(--bg);
-}
-body::after{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;
-  background-image:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,8,16,.15) 3px,rgba(0,8,16,.15) 6px);
-  opacity:.35;
-}
-.topbar{
-  background:var(--panel);border-bottom:1px solid var(--border);
-  padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  font-family:"Share Tech Mono",monospace;
-}
-.topbar a{color:var(--accent);text-decoration:none}
-.topbar a:hover{text-shadow:0 0 8px var(--accent-glow)}
-.crumb{color:var(--dim);letter-spacing:.08em}
-.crumb b{color:var(--text);font-weight:400}
-.badge{border:1px solid var(--accent);color:var(--accent);padding:2px 10px;font-size:11px;letter-spacing:.12em;box-shadow:0 0 10px rgba(74,158,173,.15) inset}
-.wrap{max-width:980px;margin:0 auto;padding:24px 16px 64px}
-.panel{border:1px solid var(--border);background:var(--panel);margin-bottom:22px}
-.panel-head{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;
-  border-bottom:1px solid var(--border);background:var(--panel2);padding:8px 14px;
-  font-family:"Share Tech Mono",monospace;letter-spacing:.12em;font-size:12px;
-}
-.panel-head .t{color:var(--accent)}
-.panel-head .s{color:var(--dim);font-size:11px}
-.panel-body{padding:16px 14px}
-h1{font-family:"Share Tech Mono",monospace;font-size:20px;letter-spacing:.1em;margin-bottom:6px}
-.lede{color:var(--dim)}
-.privacy{
-  border:1px solid rgba(90,216,138,.35);background:rgba(90,216,138,.05);color:var(--green);
-  padding:8px 12px;font-size:12px;margin-bottom:20px;letter-spacing:.03em;
-}
-textarea{
-  width:100%;background:#050d16;border:1px solid var(--border);color:var(--text);
-  font-family:inherit;font-size:13px;padding:10px;outline:none;resize:vertical;border-radius:0;
-  min-height:110px;word-break:break-all;
-}
-textarea:focus{border-color:var(--accent);box-shadow:0 0 8px rgba(74,158,173,.2)}
-input[type=text]{
-  width:100%;background:#050d16;border:1px solid var(--border);color:var(--text);
-  font-family:inherit;font-size:13px;padding:9px 10px;outline:none;border-radius:0;
-}
-input[type=text]:focus{border-color:var(--accent);box-shadow:0 0 8px rgba(74,158,173,.2)}
-label{display:block;color:var(--dim);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
-.btn{
-  display:inline-block;background:transparent;border:1px solid var(--accent);color:var(--accent);
-  font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.15em;padding:8px 18px;cursor:pointer;
-  transition:all .15s;border-radius:0;
-}
-.btn:hover{background:rgba(74,158,173,.12);box-shadow:0 0 12px rgba(74,158,173,.25)}
-.btn.small{padding:4px 12px;font-size:11px}
-.seg-hint{margin-top:8px;font-size:11px;color:var(--dim)}
-.seg-hint .h{color:var(--red)} .seg-hint .p{color:var(--mag)} .seg-hint .g{color:var(--accent)}
-.tok-view{word-break:break-all;font-size:12px;margin-top:10px;line-height:1.7;display:none}
-.tok-view .h{color:var(--red)} .tok-view .p{color:var(--mag)} .tok-view .g{color:var(--accent)} .tok-view .dot{color:var(--dim)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media (max-width:760px){.cols{grid-template-columns:1fr}}
-pre{
-  background:#050d16;border:1px solid var(--border);padding:12px;overflow-x:auto;
-  font-family:inherit;font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;
-}
-.jk{color:var(--accent)} .js{color:var(--green)} .jn{color:var(--amber)} .jb{color:var(--red)}
-.kv{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:4px 0;border-bottom:1px dashed rgba(42,64,80,.5)}
-.kv:last-child{border-bottom:none}
-.kv .k{color:var(--dim);min-width:60px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-.kv .v{word-break:break-all}
-.status{
-  display:inline-block;border:1px solid;padding:2px 10px;font-size:11px;letter-spacing:.12em;
-  font-family:"Share Tech Mono",monospace;
-}
-.status.ok{color:var(--green);border-color:var(--green);background:rgba(90,216,138,.07)}
-.status.bad{color:var(--red);border-color:var(--red);background:rgba(224,90,106,.07)}
-.status.warn{color:var(--amber);border-color:var(--amber);background:rgba(224,176,90,.07)}
-.err{color:var(--red);font-size:12px;margin-top:8px;display:none}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
-.row>div{flex:1;min-width:200px}
-.chk{display:flex;align-items:center;gap:7px;color:var(--dim);font-size:12px;margin-top:8px;cursor:pointer;user-select:none}
-.chk input{accent-color:var(--accent)}
-.copied-toast{
-  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:10000;
-  background:var(--panel2);border:1px solid var(--accent);color:var(--accent);
-  font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.15em;padding:8px 20px;
-  opacity:0;transition:opacity .2s;pointer-events:none;
-}
-.copied-toast.show{opacity:1}
-.prose h2{font-family:"Share Tech Mono",monospace;font-size:15px;color:var(--accent);letter-spacing:.1em;margin:18px 0 8px}
-.prose h2:first-child{margin-top:0}
-.prose p{margin-bottom:10px}
-.prose code{background:#050d16;border:1px solid var(--border);padding:1px 5px;font-size:12px}
-.footer{
-  border-top:1px solid var(--border);margin-top:8px;padding:18px 20px;display:flex;gap:18px;flex-wrap:wrap;
-  font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.1em;
-}
-.footer a{color:var(--accent);text-decoration:none}
-.footer a:hover{text-shadow:0 0 8px var(--accent-glow)}
+.jwt-h { color: #c87090; }
+.jwt-p { color: #c87090; opacity: 0; }
+.jwt-payload { color: #4a9ead; }
+.jwt-sig { color: #5aa878; }
+.jwt-dot { color: #c8d8e8; }
 </style>
 </head>
 <body>
@@ -125,284 +37,345 @@ pre{
   <span class="badge">100% CLIENT-SIDE</span>
 </div>
 
-<div class="wrap">
-  <div style="margin-bottom:14px">
-    <h1>JWT DECODER</h1>
-    <p class="lede">Inspect header, payload &amp; expiry. Optionally verify HMAC signatures.</p>
-  </div>
+<main class="tool-container">
 
-  <div class="privacy">&#9679; PRIVACY: decoding happens entirely in this page's JavaScript. Your token is never sent, stored or logged &mdash; you can load this page and pull the network cable if you like.</div>
+    <section class="text-center mb-5">
+        <h1 class="page-title">JWT DECODER</h1>
+        <p class="lead text-muted">Decode and inspect JSON Web Tokens without leaving your browser</p>
+    </section>
 
-  <div class="panel">
-    <div class="panel-head"><span class="t">TOKEN.INPUT</span><span class="s"><button class="btn small" id="btnSample" type="button">LOAD SAMPLE</button></span></div>
-    <div class="panel-body">
-      <textarea id="jwtIn" placeholder="Paste a JWT — eyJhbGciOi..." spellcheck="false" autocomplete="off"></textarea>
-      <div class="seg-hint">STRUCTURE: <span class="h">HEADER</span><span style="color:var(--dim)">.</span><span class="p">PAYLOAD</span><span style="color:var(--dim)">.</span><span class="g">SIGNATURE</span> &mdash; each part base64url-encoded</div>
-      <div class="tok-view" id="tokView"></div>
-      <p class="err" id="jwtErr"></p>
-    </div>
-  </div>
+    <section class="tool-section">
+        <label class="tool-label" for="jwtInput">Encoded Token</label>
+        <textarea id="jwtInput" class="tool-textarea wrap" style="min-height:140px;" placeholder="Paste your JWT here... eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.signature"></textarea>
 
-  <div class="cols" id="decoded" style="display:none">
-    <div class="panel" style="margin-bottom:0">
-      <div class="panel-head"><span class="t">HEADER</span><span class="s" id="algBadge"></span></div>
-      <div class="panel-body"><pre id="headerOut"></pre></div>
-    </div>
-    <div class="panel" style="margin-bottom:0">
-      <div class="panel-head"><span class="t">PAYLOAD</span><span class="s"><button class="btn small" id="btnCopyPayload" type="button">COPY JSON</button></span></div>
-      <div class="panel-body"><pre id="payloadOut"></pre></div>
-    </div>
-  </div>
-
-  <div class="panel" id="claimsPanel" style="display:none;margin-top:22px">
-    <div class="panel-head"><span class="t">CLAIMS.TIMELINE</span><span class="s" id="expStatus"></span></div>
-    <div class="panel-body" id="claimsOut"></div>
-  </div>
-
-  <div class="panel" id="verifyPanel" style="display:none">
-    <div class="panel-head"><span class="t">SIGNATURE.VERIFY</span><span class="s">HS256 / HS384 / HS512</span></div>
-    <div class="panel-body">
-      <div class="row">
-        <div style="flex:3">
-          <label for="secretIn">Shared secret</label>
-          <input type="text" id="secretIn" placeholder="the HMAC secret the token was signed with" spellcheck="false" autocomplete="off">
+        <div class="tool-actions">
+            <button type="button" class="btn-scifi-primary" id="btnDecode">DECODE</button>
+            <button type="button" class="btn-scifi" id="btnSample">LOAD SAMPLE</button>
+            <button type="button" class="btn-scifi-danger" id="btnClear">CLEAR</button>
         </div>
-        <div style="flex:0 0 auto;min-width:0">
-          <button class="btn" id="btnVerify" type="button">VERIFY</button>
+
+        <div id="message" class="tool-msg"></div>
+
+        <div id="jwtParts" class="jwt-parts" style="display:none;"></div>
+        <p class="tool-hint">Colour coding: <span class="jwt-h">header</span> &middot; <span class="jwt-payload">payload</span> &middot; <span class="jwt-sig">signature</span></p>
+    </section>
+
+    <section class="tool-section">
+        <div id="claimSummary"></div>
+    </section>
+
+    <section class="tool-section">
+        <div class="tool-grid-2">
+            <div>
+                <label class="tool-label">Header</label>
+                <div class="tool-output tool-output-sm" style="min-height:160px;"><pre id="headerOut">Decoded header appears here...</pre></div>
+            </div>
+            <div>
+                <label class="tool-label">Payload</label>
+                <div class="tool-output tool-output-sm" style="min-height:160px;"><pre id="payloadOut">Decoded payload appears here...</pre></div>
+            </div>
         </div>
-      </div>
-      <label class="chk"><input type="checkbox" id="secretB64"> secret is base64-encoded</label>
-      <div id="verifyOut" style="margin-top:12px"></div>
-    </div>
-  </div>
+        <div class="tool-actions">
+            <button type="button" class="btn-scifi" id="btnCopyPayload">COPY PAYLOAD</button>
+            <button type="button" class="btn-scifi" id="btnCopyHeader">COPY HEADER</button>
+        </div>
+    </section>
 
-  <div class="panel">
-    <div class="panel-head"><span class="t">ABOUT.THIS.TOOL</span><span class="s">REFERENCE</span></div>
-    <div class="panel-body prose">
-      <h2>What is a JWT?</h2>
-      <p>A JSON Web Token (JWT, RFC&nbsp;7519) is a compact, URL-safe way to transmit claims between parties. It has three dot-separated parts: a <em>header</em> describing the signing algorithm, a <em>payload</em> of claims (who the token is about, when it expires, custom data), and a <em>signature</em> over the first two parts. The header and payload are just base64url-encoded JSON &mdash; anyone can read them. The signature is what makes a token trustworthy: it proves the content was issued by someone holding the key and has not been modified.</p>
-      <h2>Decoding is not verification</h2>
-      <p>This tool always decodes &mdash; that requires no secret. If the token was signed with an HMAC algorithm (<code>HS256</code>, <code>HS384</code>, <code>HS512</code>) you can also paste the shared secret and verify the signature locally via the browser's WebCrypto API. Asymmetric algorithms (<code>RS*</code>, <code>ES*</code>, <code>PS*</code>) sign with a private key and verify with a public key; this tool reports them but doesn't verify them. Never paste a <em>production</em> signing secret into any website &mdash; even this one, even though it stays local. Rotate secrets that may have leaked.</p>
-      <h2>Registered claims cheat-sheet</h2>
-      <p><code>iss</code> issuer &middot; <code>sub</code> subject &middot; <code>aud</code> audience &middot; <code>exp</code> expiration time &middot; <code>nbf</code> not before &middot; <code>iat</code> issued at &middot; <code>jti</code> token id. The three time claims are Unix timestamps in <strong>seconds</strong> &mdash; a classic bug is comparing them against JavaScript's millisecond clock. This page humanizes them and shows you whether the token is currently inside its validity window.</p>
-      <h2>Privacy</h2>
-      <p>Everything runs in your browser. There is no backend, no logging, and the token never appears in a URL or request. The verification uses <code>crypto.subtle</code> locally.</p>
-    </div>
-  </div>
+    <section class="tool-section">
+        <h2 class="section-title mb-3">REGISTERED CLAIMS</h2>
+        <div class="tool-table-wrap">
+            <table class="tool-kv">
+                <thead><tr><th>Claim</th><th>Raw</th><th>Meaning</th></tr></thead>
+                <tbody id="claimsBody">
+                    <tr><td colspan="3" style="color:#405060;">Decode a token to see its claims.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
 
-  <div class="footer">
+    <section class="tool-section">
+        <h2 class="section-title mb-3">SIGNATURE VERIFICATION <span class="tool-chip">HMAC ONLY</span></h2>
+        <label class="tool-label" for="secretInput">Shared Secret (HS256 / HS384 / HS512)</label>
+        <input type="text" id="secretInput" class="tool-input" placeholder="your-256-bit-secret">
+        <div class="tool-actions">
+            <button type="button" class="btn-scifi-primary" id="btnVerify">VERIFY SIGNATURE</button>
+        </div>
+        <div id="verifyResult"></div>
+        <p class="tool-hint">Verification uses the Web Crypto API locally. RS/ES/PS (asymmetric) algorithms need a public key and are not supported here &mdash; the decoder still reads those tokens fine.</p>
+    </section>
+
+    <section class="tool-section">
+        <h2 class="section-title mb-3">HOW TO USE</h2>
+        <ul class="feature-list">
+            <li>Paste a JWT into the input &mdash; it decodes automatically as you type</li>
+            <li>Header and payload are Base64URL-decoded and pretty-printed</li>
+            <li>Time claims (<code>exp</code>, <code>iat</code>, <code>nbf</code>) are converted to readable dates with a live expiry check</li>
+            <li>To verify an HMAC-signed token, enter the shared secret and click "Verify signature"</li>
+        </ul>
+    </section>
+
+    <section class="tool-section">
+        <h2 class="section-title mb-3">SECURITY NOTE</h2>
+        <p>A JWT payload is only Base64-encoded, not encrypted &mdash; anyone holding the token can read its contents. Never put passwords or secrets in a payload. This decoder runs entirely in your browser and never transmits your token or secret anywhere, but you should still avoid pasting production tokens into any online tool.</p>
+    </section>
+</main>
+
+<div class="footer">
     <a href="/listing.php?type=utilities">&larr; ALL UTILITIES</a>
     <a href="/item.php?type=utilities&amp;slug=jwt-decoder">TOOL PAGE</a>
     <a href="/">ZCOM STUDIOS</a>
-  </div>
 </div>
 
-<div class="copied-toast" id="toast">COPIED TO CLIPBOARD</div>
-
+<script src="/js/tool-common.js"></script>
 <script>
-(function(){
-  "use strict";
-  var $ = function(id){ return document.getElementById(id); };
+/* ========================================================
+    //ANCHOR [JWT_DECODER_LOGIC]
+    FUNCTION: JWT Decoder Tool Logic
+-----------------------------------------------------------
+    Parameters: N/A
+    Returns: N/A
+    Description: Base64URL decoding, claim interpretation and HMAC signature verification
+    UniqueID: 900141
+=========================================================== */
+(function () {
+    'use strict';
 
-  var SAMPLE = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9." +
-    "eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ." +
-    "SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"; // classic example; secret: your-256-bit-secret
+    var SAMPLE = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IlpDT00gU3R1ZGlvcyIsImlhdCI6MTUxNjIzOTAyMiwiZXhwIjoxNzk4NzYxNjAwLCJyb2xlIjoiYWRtaW4ifQ.wS6M9Zt3FZuXQeCJcXKxsOgQVYUOxU5xX9x-Kk1nGZo';
 
-  /* ---------- toast + clipboard ---------- */
-  var toastTimer = null;
-  function toast(msg){
-    var t = $("toast"); t.textContent = msg || "COPIED TO CLIPBOARD";
-    t.classList.add("show"); clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 1200);
-  }
-  function copyText(s){
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(s).then(function(){ toast(); }, function(){});
-    }
-  }
-
-  /* ---------- base64url ---------- */
-  function b64urlToBytes(s){
-    s = s.replace(/-/g, "+").replace(/_/g, "/");
-    while (s.length % 4) s += "=";
-    var bin = atob(s);
-    var bytes = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return bytes;
-  }
-  function b64urlToText(s){ return new TextDecoder("utf-8").decode(b64urlToBytes(s)); }
-  function bytesToB64url(buf){
-    var bytes = new Uint8Array(buf), bin = "";
-    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  }
-
-  /* ---------- JSON pretty print + highlight (escape first) ---------- */
-  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-  function highlightJson(obj){
-    var json = esc(JSON.stringify(obj, null, 2));
-    return json.replace(
-      /("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,
-      function(match, str, colon, bool){
-        if (str)  return colon ? '<span class="jk">' + str + '</span>' + colon : '<span class="js">' + str + '</span>';
-        if (bool) return '<span class="jb">' + bool + '</span>';
-        return '<span class="jn">' + match + '</span>';
-      }
-    );
-  }
-
-  /* ---------- time helpers ---------- */
-  function pad(n){ return (n < 10 ? "0" : "") + n; }
-  function fmt(ms){
-    var d = new Date(ms);
-    return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) + " " +
-           pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) +
-           " (local) · " + d.toISOString().replace(".000","") ;
-  }
-  function rel(ms){
-    var diff = ms - Date.now(), abs = Math.abs(diff);
-    var u = [[31557600000,"year"],[2629800000,"month"],[86400000,"day"],[3600000,"hour"],[60000,"minute"],[1000,"second"]];
-    for (var i = 0; i < u.length; i++) if (abs >= u[i][0]) {
-      var n = Math.round(abs / u[i][0]);
-      return (diff < 0 ? n + " " + u[i][1] + (n>1?"s":"") + " ago" : "in " + n + " " + u[i][1] + (n>1?"s":""));
-    }
-    return "now";
-  }
-
-  var current = null;   // { parts, header, payload }
-
-  function decode(){
-    var raw = $("jwtIn").value.trim();
-    var errEl = $("jwtErr");
-    var show = function(el, on){ el.style.display = on ? "" : "none"; };
-    errEl.style.display = "none";
-    current = null;
-
-    if (!raw) {
-      show($("decoded"), false); show($("claimsPanel"), false);
-      show($("verifyPanel"), false); show($("tokView"), false);
-      return;
-    }
-    // strip an accidental "Bearer " prefix and whitespace/newlines inside
-    raw = raw.replace(/^Bearer\s+/i, "").replace(/\s+/g, "");
-
-    var parts = raw.split(".");
-    if (parts.length !== 3 && parts.length !== 2) {
-      fail("A JWT has 3 dot-separated parts (2 for unsecured tokens) — found " + parts.length + ".");
-      return;
-    }
-    var header, payload;
-    try { header = JSON.parse(b64urlToText(parts[0])); }
-    catch(e){ fail("Header is not valid base64url-encoded JSON."); return; }
-    try { payload = JSON.parse(b64urlToText(parts[1])); }
-    catch(e){ fail("Payload is not valid base64url-encoded JSON."); return; }
-
-    current = { parts: parts, header: header, payload: payload };
-
-    // colored token view
-    var tv = $("tokView");
-    tv.innerHTML = '<span class="h">' + esc(parts[0]) + '</span><span class="dot">.</span>' +
-                   '<span class="p">' + esc(parts[1]) + '</span>' +
-                   (parts[2] !== undefined ? '<span class="dot">.</span><span class="g">' + esc(parts[2]) + '</span>' : "");
-    show(tv, true);
-
-    $("headerOut").innerHTML = highlightJson(header);
-    $("payloadOut").innerHTML = highlightJson(payload);
-    $("algBadge").textContent = "alg: " + (header.alg || "?") + (header.typ ? " · typ: " + header.typ : "") + (header.kid ? " · kid: " + header.kid : "");
-    show($("decoded"), true);
-
-    // claims timeline
-    var rows = "", state = null;
-    var t = function(name, label){
-      if (typeof payload[name] === "number") {
-        var ms = payload[name] * 1000;
-        rows += '<div class="kv"><span class="k">' + name + '</span><span class="v">' +
-                esc(String(payload[name])) + ' &mdash; ' + esc(fmt(ms)) + ' &mdash; <b>' + esc(rel(ms)) + '</b></span></div>';
-      }
+    var CLAIM_MEANINGS = {
+        iss: 'Issuer - who created and signed this token',
+        sub: 'Subject - who the token is about (usually a user id)',
+        aud: 'Audience - who the token is intended for',
+        exp: 'Expiration time - token is invalid after this',
+        nbf: 'Not before - token is invalid until this',
+        iat: 'Issued at - when the token was created',
+        jti: 'JWT ID - unique identifier for this token'
     };
-    t("iat"); t("nbf"); t("exp");
-    ["iss","sub","aud","jti"].forEach(function(name){
-      if (payload[name] !== undefined) {
-        var v = typeof payload[name] === "string" ? payload[name] : JSON.stringify(payload[name]);
-        rows += '<div class="kv"><span class="k">' + name + '</span><span class="v">' + esc(v) + '</span></div>';
-      }
+
+    var TIME_CLAIMS = ['exp', 'nbf', 'iat', 'auth_time', 'updated_at'];
+
+    var lastParts = null;
+
+    function $(id) { return document.getElementById(id); }
+
+    /* Base64URL -> UTF-8 string */
+    function b64urlDecode(str) {
+        var b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+
+        var binary = atob(b64);
+        var bytes = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+
+        return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    function fmtDate(seconds) {
+        var d = new Date(seconds * 1000);
+        if (isNaN(d.getTime())) return 'invalid date';
+        return d.toISOString().replace('T', ' ').replace(/\.\d+Z$/, ' UTC');
+    }
+
+    function relative(seconds) {
+        var diff = seconds * 1000 - Date.now();
+        var abs = Math.abs(diff);
+        var unit, value;
+
+        if (abs < 60000) { value = Math.round(abs / 1000); unit = 'second'; }
+        else if (abs < 3600000) { value = Math.round(abs / 60000); unit = 'minute'; }
+        else if (abs < 86400000) { value = Math.round(abs / 3600000); unit = 'hour'; }
+        else { value = Math.round(abs / 86400000); unit = 'day'; }
+
+        var plural = value === 1 ? '' : 's';
+        return diff < 0
+            ? value + ' ' + unit + plural + ' ago'
+            : 'in ' + value + ' ' + unit + plural;
+    }
+
+    function renderParts(parts) {
+        var el = $('jwtParts');
+        el.style.display = 'block';
+        el.innerHTML = '<span class="jwt-h">' + Tool.esc(parts[0]) + '</span>'
+                     + '<span class="jwt-dot">.</span>'
+                     + '<span class="jwt-payload">' + Tool.esc(parts[1]) + '</span>'
+                     + (parts.length > 2
+                        ? '<span class="jwt-dot">.</span><span class="jwt-sig">' + Tool.esc(parts[2]) + '</span>'
+                        : '');
+    }
+
+    function renderSummary(payload, header) {
+        var box = $('claimSummary');
+        var chips = [];
+
+        chips.push('<span class="tool-chip">alg: ' + Tool.esc(header.alg || 'none') + '</span>');
+        if (header.typ) chips.push('<span class="tool-chip">typ: ' + Tool.esc(header.typ) + '</span>');
+        if (header.kid) chips.push('<span class="tool-chip">kid: ' + Tool.esc(header.kid) + '</span>');
+
+        var now = Date.now() / 1000;
+
+        if (typeof payload.exp === 'number') {
+            chips.push(payload.exp < now
+                ? '<span class="tool-chip err">EXPIRED ' + Tool.esc(relative(payload.exp)) + '</span>'
+                : '<span class="tool-chip ok">VALID - expires ' + Tool.esc(relative(payload.exp)) + '</span>');
+        } else {
+            chips.push('<span class="tool-chip warn">NO EXPIRY CLAIM</span>');
+        }
+
+        if (typeof payload.nbf === 'number' && payload.nbf > now) {
+            chips.push('<span class="tool-chip warn">NOT YET VALID</span>');
+        }
+
+        if (header.alg === 'none') {
+            chips.push('<span class="tool-chip err">UNSIGNED TOKEN</span>');
+        }
+
+        box.innerHTML = chips.join(' ');
+    }
+
+    function renderClaims(payload) {
+        var body = $('claimsBody');
+        var keys = Object.keys(payload);
+
+        if (!keys.length) {
+            body.innerHTML = '<tr><td colspan="3" style="color:#405060;">Payload has no claims.</td></tr>';
+            return;
+        }
+
+        body.innerHTML = keys.map(function (k) {
+            var v = payload[k];
+            var raw = typeof v === 'object' ? JSON.stringify(v) : String(v);
+            var meaning = CLAIM_MEANINGS[k] || 'Custom claim';
+
+            if (TIME_CLAIMS.indexOf(k) !== -1 && typeof v === 'number') {
+                meaning = fmtDate(v) + ' (' + relative(v) + ')';
+            }
+
+            return '<tr><td class="key">' + Tool.esc(k) + '</td>'
+                 + '<td>' + Tool.esc(raw) + '</td>'
+                 + '<td class="val">' + Tool.esc(meaning) + '</td></tr>';
+        }).join('');
+    }
+
+    function decode() {
+        var raw = $('jwtInput').value.trim().replace(/^Bearer\s+/i, '');
+
+        if (!raw) {
+            $('jwtParts').style.display = 'none';
+            $('headerOut').textContent = 'Decoded header appears here...';
+            $('payloadOut').textContent = 'Decoded payload appears here...';
+            $('claimSummary').innerHTML = '';
+            $('claimsBody').innerHTML = '<tr><td colspan="3" style="color:#405060;">Decode a token to see its claims.</td></tr>';
+            lastParts = null;
+            return;
+        }
+
+        var parts = raw.split('.');
+
+        if (parts.length < 2) {
+            Tool.msg('Not a JWT - expected at least two dot-separated segments', 'error');
+            return;
+        }
+
+        try {
+            var header = JSON.parse(b64urlDecode(parts[0]));
+            var payload = JSON.parse(b64urlDecode(parts[1]));
+
+            $('headerOut').textContent = JSON.stringify(header, null, 2);
+            $('payloadOut').textContent = JSON.stringify(payload, null, 2);
+
+            renderParts(parts);
+            renderSummary(payload, header);
+            renderClaims(payload);
+
+            lastParts = parts;
+        } catch (err) {
+            Tool.msg('Could not decode token: ' + err.message, 'error');
+            $('headerOut').textContent = 'Error: ' + err.message;
+            lastParts = null;
+        }
+    }
+
+    function verify() {
+        var secret = $('secretInput').value;
+        var box = $('verifyResult');
+
+        if (!lastParts || lastParts.length < 3) {
+            box.innerHTML = '<div class="tool-msg tool-msg-err show">Decode a complete three-part token first.</div>';
+            return;
+        }
+
+        if (!secret) {
+            box.innerHTML = '<div class="tool-msg tool-msg-err show">Enter the shared secret.</div>';
+            return;
+        }
+
+        var header;
+        try {
+            header = JSON.parse(b64urlDecode(lastParts[0]));
+        } catch (e) {
+            box.innerHTML = '<div class="tool-msg tool-msg-err show">Malformed header.</div>';
+            return;
+        }
+
+        var map = { HS256: 'SHA-256', HS384: 'SHA-384', HS512: 'SHA-512' };
+        var hash = map[header.alg];
+
+        if (!hash) {
+            box.innerHTML = '<div class="tool-msg tool-msg-warn show">Algorithm "'
+                + Tool.esc(header.alg || 'none')
+                + '" is not an HMAC algorithm. Only HS256/HS384/HS512 can be verified with a shared secret.</div>';
+            return;
+        }
+
+        var enc = new TextEncoder();
+        var data = enc.encode(lastParts[0] + '.' + lastParts[1]);
+
+        crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: hash }, false, ['sign'])
+            .then(function (key) { return crypto.subtle.sign('HMAC', key, data); })
+            .then(function (sig) {
+                var bytes = new Uint8Array(sig);
+                var binary = '';
+                for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+
+                var expected = btoa(binary)
+                    .replace(/\+/g, '-')
+                    .replace(/\//g, '_')
+                    .replace(/=+$/, '');
+
+                box.innerHTML = expected === lastParts[2]
+                    ? '<div class="tool-msg tool-msg-ok show">Signature is VALID for this secret (' + Tool.esc(header.alg) + ').</div>'
+                    : '<div class="tool-msg tool-msg-err show">Signature does NOT match. Wrong secret, or the token was altered.</div>';
+            })
+            .catch(function (err) {
+                box.innerHTML = '<div class="tool-msg tool-msg-err show">Verification failed: ' + Tool.esc(err.message) + '</div>';
+            });
+    }
+
+    Tool.ready(function () {
+        $('jwtInput').addEventListener('input', Tool.debounce(decode, 200));
+        $('btnDecode').addEventListener('click', decode);
+        $('btnVerify').addEventListener('click', verify);
+
+        $('btnSample').addEventListener('click', function () {
+            $('jwtInput').value = SAMPLE;
+            $('secretInput').value = 'zcom-studios-demo-secret';
+            decode();
+            Tool.msg('Sample token loaded - the demo secret is pre-filled below');
+        });
+
+        $('btnClear').addEventListener('click', function () {
+            $('jwtInput').value = '';
+            $('secretInput').value = '';
+            $('verifyResult').innerHTML = '';
+            decode();
+            Tool.msg('Cleared');
+        });
+
+        $('btnCopyPayload').addEventListener('click', function () { Tool.copyEl('payloadOut', 'Payload copied'); });
+        $('btnCopyHeader').addEventListener('click', function () { Tool.copyEl('headerOut', 'Header copied'); });
     });
-    var nowS = Date.now() / 1000;
-    var badge = "";
-    if (typeof payload.nbf === "number" && nowS < payload.nbf) {
-      badge = '<span class="status warn">NOT YET VALID</span>';
-    } else if (typeof payload.exp === "number") {
-      badge = nowS >= payload.exp
-        ? '<span class="status bad">EXPIRED ' + esc(rel(payload.exp * 1000)) + '</span>'
-        : '<span class="status ok">ACTIVE · expires ' + esc(rel(payload.exp * 1000)) + '</span>';
-    } else {
-      badge = '<span class="status warn">NO EXP CLAIM</span>';
-    }
-    $("expStatus").innerHTML = badge;
-    $("claimsOut").innerHTML = rows || '<span style="color:var(--dim)">No registered claims found.</span>';
-    show($("claimsPanel"), true);
-
-    // verify panel
-    $("verifyOut").innerHTML = "";
-    var alg = String(header.alg || "");
-    if (/^HS(256|384|512)$/.test(alg) && parts.length === 3 && window.crypto && window.crypto.subtle) {
-      show($("verifyPanel"), true);
-    } else {
-      show($("verifyPanel"), false);
-      if (parts.length === 3 && alg && alg.toLowerCase() !== "none" && !/^HS/.test(alg)) {
-        $("verifyOut").innerHTML = "";
-      }
-    }
-
-    function fail(msg){
-      errEl.textContent = msg; errEl.style.display = "block";
-      show($("decoded"), false); show($("claimsPanel"), false);
-      show($("verifyPanel"), false); show($("tokView"), false);
-    }
-  }
-
-  function verify(){
-    if (!current) return;
-    var out = $("verifyOut");
-    var alg = String(current.header.alg || "");
-    var m = alg.match(/^HS(256|384|512)$/);
-    if (!m) { out.innerHTML = '<span class="status warn">ALG ' + esc(alg) + ' — HMAC only</span>'; return; }
-    var secretRaw = $("secretIn").value;
-    if (!secretRaw) { out.innerHTML = '<span class="status warn">ENTER A SECRET FIRST</span>'; return; }
-
-    var keyBytes;
-    try {
-      keyBytes = $("secretB64").checked
-        ? b64urlToBytes(secretRaw.trim())
-        : new TextEncoder().encode(secretRaw);
-    } catch(e){ out.innerHTML = '<span class="status bad">SECRET IS NOT VALID BASE64</span>'; return; }
-
-    var hash = "SHA-" + m[1];
-    var data = new TextEncoder().encode(current.parts[0] + "." + current.parts[1]);
-    crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: hash }, false, ["sign"])
-      .then(function(key){ return crypto.subtle.sign("HMAC", key, data); })
-      .then(function(sig){
-        var computed = bytesToB64url(sig);
-        out.innerHTML = (computed === current.parts[2])
-          ? '<span class="status ok">&#10004; SIGNATURE VALID</span>'
-          : '<span class="status bad">&#10008; SIGNATURE DOES NOT MATCH</span>';
-      })
-      .catch(function(){ out.innerHTML = '<span class="status bad">VERIFICATION FAILED (WebCrypto error)</span>'; });
-  }
-
-  $("jwtIn").addEventListener("input", decode);
-  $("btnSample").addEventListener("click", function(){
-    $("jwtIn").value = SAMPLE;
-    $("secretIn").value = "your-256-bit-secret";
-    $("secretB64").checked = false;
-    decode();
-  });
-  $("btnVerify").addEventListener("click", verify);
-  $("secretIn").addEventListener("keydown", function(e){ if (e.key === "Enter") verify(); });
-  $("btnCopyPayload").addEventListener("click", function(){
-    if (current) copyText(JSON.stringify(current.payload, null, 2));
-  });
 })();
 </script>
+
 </body>
 </html>

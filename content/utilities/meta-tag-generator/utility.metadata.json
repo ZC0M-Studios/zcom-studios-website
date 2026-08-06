@@ -1,0 +1,10 @@
+{
+  "title": "Meta Tag Generator & Social Preview",
+  "date": "2026-08-06",
+  "description": "Build title, description, Open Graph, Twitter Card and JSON-LD markup with live Google, Facebook and X card previews.",
+  "body": "Fill in a page's title, description, canonical URL, social image and site details to generate a complete head block: primary meta tags, Open Graph, Twitter Card and optional JSON-LD structured data. Live previews mock up the Google search result, the Facebook/LinkedIn link card and the X card as you type, with character-budget counters for title and description.\n\nA PHP output mode emits the same variable block the site's header include expects, and the tool warns when the social image URL is relative, since Open Graph scrapers require absolute URLs.",
+  "category": "Generators",
+  "tags": ["utilities", "dev-tools", "seo", "open-graph", "meta-tags"],
+  "thumbnail": "thumb.svg",
+  "entry": "tool.html"
+}

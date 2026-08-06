@@ -1,0 +1,10 @@
+{
+  "title": "CSV to JSON Converter",
+  "date": "2026-08-06",
+  "description": "Convert CSV to JSON and JSON back to CSV with RFC 4180 quoted-field parsing, delimiter auto-detection, type inference and SQL INSERT export — 100% client-side.",
+  "body": "Converts CSV to JSON and JSON back to CSV through a character-level RFC 4180 state machine, so quoted fields containing delimiters, escaped quotes and embedded newlines all parse correctly. Options cover auto-detected or explicit delimiters (comma, semicolon, tab, pipe), three JSON shapes, optional inference of numbers, booleans and null, whitespace trimming, empty-row skipping and ragged-row padding, plus file drag-and-drop for .csv, .tsv and .json.\n\nA table preview shows the first 50 parsed rows with live row, column and delimiter statistics, and an SQL export generates INSERT statements from the converted data. All parsing happens in the browser, which matters since CSV exports usually contain customer data.",
+  "category": "Data",
+  "tags": ["utilities", "dev-tools", "csv", "json", "sql"],
+  "thumbnail": "thumb.svg",
+  "entry": "tool.html"
+}

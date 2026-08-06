@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+<rect width="320" height="180" fill="#000810"/>
+<rect x="10" y="10" width="300" height="160" fill="none" stroke="#4a9ead" stroke-width="1" opacity="0.5"/>
+<g font-family="monospace" font-size="9" fill="#4a9ead" opacity="0.55">
+<text x="24" y="32">RewriteCond %{HTTPS} off</text>
+<text x="24" y="46">RewriteRule ^(.*)$ [R=301,L]</text>
+</g>
+<g font-family="monospace" font-size="10" fill="#4a9ead" opacity="0.5">
+<text x="228" y="146">/old &#8594; /new</text>
+</g>
+<line x1="228" y1="152" x2="300" y2="152" stroke="#4a9ead" stroke-width="1" opacity="0.4"/>
+<text x="160" y="92" text-anchor="middle" fill="#4a9ead" font-family="monospace" font-size="16">.HTACCESS TESTER</text>
+<text x="160" y="116" text-anchor="middle" fill="#7090a8" font-family="monospace" font-size="11">TESTING — CLIENT-SIDE</text>
+</svg>

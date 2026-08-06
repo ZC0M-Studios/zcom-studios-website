@@ -1,9 +1,10 @@
 {
   "title": "Unix Timestamp Converter",
   "date": "2026-08-03",
-  "description": "Convert Unix timestamps to human-readable dates and back — auto-detects seconds, milliseconds, microseconds and nanoseconds, with a live epoch clock, ISO 8601 output and relative time. Runs entirely in your browser.",
-  "body": "Paste a timestamp in any precision and get local time, UTC, ISO 8601, relative time and calendar info back instantly — or pick a date and get the epoch value in seconds and milliseconds. A live-updating current-epoch clock with click-to-copy is built in.\n\nEverything runs client-side in plain JavaScript: no server round-trip, no tracking, nothing you type ever leaves your browser.",
-  "tags": ["utilities", "dev-tools", "time", "converter"],
+  "description": "Convert Unix epoch seconds or milliseconds to human-readable dates and back, across any timezone, with a live current-epoch clock. Runs entirely in your browser.",
+  "body": "Paste an epoch value (seconds, milliseconds or microseconds — auto-detected by digit count) and get Unix seconds and milliseconds, a local string in your chosen timezone, ISO 8601, RFC 2822, SQL DATETIME, day of week, day of year and relative time back instantly. The reverse direction takes a date-time picker value, interpreted in the selected timezone, and returns the epoch. A separate parser accepts any string Date.parse() understands — ISO 8601, RFC 2822, log timestamps.\n\nA live current-epoch clock with copy-seconds and copy-milliseconds buttons sits at the top, and a display-timezone selector covers UTC plus common regions. Everything runs client-side — nothing you enter leaves your browser.",
+  "category": "Time",
+  "tags": ["utilities", "dev-tools", "time", "converter", "unix-timestamp", "epoch"],
   "thumbnail": "thumb.svg",
   "entry": "tool.html"
 }

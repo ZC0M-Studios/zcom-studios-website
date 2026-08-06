@@ -1,0 +1,10 @@
+{
+  "title": "Word Counter & Text Analyzer",
+  "date": "2026-08-06",
+  "description": "Count words, characters, sentences, paragraphs and lines with live updates, plus reading and speaking time estimates, Flesch-Kincaid grading and keyword density — 100% client-side.",
+  "body": "Type or paste text and every statistic updates live: words, characters (with and without spaces), sentences, paragraphs, lines, average word length, reading time at 225 wpm, speaking time at 130 wpm and a Flesch-Kincaid reading grade. Case-conversion buttons switch the text to upper, lower or title case, and a trim action collapses runs of whitespace.\n\nThe keyword density table ranks your most repeated terms with counts and percentages, optionally ignoring common stop words or switching to 2-word phrases for SEO copy analysis. Your text is never uploaded — everything runs in the browser.",
+  "category": "Text",
+  "tags": ["utilities", "dev-tools", "word-count", "readability", "keyword-density"],
+  "thumbnail": "thumb.svg",
+  "entry": "tool.html"
+}

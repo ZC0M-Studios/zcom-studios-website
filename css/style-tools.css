@@ -1,0 +1,608 @@
+/* ========================================================
+    //ANCHOR [TOOLS_SHARED_STYLES]
+    FUNCTION: Shared Developer Tool Page Chrome
+-----------------------------------------------------------
+    Parameters: N/A
+    Returns: N/A
+    Description: Shared styling for all /tools/*.php utility pages.
+                 Matches the cyberterm palette so every tool page
+                 looks like part of the same terminal.
+    UniqueID: 900100
+=========================================================== */
+
+/* ---------- Layout ---------- */
+.tool-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.tool-section {
+    margin-bottom: 2rem;
+}
+
+.tool-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.tool-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+@media (max-width: 900px) {
+    .tool-grid-2,
+    .tool-grid-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Labels ---------- */
+.tool-label {
+    display: block;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #506070;
+    margin-bottom: 6px;
+}
+
+.tool-hint {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 10px;
+    color: #405060;
+    margin-top: 6px;
+}
+
+/* ---------- Inputs ---------- */
+.tool-textarea,
+.tool-input,
+.tool-select {
+    width: 100%;
+    font-family: "Share Tech Mono", "JetBrains Mono", monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    background: #0a1018;
+    border: 1px solid #2a4050;
+    color: #c8d8e8;
+    padding: 12px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tool-textarea {
+    min-height: 240px;
+    resize: vertical;
+    white-space: pre;
+    overflow-wrap: normal;
+    overflow-x: auto;
+}
+
+.tool-textarea.wrap {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+.tool-textarea:focus,
+.tool-input:focus,
+.tool-select:focus {
+    outline: none;
+    border-color: #3a7a88;
+    box-shadow: 0 0 10px rgba(74, 158, 173, 0.12);
+}
+
+.tool-textarea::placeholder,
+.tool-input::placeholder {
+    color: #405060;
+}
+
+.tool-select {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.tool-select option {
+    background: #0a1018;
+    color: #c8d8e8;
+}
+
+/* ---------- Toggles ---------- */
+.tool-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.tool-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 11px;
+    color: #7090a8;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.tool-toggle input {
+    accent-color: #4a9ead;
+    cursor: pointer;
+}
+
+/* ---------- Actions ---------- */
+.tool-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin: 1.25rem 0;
+    align-items: center;
+}
+
+/* ---------- Output ---------- */
+.tool-output {
+    background: #0a1018;
+    border: 1px solid #2a4050;
+    padding: 12px;
+    min-height: 240px;
+    overflow: auto;
+    max-height: 640px;
+}
+
+.tool-output pre,
+.tool-output code {
+    margin: 0;
+    color: #c8d8e8;
+    font-family: "Share Tech Mono", "JetBrains Mono", monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+.tool-output.placeholder pre {
+    color: #405060;
+}
+
+.tool-output-sm {
+    min-height: auto;
+}
+
+/* ---------- Messages ---------- */
+.tool-msg {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 11px;
+    padding: 10px 14px;
+    border: 1px solid;
+    margin: 1rem 0;
+    display: none;
+}
+
+.tool-msg.show {
+    display: block;
+}
+
+.tool-msg-ok {
+    color: #5aa878;
+    background: rgba(90, 168, 120, 0.08);
+    border-color: rgba(90, 168, 120, 0.35);
+}
+
+.tool-msg-err {
+    color: #c85050;
+    background: rgba(200, 80, 80, 0.08);
+    border-color: rgba(200, 80, 80, 0.35);
+}
+
+.tool-msg-warn {
+    color: #c8a050;
+    background: rgba(200, 160, 80, 0.08);
+    border-color: rgba(200, 160, 80, 0.35);
+}
+
+/* ---------- Stat tiles ---------- */
+.tool-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: #2a4050;
+    border: 1px solid #2a4050;
+    margin: 1.5rem 0;
+}
+
+.tool-stat {
+    background: #101a28;
+    padding: 1rem;
+    text-align: center;
+}
+
+.tool-stat-value {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 24px;
+    color: #4a9ead;
+    line-height: 1.2;
+    word-break: break-all;
+}
+
+.tool-stat-label {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #506070;
+    margin-top: 6px;
+}
+
+/* ---------- Key/value table ---------- */
+.tool-kv {
+    width: 100%;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 11px;
+    border-collapse: collapse;
+}
+
+.tool-kv th {
+    text-align: left;
+    padding: 8px;
+    font-weight: 400;
+    color: #506070;
+    border-bottom: 1px solid #2a4050;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+.tool-kv td {
+    padding: 8px;
+    color: #7090a8;
+    border-bottom: 1px solid #1a3040;
+    word-break: break-all;
+    vertical-align: top;
+}
+
+.tool-kv td.key {
+    color: #4a9ead;
+    white-space: nowrap;
+    width: 1%;
+}
+
+.tool-kv td.val {
+    color: #c8d8e8;
+}
+
+.tool-kv tr:hover td {
+    background: rgba(74, 158, 173, 0.03);
+}
+
+.tool-table-wrap {
+    overflow-x: auto;
+}
+
+/* ---------- Chips / badges ---------- */
+.tool-chip {
+    display: inline-block;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    background: #152030;
+    border: 1px solid #2a4050;
+    color: #7090a8;
+    margin-right: 6px;
+}
+
+.tool-chip.ok {
+    color: #5aa878;
+    border-color: rgba(90, 168, 120, 0.4);
+}
+
+.tool-chip.err {
+    color: #c85050;
+    border-color: rgba(200, 80, 80, 0.4);
+}
+
+.tool-chip.warn {
+    color: #c8a050;
+    border-color: rgba(200, 160, 80, 0.4);
+}
+
+/* ---------- Drop zone ---------- */
+.tool-dropzone {
+    border: 1px dashed #2a4050;
+    background: rgba(10, 16, 24, 0.6);
+    padding: 2.5rem 1rem;
+    text-align: center;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 11px;
+    color: #506070;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.tool-dropzone:hover,
+.tool-dropzone.dragover {
+    border-color: #3a7a88;
+    color: #7090a8;
+    background: rgba(74, 158, 173, 0.05);
+}
+
+/* ---------- Syntax / diff highlighting ---------- */
+.tok-key   { color: #4a9ead; }
+.tok-str   { color: #5aa878; }
+.tok-num   { color: #c8a050; }
+.tok-bool  { color: #c87090; }
+.tok-null  { color: #806080; }
+.tok-punct { color: #506070; }
+
+.diff-line {
+    display: block;
+    padding: 1px 8px;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    border-left: 3px solid transparent;
+}
+
+.diff-add {
+    background: rgba(90, 168, 120, 0.12);
+    border-left-color: #5aa878;
+    color: #a8d8bc;
+}
+
+.diff-del {
+    background: rgba(200, 80, 80, 0.12);
+    border-left-color: #c85050;
+    color: #e0a8a8;
+}
+
+.diff-ctx {
+    color: #7090a8;
+}
+
+.diff-gutter {
+    display: inline-block;
+    width: 3.5em;
+    color: #405060;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+mark.tool-hit {
+    background: rgba(74, 158, 173, 0.35);
+    color: #d8ecf4;
+    padding: 0 1px;
+    border-radius: 2px;
+}
+
+mark.tool-hit.alt {
+    background: rgba(200, 112, 144, 0.3);
+    color: #f0d0dc;
+}
+
+/* ---------- Color swatches ---------- */
+.tool-swatch {
+    width: 100%;
+    height: 90px;
+    border: 1px solid #2a4050;
+}
+
+.tool-swatch-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+    gap: 4px;
+}
+
+.tool-swatch-cell {
+    height: 56px;
+    border: 1px solid #1a3040;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 8px;
+    padding-bottom: 3px;
+    cursor: pointer;
+}
+
+/* ---------- Feature / how-to lists ---------- */
+.feature-list {
+    list-style: none;
+    padding-left: 0;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 12px;
+    color: #7090a8;
+}
+
+.feature-list li {
+    padding: 6px 0 6px 20px;
+    position: relative;
+    border-bottom: 1px solid #1a3040;
+}
+
+.feature-list li::before {
+    content: "\203A";
+    position: absolute;
+    left: 4px;
+    color: #4a9ead;
+}
+
+/* ---------- Breadcrumb ---------- */
+.tool-breadcrumb {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #405060;
+    margin-bottom: 1.5rem;
+}
+
+.tool-breadcrumb a {
+    color: #506070;
+    text-decoration: none;
+}
+
+.tool-breadcrumb a:hover {
+    color: #4a9ead;
+}
+
+.tool-breadcrumb .sep {
+    color: #2a4050;
+    margin: 0 8px;
+}
+
+/* ---------- Markdown / rendered preview ---------- */
+.tool-preview {
+    background: #0a1018;
+    border: 1px solid #2a4050;
+    padding: 1.5rem;
+    min-height: 240px;
+    max-height: 640px;
+    overflow: auto;
+    color: #c8d8e8;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.tool-preview h1,
+.tool-preview h2,
+.tool-preview h3 {
+    color: #4a9ead;
+    margin: 1.2em 0 0.5em;
+    font-family: "Share Tech Mono", monospace;
+}
+
+.tool-preview h1 { font-size: 22px; }
+.tool-preview h2 { font-size: 18px; }
+.tool-preview h3 { font-size: 15px; }
+
+.tool-preview a { color: #4a9ead; }
+.tool-preview code {
+    background: #152030;
+    padding: 1px 5px;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 12px;
+    color: #c8a050;
+}
+
+.tool-preview pre {
+    background: #152030;
+    border: 1px solid #2a4050;
+    padding: 12px;
+    overflow-x: auto;
+}
+
+.tool-preview pre code {
+    background: none;
+    padding: 0;
+    color: #c8d8e8;
+}
+
+.tool-preview blockquote {
+    border-left: 3px solid #2a4050;
+    padding-left: 1rem;
+    color: #7090a8;
+    margin-left: 0;
+}
+
+.tool-preview table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.tool-preview th,
+.tool-preview td {
+    border: 1px solid #2a4050;
+    padding: 6px 8px;
+}
+
+.tool-preview img {
+    max-width: 100%;
+}
+
+.tool-preview hr {
+    border: none;
+    border-top: 1px solid #2a4050;
+}
+
+/* ---------- SERP / social card mockups ---------- */
+.serp-card {
+    background: #ffffff;
+    color: #202124;
+    padding: 16px;
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+}
+
+.serp-url { font-size: 12px; color: #202124; }
+.serp-title { font-size: 20px; color: #1a0dab; line-height: 1.3; margin: 4px 0; }
+.serp-desc { font-size: 14px; color: #4d5156; line-height: 1.58; }
+
+.og-card {
+    background: #ffffff;
+    border: 1px solid #dfe1e5;
+    max-width: 520px;
+    font-family: Helvetica, Arial, sans-serif;
+    overflow: hidden;
+}
+
+.og-card-img {
+    width: 100%;
+    aspect-ratio: 1200 / 630;
+    background: #e4e6eb center/cover no-repeat;
+    display: block;
+}
+
+.og-card-body { padding: 10px 12px; }
+.og-card-domain { font-size: 12px; color: #606770; text-transform: lowercase; }
+.og-card-title { font-size: 16px; color: #1d2129; font-weight: 600; margin: 3px 0; }
+.og-card-desc { font-size: 14px; color: #606770; }
+
+/* ---------- Tool index page extras ---------- */
+.tool-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.tool-filter {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 6px 14px;
+    background: #101a28;
+    border: 1px solid #2a4050;
+    color: #506070;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.tool-filter:hover {
+    border-color: #3a7a88;
+    color: #7090a8;
+}
+
+.tool-filter.active {
+    border-color: #4a9ead;
+    color: #4a9ead;
+    background: rgba(74, 158, 173, 0.08);
+}
+
+.tool-card-icon {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 2.25rem;
+    color: #4a9ead;
+    text-align: center;
+    margin: 1rem 0;
+    line-height: 1;
+}
+
+.tool-search {
+    max-width: 420px;
+    margin-bottom: 1.5rem;
+}

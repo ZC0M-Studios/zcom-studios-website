@@ -1,0 +1,10 @@
+{
+  "title": "Image Compressor & Converter",
+  "date": "2026-08-06",
+  "description": "Compress, resize and convert JPG, PNG and WebP images entirely in the browser using the Canvas API — no uploads and no file size limits.",
+  "body": "Drop one or more images to re-encode them at an adjustable quality as JPEG, WebP or lossless PNG, with an optional max width to downscale oversized photos before compressing. Per-image results show the size before and after, the saving percentage and the output dimensions, alongside batch totals for original size, compressed size and percent saved.\n\nImages are decoded and re-encoded with the Canvas API locally, so nothing is uploaded and no server ever sees the photos. Files download individually or as a staggered batch, and the results list flags cases where re-encoding an already-compressed JPEG produced a larger file.",
+  "category": "Design",
+  "tags": ["utilities", "dev-tools", "image", "compress", "webp"],
+  "thumbnail": "thumb.svg",
+  "entry": "tool.html"
+}

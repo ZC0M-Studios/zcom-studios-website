@@ -1,0 +1,10 @@
+{
+  "title": "Markdown Previewer & HTML Converter",
+  "date": "2026-08-06",
+  "description": "Markdown editor with live split preview — write Markdown, see the rendered output instantly, and export clean HTML. Supports tables, task lists and fenced code blocks.",
+  "body": "Write Markdown on the left and see it rendered live on the right, with a formatting toolbar, word/character/reading-time stats and a generated-HTML pane ready to copy or download. Supported syntax covers ATX and setext headings, bold/italic/strikethrough, fenced and indented code blocks, nested and task lists, tables with alignment, blockquotes, horizontal rules, links and images.\n\nThe renderer is dependency-free and escapes all HTML in the source by default, so untrusted Markdown cannot inject scripts into the preview. The exported HTML is clean and unstyled, ready to drop into your own template.",
+  "category": "Text",
+  "tags": ["utilities", "dev-tools", "markdown", "preview", "html"],
+  "thumbnail": "thumb.svg",
+  "entry": "tool.html"
+}

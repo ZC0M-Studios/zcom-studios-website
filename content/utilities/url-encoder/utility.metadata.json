@@ -1,0 +1,10 @@
+{
+  "title": "URL Encoder, Decoder & Query String Parser",
+  "date": "2026-08-06",
+  "description": "Percent-encode and decode strings in encodeURIComponent, encodeURI or form/+ style, and break any URL into its components with a full query parameter table — 100% client-side.",
+  "body": "Three encoding modes side by side: encodeURIComponent for parameter values, encodeURI for whole URLs, and form/+ style where spaces become plus signs — the mode mismatch behind most broken links. Decoded and encoded text sit in paired boxes so you can convert in either direction, with a warning when a string looks double-encoded.\n\nPaste any URL and it is parsed live into scheme, host, port, path, query, fragment and origin, with every query parameter shown raw and decoded in a table you can copy out as JSON. Nothing leaves your browser, so internal URLs and signed links stay private.",
+  "category": "Encoding",
+  "tags": ["utilities", "dev-tools", "url", "percent-encoding", "query-string"],
+  "thumbnail": "thumb.svg",
+  "entry": "tool.html"
+}

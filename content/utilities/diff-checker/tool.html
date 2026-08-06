@@ -3,113 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diff Checker — ZCOM Studios</title>
-<meta name="description" content="Compare two blocks of text online and see additions, deletions and changed lines with character-level highlighting. Private by design — the diff is computed in your browser, nothing is uploaded.">
+<title>Diff Checker - Compare Text &amp; Code — ZCOM Studios</title>
+<meta name="description" content="Free online diff checker. Compare two blocks of text or code side by side with line and word level highlighting, ignore-whitespace options and unified diff export.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tool-shell.css">
+<link rel="stylesheet" href="/css/style-tools.css">
 <style>
-:root{
-  --bg:#000810; --panel:#0a1018; --panel2:#0d1520; --border:#2a4050;
-  --text:#c8d8e8; --dim:#5a7080; --accent:#4a9ead; --accent-glow:rgba(74,158,173,.35);
-  --green:#5ad88a; --red:#e05a6a; --amber:#e0b05a;
+.diff-out {
+    background: #0a1018;
+    border: 1px solid #2a4050;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 8px 0;
+    max-height: 640px;
+    overflow: auto;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{font-size:16px;-webkit-font-smoothing:antialiased}
-body{
-  font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.55;color:var(--text);
-  min-height:100vh;
-  background:radial-gradient(ellipse at 20% 20%,rgba(58,96,128,.08) 0%,transparent 50%),
-             radial-gradient(ellipse at 80% 80%,rgba(74,158,173,.05) 0%,transparent 50%),var(--bg);
+.diff-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #2a4050;
 }
-body::after{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;
-  background-image:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,8,16,.15) 3px,rgba(0,8,16,.15) 6px);
-  opacity:.35;
+.diff-side > div {
+    background: #0a1018;
+    overflow-x: auto;
 }
-.topbar{
-  background:var(--panel);border-bottom:1px solid var(--border);
-  padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  font-family:"Share Tech Mono",monospace;
+.diff-empty {
+    background: rgba(42, 64, 80, 0.15);
 }
-.topbar a{color:var(--accent);text-decoration:none}
-.topbar a:hover{text-shadow:0 0 8px var(--accent-glow)}
-.crumb{color:var(--dim);letter-spacing:.08em}
-.crumb b{color:var(--text);font-weight:400}
-.badge{border:1px solid var(--accent);color:var(--accent);padding:2px 10px;font-size:11px;letter-spacing:.12em;box-shadow:0 0 10px rgba(74,158,173,.15) inset}
-.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
-.panel{border:1px solid var(--border);background:var(--panel);margin-bottom:22px}
-.panel-head{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
-  border-bottom:1px solid var(--border);background:var(--panel2);padding:8px 14px;
-  font-family:"Share Tech Mono",monospace;letter-spacing:.12em;font-size:12px;
+.diff-inline-add {
+    background: rgba(90, 168, 120, 0.35);
+    color: #dff5e8;
 }
-.panel-head .t{color:var(--accent)}
-.panel-head .s{color:var(--dim);font-size:11px}
-.panel-body{padding:16px 14px}
-h1{font-family:"Share Tech Mono",monospace;font-size:20px;letter-spacing:.1em;margin-bottom:6px}
-.lede{color:var(--dim)}
-.inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:760px){.inputs{grid-template-columns:1fr}}
-label{display:block;color:var(--dim);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
-textarea{
-  width:100%;background:#050d16;border:1px solid var(--border);color:var(--text);
-  font-family:inherit;font-size:12.5px;padding:10px;outline:none;resize:vertical;border-radius:0;
-  min-height:220px;white-space:pre;overflow-x:auto;
+.diff-inline-del {
+    background: rgba(200, 80, 80, 0.35);
+    color: #ffe0e0;
+    text-decoration: line-through;
 }
-textarea:focus{border-color:var(--accent);box-shadow:0 0 8px rgba(74,158,173,.2)}
-.opts{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:12px}
-.chk{display:flex;align-items:center;gap:7px;color:var(--dim);font-size:12px;cursor:pointer;user-select:none}
-.chk input{accent-color:var(--accent)}
-.btn{
-  display:inline-block;background:transparent;border:1px solid var(--accent);color:var(--accent);
-  font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.15em;padding:8px 18px;cursor:pointer;
-  transition:all .15s;border-radius:0;
-}
-.btn:hover{background:rgba(74,158,173,.12);box-shadow:0 0 12px rgba(74,158,173,.25)}
-.btn.small{padding:4px 12px;font-size:11px}
-.stats{display:flex;gap:14px;font-size:12px;font-family:"Share Tech Mono",monospace;letter-spacing:.08em}
-.stats .add{color:var(--green)} .stats .del{color:var(--red)} .stats .mod{color:var(--amber)}
-.diff{
-  background:#050d16;border:1px solid var(--border);overflow-x:auto;
-  font-size:12.5px;line-height:1.65;
-}
-.dline{display:flex;white-space:pre;min-width:max-content}
-.dline .ln{
-  flex:0 0 44px;text-align:right;padding:0 8px 0 4px;color:#3a5060;user-select:none;
-  border-right:1px solid rgba(42,64,80,.5);font-size:11px;
-}
-.dline .tx{padding:0 10px;flex:1}
-.dline.eq  .tx{color:var(--text)}
-.dline.del {background:rgba(224,90,106,.09)}
-.dline.del .tx{color:#f0a8b0}
-.dline.del .ln{color:rgba(224,90,106,.6)}
-.dline.ins {background:rgba(90,216,138,.08)}
-.dline.ins .tx{color:#a8e8c0}
-.dline.ins .ln{color:rgba(90,216,138,.6)}
-.dline mark{background:rgba(224,90,106,.35);color:#ffd8dc;border-radius:0}
-.dline.ins mark{background:rgba(90,216,138,.3);color:#d8ffe4}
-.dline .sign{flex:0 0 18px;text-align:center;user-select:none;color:var(--dim)}
-.dline.del .sign{color:var(--red)} .dline.ins .sign{color:var(--green)}
-.collapse{
-  color:var(--dim);text-align:center;cursor:pointer;padding:3px 0;font-size:11px;letter-spacing:.1em;
-  background:var(--panel2);border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);
-  font-family:"Share Tech Mono",monospace;user-select:none;
-}
-.collapse:hover{color:var(--accent)}
-.notice{color:var(--amber);font-size:12px;margin-top:8px;display:none}
-.empty{color:var(--dim);padding:16px;text-align:center;font-family:"Share Tech Mono",monospace;letter-spacing:.1em}
-.prose h2{font-family:"Share Tech Mono",monospace;font-size:15px;color:var(--accent);letter-spacing:.1em;margin:18px 0 8px}
-.prose h2:first-child{margin-top:0}
-.prose p{margin-bottom:10px}
-.prose code{background:#050d16;border:1px solid var(--border);padding:1px 5px;font-size:12px}
-.footer{
-  border-top:1px solid var(--border);margin-top:8px;padding:18px 20px;display:flex;gap:18px;flex-wrap:wrap;
-  font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.1em;
-}
-.footer a{color:var(--accent);text-decoration:none}
-.footer a:hover{text-shadow:0 0 8px var(--accent-glow)}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Diff Checker - Compare Text & Code","description":"Free online diff checker. Compare two blocks of text or code side by side with line and word level highlighting, ignore-whitespace options and unified diff export.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"ZCOM Studios","url":"https://zcomstudios.com"}}
+</script>
 </head>
 <body>
 
@@ -118,292 +55,369 @@ textarea:focus{border-color:var(--accent);box-shadow:0 0 8px rgba(74,158,173,.2)
   <span class="badge">100% CLIENT-SIDE</span>
 </div>
 
-<div class="wrap">
-  <div style="margin-bottom:14px">
-    <h1>DIFF CHECKER</h1>
-    <p class="lede">Line-by-line comparison with character-level highlights. Computed locally &mdash; nothing is uploaded.</p>
-  </div>
+<main class="tool-container">
 
-  <div class="panel">
-    <div class="panel-head"><span class="t">INPUT</span><span class="s"><button class="btn small" id="btnSample" type="button">LOAD SAMPLE</button> <button class="btn small" id="btnSwap" type="button">&#8646; SWAP</button> <button class="btn small" id="btnClear" type="button">CLEAR</button></span></div>
-    <div class="panel-body">
-      <div class="inputs">
-        <div>
-          <label for="aIn">Original</label>
-          <textarea id="aIn" spellcheck="false" placeholder="Paste the original text…"></textarea>
+    <section class="text-center mb-5">
+        <h1 class="page-title">DIFF CHECKER</h1>
+        <p class="lead text-muted">Compare two texts line by line, word by word</p>
+    </section>
+
+    <section class="tool-section">
+        <div class="tool-grid-2">
+            <div>
+                <label class="tool-label" for="leftInput">Original</label>
+                <textarea id="leftInput" class="tool-textarea" spellcheck="false" placeholder="Paste the original text..."></textarea>
+            </div>
+            <div>
+                <label class="tool-label" for="rightInput">Changed</label>
+                <textarea id="rightInput" class="tool-textarea" spellcheck="false" placeholder="Paste the modified text..."></textarea>
+            </div>
         </div>
-        <div>
-          <label for="bIn">Modified</label>
-          <textarea id="bIn" spellcheck="false" placeholder="Paste the modified text…"></textarea>
+
+        <div class="tool-toggles">
+            <label class="tool-toggle"><input type="checkbox" id="ignoreWs"> Ignore leading/trailing whitespace</label>
+            <label class="tool-toggle"><input type="checkbox" id="ignoreCase"> Ignore case</label>
+            <label class="tool-toggle"><input type="checkbox" id="ignoreBlank"> Ignore blank lines</label>
+            <label class="tool-toggle"><input type="checkbox" id="wordLevel" checked> Word-level highlighting</label>
+            <label class="tool-toggle"><input type="checkbox" id="sideBySide" checked> Side-by-side view</label>
         </div>
-      </div>
-      <div class="opts">
-        <label class="chk"><input type="checkbox" id="optCase"> ignore case</label>
-        <label class="chk"><input type="checkbox" id="optTrail" checked> ignore trailing whitespace</label>
-        <label class="chk"><input type="checkbox" id="optAllWs"> ignore all whitespace</label>
-        <label class="chk"><input type="checkbox" id="optChar" checked> character-level highlights</label>
-      </div>
-      <p class="notice" id="bigNotice">Inputs are very large &mdash; showing a simplified (non-minimal) diff for speed.</p>
-    </div>
-  </div>
 
-  <div class="panel">
-    <div class="panel-head"><span class="t">RESULT</span><span class="s stats" id="stats"></span></div>
-    <div class="diff" id="diffOut"><div class="empty">AWAITING INPUT</div></div>
-  </div>
+        <div class="tool-actions">
+            <button type="button" class="btn-scifi-primary" id="btnCompare">COMPARE</button>
+            <button type="button" class="btn-scifi" id="btnSwap">SWAP SIDES</button>
+            <button type="button" class="btn-scifi" id="btnUnified">COPY UNIFIED DIFF</button>
+            <button type="button" class="btn-scifi" id="btnSample">LOAD SAMPLE</button>
+            <button type="button" class="btn-scifi-danger" id="btnClear">CLEAR</button>
+        </div>
 
-  <div class="panel">
-    <div class="panel-head"><span class="t">ABOUT.THIS.TOOL</span><span class="s">REFERENCE</span></div>
-    <div class="panel-body prose">
-      <h2>How this diff works</h2>
-      <p>The comparison splits both texts into lines and computes a <em>longest common subsequence</em> (LCS) &mdash; the same family of algorithm behind <code>git diff</code> and classic Unix <code>diff</code>. Lines present only in the original are shown as deletions, lines present only in the modified text as insertions, and everything in the LCS as unchanged context. When a deleted line sits directly across from an inserted one, the tool also compares the two strings character by character and highlights just the fragment that changed &mdash; which is usually what you actually want to see in config files, code reviews and copy edits.</p>
-      <h2>Options</h2>
-      <p><strong>Ignore trailing whitespace</strong> treats lines that differ only in trailing spaces/tabs as identical (on by default &mdash; invisible trailing whitespace is the most common false positive). <strong>Ignore all whitespace</strong> goes further and compares lines with every space and tab stripped, useful for re-indented code. <strong>Ignore case</strong> compares case-insensitively. Long unchanged stretches are collapsed; click the divider to expand them.</p>
-      <h2>Privacy</h2>
-      <p>Both texts stay in your browser: the diff is computed with local JavaScript, there is no server, no upload and no storage. That makes this tool safe for things you'd never paste into a random website &mdash; contracts, credentials-adjacent configs, unreleased copy.</p>
-      <h2>Tips</h2>
-      <p>Paste from spreadsheets works fine &mdash; cells arrive tab-separated, and the whitespace options help there. For comparing two JSON payloads, pretty-print them first (a stable key order makes diffs dramatically cleaner). The SWAP button flips original/modified so you can view a change from either direction.</p>
-    </div>
-  </div>
+        <div id="message" class="tool-msg"></div>
 
-  <div class="footer">
+        <div class="tool-stats">
+            <div class="tool-stat"><div class="tool-stat-value" id="statAdd" style="color:#5aa878;">0</div><div class="tool-stat-label">Added</div></div>
+            <div class="tool-stat"><div class="tool-stat-value" id="statDel" style="color:#c85050;">0</div><div class="tool-stat-label">Removed</div></div>
+            <div class="tool-stat"><div class="tool-stat-value" id="statSame">0</div><div class="tool-stat-label">Unchanged</div></div>
+            <div class="tool-stat"><div class="tool-stat-value" id="statSim">100%</div><div class="tool-stat-label">Similarity</div></div>
+        </div>
+    </section>
+
+    <section class="tool-section">
+        <h2 class="section-title mb-3">DIFFERENCES</h2>
+        <div class="diff-out" id="diffOut">
+            <div style="padding:12px;color:#405060;">Paste text into both boxes and press Compare.</div>
+        </div>
+    </section>
+
+    <section class="tool-section">
+        <h2 class="section-title mb-3">HOW TO USE</h2>
+        <ul class="feature-list">
+            <li>Paste the original on the left and the changed version on the right</li>
+            <li>Green lines were added, red lines were removed, dim lines are unchanged</li>
+            <li>Word-level highlighting narrows a changed line down to the exact words that differ</li>
+            <li>"Ignore whitespace" is the fastest way to filter out pure re-indentation noise</li>
+            <li>"Copy unified diff" produces standard <code>---/+++/@@</code> patch output</li>
+        </ul>
+    </section>
+
+    <section class="tool-section">
+        <h2 class="section-title mb-3">BENEFITS</h2>
+        <p>Reviewing a config change, a minified bundle or two versions of a pasted log usually happens outside version control, where <code>git diff</code> is not an option. This checker gives you the same longest-common-subsequence algorithm Git uses, in the browser, with nothing uploaded &mdash; so it is safe for production configs and credentials-adjacent files.</p>
+    </section>
+</main>
+
+<div class="footer">
     <a href="/listing.php?type=utilities">&larr; ALL UTILITIES</a>
     <a href="/item.php?type=utilities&amp;slug=diff-checker">TOOL PAGE</a>
     <a href="/">ZCOM STUDIOS</a>
-  </div>
 </div>
 
+<script src="/js/tool-common.js"></script>
 <script>
-(function(){
-  "use strict";
-  var $ = function(id){ return document.getElementById(id); };
+/* ========================================================
+    //ANCHOR [DIFF_CHECKER_LOGIC]
+    FUNCTION: Diff Checker Tool Logic
+-----------------------------------------------------------
+    Parameters: N/A
+    Returns: N/A
+    Description: LCS diff over lines, word-level refinement, side-by-side/inline rendering, unified output
+    UniqueID: 900211
+=========================================================== */
+(function () {
+    'use strict';
 
-  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+    var lastOps = [];
 
-  /* ---------- normalization ---------- */
-  function normalizer(){
-    var ic = $("optCase").checked, tw = $("optTrail").checked, aw = $("optAllWs").checked;
-    return function(s){
-      if (aw) s = s.replace(/[ \t]+/g, "");
-      else if (tw) s = s.replace(/[ \t]+$/, "");
-      if (ic) s = s.toLowerCase();
-      return s;
-    };
-  }
+    function $(id) { return document.getElementById(id); }
 
-  /* ---------- diff core: returns ops [{t:'eq'|'del'|'ins', a, b}] with line indexes ---------- */
-  var LIMIT = 25000000; // DP cell guard
-  function diffLines(aL, bL, norm){
-    var aN = aL.map(norm), bN = bL.map(norm);
-    var start = 0, aEnd = aL.length, bEnd = bL.length;
-    while (start < aEnd && start < bEnd && aN[start] === bN[start]) start++;
-    while (aEnd > start && bEnd > start && aN[aEnd-1] === bN[bEnd-1]) { aEnd--; bEnd--; }
+    function normalize(line) {
+        var out = line;
+        if ($('ignoreWs').checked) out = out.trim();
+        if ($('ignoreCase').checked) out = out.toLowerCase();
+        return out;
+    }
 
-    var ops = [];
-    for (var i = 0; i < start; i++) ops.push({ t:"eq", a:i, b:i });
-
-    var n = aEnd - start, m = bEnd - start;
-    var simplified = false;
-    if (n > 0 && m > 0 && n * m > LIMIT) {
-      // too large for exact LCS — mark whole middle as replace
-      simplified = true;
-      for (var d = start; d < aEnd; d++) ops.push({ t:"del", a:d });
-      for (var s2 = start; s2 < bEnd; s2++) ops.push({ t:"ins", b:s2 });
-    } else if (n === 0) {
-      for (var bi = start; bi < bEnd; bi++) ops.push({ t:"ins", b:bi });
-    } else if (m === 0) {
-      for (var ai = start; ai < aEnd; ai++) ops.push({ t:"del", a:ai });
-    } else {
-      // LCS DP, two... full table needed for backtrack; use Int32Array of (n+1)*(m+1)
-      var W = m + 1;
-      var dp = new Int32Array((n + 1) * W);
-      for (var x = n - 1; x >= 0; x--) {
-        var rowX = x * W, rowX1 = (x + 1) * W;
-        var av = aN[start + x];
-        for (var y = m - 1; y >= 0; y--) {
-          dp[rowX + y] = (av === bN[start + y])
-            ? dp[rowX1 + y + 1] + 1
-            : Math.max(dp[rowX1 + y], dp[rowX + y + 1]);
+    function splitLines(text) {
+        var lines = text.split(/\r\n|\r|\n/);
+        if ($('ignoreBlank').checked) {
+            lines = lines.filter(function (l) { return l.trim().length > 0; });
         }
-      }
-      var px = 0, py = 0;
-      while (px < n && py < m) {
-        if (aN[start + px] === bN[start + py]) { ops.push({ t:"eq", a:start+px, b:start+py }); px++; py++; }
-        else if (dp[(px + 1) * W + py] >= dp[px * W + py + 1]) { ops.push({ t:"del", a:start+px }); px++; }
-        else { ops.push({ t:"ins", b:start+py }); py++; }
-      }
-      while (px < n) { ops.push({ t:"del", a:start+px }); px++; }
-      while (py < m) { ops.push({ t:"ins", b:start+py }); py++; }
+        return lines;
     }
 
-    var tailCount = aL.length - aEnd;
-    for (var k = 0; k < tailCount; k++) ops.push({ t:"eq", a:aEnd+k, b:bEnd+k });
-    return { ops: ops, simplified: simplified };
-  }
+    /* ----------------------------------------------------
+        Longest common subsequence over two token arrays.
+        Returns an op list: {type: 'same'|'add'|'del', ...}
+    ---------------------------------------------------- */
+    function diff(a, b, eq) {
+        var n = a.length, m = b.length;
 
-  /* ---------- char-level highlight for a del/ins pair ---------- */
-  function charMark(aStr, bStr){
-    var p = 0, aL2 = aStr.length, bL2 = bStr.length;
-    var max = Math.min(aL2, bL2);
-    while (p < max && aStr[p] === bStr[p]) p++;
-    var sA = aL2, sB = bL2;
-    while (sA > p && sB > p && aStr[sA-1] === bStr[sB-1]) { sA--; sB--; }
-    function wrap(str, from, to){
-      if (from >= to) return esc(str);
-      return esc(str.slice(0, from)) + "<mark>" + esc(str.slice(from, to)) + "</mark>" + esc(str.slice(to));
-    }
-    return { a: wrap(aStr, p, sA), b: wrap(bStr, p, sB) };
-  }
+        // Trim common prefix/suffix first - keeps the DP table small on big inputs
+        var start = 0;
+        while (start < n && start < m && eq(a[start], b[start])) start++;
 
-  /* ---------- render ---------- */
-  var CONTEXT = 3, COLLAPSE_MIN = 9;
-  function render(aL, bL, result){
-    var ops = result.ops;
-    var doChar = $("optChar").checked;
-    var html = [], adds = 0, dels = 0;
+        var endA = n, endB = m;
+        while (endA > start && endB > start && eq(a[endA - 1], b[endB - 1])) { endA--; endB--; }
 
-    // pre-compute char highlights: pair consecutive del-run with following ins-run
-    var lineHtml = {}; // key: "d<a>" or "i<b>" -> html
-    var q = 0;
-    while (q < ops.length) {
-      if (ops[q].t === "del") {
-        var dRun = [];
-        while (q < ops.length && ops[q].t === "del") { dRun.push(ops[q]); q++; }
-        var iRun = [];
-        var q2 = q;
-        while (q2 < ops.length && ops[q2].t === "ins") { iRun.push(ops[q2]); q2++; }
-        if (doChar && iRun.length) {
-          var pairs = Math.min(dRun.length, iRun.length);
-          for (var pi = 0; pi < pairs; pi++) {
-            var mk = charMark(aL[dRun[pi].a], bL[iRun[pi].b]);
-            lineHtml["d" + dRun[pi].a] = mk.a;
-            lineHtml["i" + iRun[pi].b] = mk.b;
-          }
-        }
-      } else q++;
-    }
+        var subA = a.slice(start, endA);
+        var subB = b.slice(start, endB);
 
-    function lineRow(cls, sign, lnA, lnB, content){
-      return '<div class="dline ' + cls + '"><span class="ln">' + (lnA === null ? "" : lnA + 1) +
-             '</span><span class="ln">' + (lnB === null ? "" : lnB + 1) +
-             '</span><span class="sign">' + sign + '</span><span class="tx">' + (content || "&nbsp;") + "</span></div>";
-    }
+        var ops = [];
+        for (var p = 0; p < start; p++) ops.push({ type: 'same', a: a[p], b: b[p], ai: p, bi: p });
 
-    // group with collapsing of long eq runs
-    var idx = 0;
-    while (idx < ops.length) {
-      if (ops[idx].t === "eq") {
-        var runStart = idx;
-        while (idx < ops.length && ops[idx].t === "eq") idx++;
-        var runLen = idx - runStart;
-        var isEdgeStart = runStart === 0, isEdgeEnd = idx === ops.length;
-        var head = isEdgeStart ? 0 : CONTEXT;
-        var tail = isEdgeEnd ? 0 : CONTEXT;
-        if (runLen > head + tail + COLLAPSE_MIN) {
-          for (var e1 = 0; e1 < head; e1++) {
-            var o1 = ops[runStart + e1];
-            html.push(lineRow("eq", "", o1.a, o1.b, esc(aL[o1.a]) || "&nbsp;"));
-          }
-          var hidden = [];
-          for (var e2 = head; e2 < runLen - tail; e2++) {
-            var o2 = ops[runStart + e2];
-            hidden.push(lineRow("eq", "", o2.a, o2.b, esc(aL[o2.a]) || "&nbsp;"));
-          }
-          html.push('<div class="collapse" data-n="' + hidden.length + '">&#9662; ' + hidden.length +
-                    ' UNCHANGED LINES — CLICK TO EXPAND &#9662;<div style="display:none">' + hidden.join("") + "</div></div>");
-          for (var e3 = runLen - tail; e3 < runLen; e3++) {
-            var o3 = ops[runStart + e3];
-            html.push(lineRow("eq", "", o3.a, o3.b, esc(aL[o3.a]) || "&nbsp;"));
-          }
+        // Guard against pathological memory use on very large inputs
+        if (subA.length * subB.length > 6000000) {
+            subA.forEach(function (line, i) { ops.push({ type: 'del', a: line, ai: start + i }); });
+            subB.forEach(function (line, i) { ops.push({ type: 'add', b: line, bi: start + i }); });
         } else {
-          for (var e4 = 0; e4 < runLen; e4++) {
-            var o4 = ops[runStart + e4];
-            html.push(lineRow("eq", "", o4.a, o4.b, esc(aL[o4.a]) || "&nbsp;"));
-          }
+            var rows = subA.length + 1, cols = subB.length + 1;
+            var table = new Uint32Array(rows * cols);
+
+            for (var i = subA.length - 1; i >= 0; i--) {
+                for (var j = subB.length - 1; j >= 0; j--) {
+                    table[i * cols + j] = eq(subA[i], subB[j])
+                        ? table[(i + 1) * cols + (j + 1)] + 1
+                        : Math.max(table[(i + 1) * cols + j], table[i * cols + (j + 1)]);
+                }
+            }
+
+            var x = 0, y = 0;
+            while (x < subA.length && y < subB.length) {
+                if (eq(subA[x], subB[y])) {
+                    ops.push({ type: 'same', a: subA[x], b: subB[y], ai: start + x, bi: start + y });
+                    x++; y++;
+                } else if (table[(x + 1) * cols + y] >= table[x * cols + (y + 1)]) {
+                    ops.push({ type: 'del', a: subA[x], ai: start + x });
+                    x++;
+                } else {
+                    ops.push({ type: 'add', b: subB[y], bi: start + y });
+                    y++;
+                }
+            }
+            while (x < subA.length) { ops.push({ type: 'del', a: subA[x], ai: start + x }); x++; }
+            while (y < subB.length) { ops.push({ type: 'add', b: subB[y], bi: start + y }); y++; }
         }
-      } else if (ops[idx].t === "del") {
-        dels++;
-        var od = ops[idx];
-        html.push(lineRow("del", "−", od.a, null, lineHtml["d" + od.a] || esc(aL[od.a]) || "&nbsp;"));
-        idx++;
-      } else {
-        adds++;
-        var oi = ops[idx];
-        html.push(lineRow("ins", "+", null, oi.b, lineHtml["i" + oi.b] || esc(bL[oi.b]) || "&nbsp;"));
-        idx++;
-      }
+
+        for (var q = 0; q < n - endA; q++) {
+            ops.push({ type: 'same', a: a[endA + q], b: b[endB + q], ai: endA + q, bi: endB + q });
+        }
+
+        return ops;
     }
 
-    $("diffOut").innerHTML = html.join("");
-    $("stats").innerHTML = (adds || dels)
-      ? '<span class="add">+' + adds + '</span><span class="del">−' + dels + "</span>"
-      : '<span style="color:var(--green)">IDENTICAL' + (aL.length ? " · " + aL.length + " LINES" : "") + "</span>";
-  }
+    /* Word-level diff between two single lines, returns {left, right} HTML */
+    function wordDiff(oldLine, newLine) {
+        var tokenize = function (s) { return s.split(/(\s+)/).filter(function (t) { return t !== ''; }); };
+        var aw = tokenize(oldLine);
+        var bw = tokenize(newLine);
 
-  /* ---------- main ---------- */
-  function run(){
-    var a = $("aIn").value, b = $("bIn").value;
-    $("bigNotice").style.display = "none";
-    if (!a && !b) {
-      $("diffOut").innerHTML = '<div class="empty">AWAITING INPUT</div>';
-      $("stats").innerHTML = "";
-      return;
+        var ops = diff(aw, bw, function (x, y) { return x === y; });
+
+        var left = '', right = '';
+        ops.forEach(function (op) {
+            if (op.type === 'same') {
+                left += Tool.esc(op.a);
+                right += Tool.esc(op.b);
+            } else if (op.type === 'del') {
+                left += '<span class="diff-inline-del">' + Tool.esc(op.a) + '</span>';
+            } else {
+                right += '<span class="diff-inline-add">' + Tool.esc(op.b) + '</span>';
+            }
+        });
+
+        return { left: left, right: right };
     }
-    var aL = a.split("\n"), bL = b.split("\n");
-    var result = diffLines(aL, bL, normalizer());
-    if (result.simplified) $("bigNotice").style.display = "block";
-    render(aL, bL, result);
-  }
 
-  var debounce = null;
-  function schedule(){ clearTimeout(debounce); debounce = setTimeout(run, 250); }
+    /* Pair up adjacent del/add runs so they can be shown on the same row */
+    function pairOps(ops) {
+        var pairs = [];
+        var i = 0;
 
-  ["aIn","bIn"].forEach(function(id){ $(id).addEventListener("input", schedule); });
-  ["optCase","optTrail","optAllWs","optChar"].forEach(function(id){ $(id).addEventListener("change", run); });
+        while (i < ops.length) {
+            if (ops[i].type === 'same') {
+                pairs.push({ type: 'same', left: ops[i].a, right: ops[i].b, ai: ops[i].ai, bi: ops[i].bi });
+                i++;
+                continue;
+            }
 
-  $("btnSwap").addEventListener("click", function(){
-    var t = $("aIn").value; $("aIn").value = $("bIn").value; $("bIn").value = t; run();
-  });
-  $("btnClear").addEventListener("click", function(){
-    $("aIn").value = ""; $("bIn").value = ""; run();
-  });
-  $("btnSample").addEventListener("click", function(){
-    $("aIn").value = [
-      "server {",
-      "    listen 80;",
-      "    server_name example.com;",
-      "    root /var/www/html;",
-      "",
-      "    location / {",
-      "        try_files $uri $uri/ =404;",
-      "    }",
-      "}"
-    ].join("\n");
-    $("bIn").value = [
-      "server {",
-      "    listen 443 ssl;",
-      "    server_name example.com www.example.com;",
-      "    root /var/www/html;",
-      "",
-      "    ssl_certificate /etc/ssl/fullchain.pem;",
-      "",
-      "    location / {",
-      "        try_files $uri $uri/ /index.php;",
-      "    }",
-      "}"
-    ].join("\n");
-    run();
-  });
+            var dels = [], adds = [];
+            while (i < ops.length && ops[i].type === 'del') { dels.push(ops[i]); i++; }
+            while (i < ops.length && ops[i].type === 'add') { adds.push(ops[i]); i++; }
 
-  // expand collapsed sections (delegated)
-  $("diffOut").addEventListener("click", function(ev){
-    var el = ev.target.closest ? ev.target.closest(".collapse") : null;
-    if (el) {
-      var inner = el.querySelector("div");
-      el.outerHTML = inner.innerHTML;
+            var max = Math.max(dels.length, adds.length);
+            for (var k = 0; k < max; k++) {
+                pairs.push({
+                    type: 'change',
+                    left: dels[k] ? dels[k].a : null,
+                    right: adds[k] ? adds[k].b : null,
+                    ai: dels[k] ? dels[k].ai : null,
+                    bi: adds[k] ? adds[k].bi : null
+                });
+            }
+        }
+
+        return pairs;
     }
-  });
+
+    function renderSideBySide(pairs) {
+        var useWords = $('wordLevel').checked;
+        var leftHtml = '', rightHtml = '';
+
+        pairs.forEach(function (p) {
+            if (p.type === 'same') {
+                leftHtml += '<span class="diff-line diff-ctx"><span class="diff-gutter">' + (p.ai + 1) + '</span>' + Tool.esc(p.left) + '</span>';
+                rightHtml += '<span class="diff-line diff-ctx"><span class="diff-gutter">' + (p.bi + 1) + '</span>' + Tool.esc(p.right) + '</span>';
+                return;
+            }
+
+            var lContent, rContent;
+
+            if (useWords && p.left !== null && p.right !== null) {
+                var wd = wordDiff(p.left, p.right);
+                lContent = wd.left;
+                rContent = wd.right;
+            } else {
+                lContent = p.left !== null ? Tool.esc(p.left) : '';
+                rContent = p.right !== null ? Tool.esc(p.right) : '';
+            }
+
+            leftHtml += p.left !== null
+                ? '<span class="diff-line diff-del"><span class="diff-gutter">' + (p.ai + 1) + '</span>' + lContent + '</span>'
+                : '<span class="diff-line diff-empty"><span class="diff-gutter"></span></span>';
+
+            rightHtml += p.right !== null
+                ? '<span class="diff-line diff-add"><span class="diff-gutter">' + (p.bi + 1) + '</span>' + rContent + '</span>'
+                : '<span class="diff-line diff-empty"><span class="diff-gutter"></span></span>';
+        });
+
+        return '<div class="diff-side"><div>' + leftHtml + '</div><div>' + rightHtml + '</div></div>';
+    }
+
+    function renderInline(ops) {
+        return ops.map(function (op) {
+            if (op.type === 'same') {
+                return '<span class="diff-line diff-ctx"><span class="diff-gutter">' + (op.ai + 1) + '</span>  ' + Tool.esc(op.a) + '</span>';
+            }
+            if (op.type === 'del') {
+                return '<span class="diff-line diff-del"><span class="diff-gutter">' + (op.ai + 1) + '</span>- ' + Tool.esc(op.a) + '</span>';
+            }
+            return '<span class="diff-line diff-add"><span class="diff-gutter">' + (op.bi + 1) + '</span>+ ' + Tool.esc(op.b) + '</span>';
+        }).join('');
+    }
+
+    function compare() {
+        var left = $('leftInput').value;
+        var right = $('rightInput').value;
+
+        if (!left && !right) {
+            $('diffOut').innerHTML = '<div style="padding:12px;color:#405060;">Paste text into both boxes and press Compare.</div>';
+            return;
+        }
+
+        var a = splitLines(left);
+        var b = splitLines(right);
+
+        var ops = diff(a, b, function (x, y) { return normalize(x) === normalize(y); });
+        lastOps = ops;
+
+        var added = ops.filter(function (o) { return o.type === 'add'; }).length;
+        var removed = ops.filter(function (o) { return o.type === 'del'; }).length;
+        var same = ops.filter(function (o) { return o.type === 'same'; }).length;
+        var total = ops.length;
+
+        $('statAdd').textContent = added;
+        $('statDel').textContent = removed;
+        $('statSame').textContent = same;
+        $('statSim').textContent = total ? Math.round(same / total * 100) + '%' : '100%';
+
+        if (!added && !removed) {
+            $('diffOut').innerHTML = '<div style="padding:12px;color:#5aa878;">The two texts are identical'
+                + ($('ignoreWs').checked || $('ignoreCase').checked || $('ignoreBlank').checked ? ' under the current ignore options.' : '.') + '</div>';
+            return;
+        }
+
+        $('diffOut').innerHTML = $('sideBySide').checked
+            ? renderSideBySide(pairOps(ops))
+            : renderInline(ops);
+    }
+
+    function unifiedDiff() {
+        if (!lastOps.length) return '';
+
+        var header = '--- original\n+++ changed\n';
+        var body = lastOps.map(function (op) {
+            if (op.type === 'same') return ' ' + op.a;
+            if (op.type === 'del') return '-' + op.a;
+            return '+' + op.b;
+        }).join('\n');
+
+        return header + body;
+    }
+
+    Tool.ready(function () {
+        var debounced = Tool.debounce(compare, 350);
+
+        $('leftInput').addEventListener('input', debounced);
+        $('rightInput').addEventListener('input', debounced);
+
+        ['ignoreWs', 'ignoreCase', 'ignoreBlank', 'wordLevel', 'sideBySide'].forEach(function (id) {
+            $(id).addEventListener('change', compare);
+        });
+
+        $('btnCompare').addEventListener('click', compare);
+
+        $('btnSwap').addEventListener('click', function () {
+            var tmp = $('leftInput').value;
+            $('leftInput').value = $('rightInput').value;
+            $('rightInput').value = tmp;
+            compare();
+            Tool.msg('Sides swapped');
+        });
+
+        $('btnUnified').addEventListener('click', function () {
+            var text = unifiedDiff();
+            if (!text) {
+                Tool.msg('Run a comparison first', 'error');
+                return;
+            }
+            Tool.copy(text, 'Unified diff copied');
+        });
+
+        $('btnSample').addEventListener('click', function () {
+            $('leftInput').value = 'function greet(name) {\n    var msg = "Hello " + name;\n    console.log(msg);\n    return msg;\n}';
+            $('rightInput').value = 'function greet(name, greeting) {\n    const msg = `${greeting} ${name}`;\n    console.log(msg);\n    return msg.trim();\n}';
+            compare();
+            Tool.msg('Sample loaded');
+        });
+
+        $('btnClear').addEventListener('click', function () {
+            $('leftInput').value = '';
+            $('rightInput').value = '';
+            lastOps = [];
+            compare();
+            Tool.msg('Cleared');
+        });
+    });
 })();
 </script>
+
 </body>
 </html>

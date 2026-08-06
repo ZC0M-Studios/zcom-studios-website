@@ -1,0 +1,10 @@
+{
+  "title": ".htaccess Rewrite Rule Tester",
+  "date": "2026-08-06",
+  "description": "Paste mod_rewrite rules and a test URL to see which RewriteRule matches, how each RewriteCond evaluates, and the final rewritten path.",
+  "body": "Simulates Apache mod_rewrite evaluation against a test URL: RewriteRule pattern matching with $1-$9 backreferences, RewriteCond checks against server variables like %{REQUEST_FILENAME}, %{HTTPS} and %{HTTP_HOST}, condition flags ([NC], [OR], the -f/-d file tests) and rule flags ([L], [R=301], [QSA], [F], [G], [END]). A step-by-step trace shows every rule in order with its match result and the reason it fired or was skipped, plus the final rewritten URL and outcome.\n\nSimulated server state (HTTPS, existing file or directory, HTTP host) is toggleable, and multi-pass processing detects redirect loops. Apache uses PCRE while this runs JavaScript regex, so treat the output as a fast sanity check rather than a substitute for testing on the server. Nothing pasted is transmitted anywhere.",
+  "category": "Testing",
+  "tags": ["utilities", "dev-tools", "htaccess", "mod-rewrite", "apache"],
+  "thumbnail": "thumb.svg",
+  "entry": "tool.html"
+}

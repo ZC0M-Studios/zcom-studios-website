@@ -1,0 +1,10 @@
+{
+  "title": "Color Converter & WCAG Contrast Checker",
+  "date": "2026-08-06",
+  "description": "Convert any CSS color between HEX, RGB, HSL, HSV, CMYK and OKLCH, check WCAG AA and AAA contrast ratios, and generate tint, shade and harmony palettes — 100% client-side.",
+  "body": "Parses any CSS color — HEX, rgb(), hsl() or a named color — and instantly lists every equivalent format: HEX, legacy and modern RGB, HSL, HSV/HSB, CMYK, OKLCH, relative luminance and decimal, each with a copy button. A 10-step tint and shade scale plus complementary, triadic, analogous, split-complement and tetradic harmonies are generated from the same color.\n\nThe contrast checker computes the WCAG 2.1 relative-luminance ratio between a foreground and background color — the same formula Lighthouse and axe use — and grades it against the AA and AAA thresholds for normal text, large text and UI components, with a live preview. All computation happens in the browser.",
+  "category": "Design",
+  "tags": ["utilities", "dev-tools", "color", "wcag", "contrast"],
+  "thumbnail": "thumb.svg",
+  "entry": "tool.html"
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Cron Expression Parser & Schedule Preview",
+  "date": "2026-08-06",
+  "description": "Translate any 5-field crontab expression into plain English and preview its next ten run times across timezones, with a field breakdown and common presets — 100% client-side.",
+  "body": "Parses standard 5-field crontab expressions — lists, ranges, steps, three-letter month and weekday names, and @hourly-style macros — into a plain-English description, a per-field expansion table and the next ten run times in a chosen timezone. Sixteen common presets load with one click, and a syntax reference covers every supported form.\n\nThe parser follows real cron semantics, including the gotcha where restricting both day-of-month and day-of-week combines them as OR rather than AND — it flags that case explicitly. All computation is local, so schedules from private infrastructure never leave the browser.",
+  "category": "Time",
+  "tags": ["utilities", "dev-tools", "cron", "crontab", "schedule"],
+  "thumbnail": "thumb.svg",
+  "entry": "tool.html"
+}

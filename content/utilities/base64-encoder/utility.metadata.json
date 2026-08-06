@@ -1,0 +1,10 @@
+{
+  "title": "Base64 Encoder & Decoder",
+  "date": "2026-08-06",
+  "description": "Encode and decode Base64 with full UTF-8 support, convert files to data URIs, and switch to the Base64URL variant — 100% client-side, nothing is uploaded.",
+  "body": "Encodes and decodes Base64 with correct UTF-8 handling: text passes through TextEncoder before btoa(), so emoji and accented characters round-trip intact where naive encoders fail. Options cover the Base64URL variant (-_ instead of +/, no padding) and 76-character MIME line wrapping, with live byte, character and size-overhead statistics.\n\nA second panel converts any file up to 20MB into a Base64 data URI via drag-and-drop, ready to copy as a raw URI, a CSS url() rule or an img tag. All conversion happens locally, so tokens and config blobs never leave the browser.",
+  "category": "Encoding",
+  "tags": ["utilities", "dev-tools", "base64", "encoding", "data-uri"],
+  "thumbnail": "thumb.svg",
+  "entry": "tool.html"
+}

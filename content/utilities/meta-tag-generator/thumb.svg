@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+<rect width="320" height="180" fill="#000810"/>
+<rect x="10" y="10" width="300" height="160" fill="none" stroke="#4a9ead" stroke-width="1" opacity="0.5"/>
+<g font-family="monospace" font-size="9" fill="#4a9ead" opacity="0.55">
+<text x="24" y="32">&lt;meta og:title&gt;</text>
+<text x="24" y="46">&lt;meta twitter:card&gt;</text>
+</g>
+<g opacity="0.5">
+<rect x="236" y="128" width="60" height="30" fill="none" stroke="#4a9ead" stroke-width="1"/>
+<rect x="240" y="132" width="52" height="10" fill="#4a9ead" opacity="0.4"/>
+<line x1="240" y1="148" x2="284" y2="148" stroke="#4a9ead" stroke-width="1"/>
+<line x1="240" y1="153" x2="272" y2="153" stroke="#4a9ead" stroke-width="1"/>
+</g>
+<text x="160" y="92" text-anchor="middle" fill="#4a9ead" font-family="monospace" font-size="17">META TAG GENERATOR</text>
+<text x="160" y="116" text-anchor="middle" fill="#7090a8" font-family="monospace" font-size="11">GENERATORS — CLIENT-SIDE</text>
+</svg>
