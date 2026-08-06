@@ -3,6 +3,7 @@ title: Garry's Mod Development: Creating a Realistic Grenade SWEP
 date: 2026-08-04
 tags: [gmod, glua, dev-log]
 excerpt: Dev-log from building a cookable grenade weapon in GLua — the cook timer, the throw, the fuse, and the three traps (prediction, timers, in-hand models) that make grenades harder than guns.
+image: header.jpg
 ---
 
 Grenades look like the easy weapon to script — no accuracy model, no

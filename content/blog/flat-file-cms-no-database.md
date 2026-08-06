@@ -3,6 +3,7 @@ title: This Site Has No Database: Anatomy of a Flat-File CMS
 date: 2026-08-04
 tags: [php, cms, meta]
 excerpt: ZCOM Studios runs on a few hundred lines of PHP, a content folder, and a cache file. How the flat-file engine works, why publishing is now just a file copy, and when you should — and shouldn't — do the same.
+image: header.jpg
 ---
 
 This site used to run on a database-backed CMS with an admin dashboard, a
