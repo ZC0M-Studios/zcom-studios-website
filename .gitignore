@@ -1,0 +1,12 @@
+# Generated content index — rebuilt automatically per request by ContentEngine
+/cache/
+
+# Stale pre-migration snapshot — not part of the live site
+/_backup_pre-style-migration/
+
+# Dev helper trigger files
+.meta-panel-trigger
+
+# OS noise
+Thumbs.db
+.DS_Store

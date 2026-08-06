@@ -1,0 +1,13 @@
+{
+  "draft": true,
+  "title": "Sample Client Site",
+  "date": "2026-08-06",
+  "description": "Template folder for hosting a client's website preview. Copy this folder, drop the client's site files in, and share the preview link. See content/clients/README.md for the full workflow.",
+  "body": "This is the working template for the client-site preview workflow. While 'draft' is true this entry is unlisted: hidden from the Client Sites listing, homepage, search, and sitemap, but the preview URL below still works for sharing with the client. Once the site is approved and deployed to the client's own hosting, remove the draft flag to showcase it publicly and set status to LIVE.",
+  "category": "CLIENT WORK",
+  "status": "IN PREVIEW",
+  "tags": ["client-work", "web-design"],
+  "thumbnail": "thumb.svg",
+  "entry": "index.html",
+  "entry_label": "OPEN SITE PREVIEW"
+}

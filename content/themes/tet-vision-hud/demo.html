@@ -1,0 +1,846 @@
+
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <style>
+          :root {
+            
+      --c-primary: #4DEeea;
+      --c-primary-rgb: 77,238,234;
+      --c-secondary: #E53935;
+      --c-secondary-rgb: 229,57,53;
+      --c-bg: #020405;
+      --c-surface: #0a1114;
+      --c-text: #D0F5F5;
+      --c-text-sec: #5B8C96;
+      --c-accent: #FFFFFF;
+      --c-accent-rgb: 255,255,255;
+      --c-neutral: #1F333A;
+      --border-radius: 4px;
+      --box-shadow: 0 0 15px rgba(var(--c-primary-rgb), 0.5);
+      --font-family: "JetBrains Mono", monospace;
+      --base-font-size: 14px;
+      --base-spacing: 0.75rem;
+    
+          }
+          /* Base Reset */
+          body {
+            background-color: var(--c-bg);
+            color: var(--c-text);
+            font-family: var(--font-family);
+            font-size: var(--base-font-size);
+            margin: 0;
+            padding: 2rem;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+          }
+          * { box-sizing: border-box; }
+          
+          /* Animations */
+          .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: opacity, transform;
+          }
+          .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+          }
+
+          /* Interactive Styles & Hover Effects */
+          button, .btn, a.button, a.btn {
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+          }
+          
+          
+          button, .btn, a.button, a.btn {
+            background: transparent;
+            border: 2px solid var(--c-primary);
+            color: var(--c-primary);
+            border-radius: var(--border-radius);
+            padding: 0.5rem 1rem;
+          }
+          button:hover, .btn:hover, a.button:hover, a.btn:hover {
+            background: var(--c-primary);
+            color: var(--c-bg);
+          }
+        
+
+          /* UI Kit Styles */
+          .styled-input, .styled-select, .styled-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--c-surface);
+            border: 1px solid var(--c-neutral);
+            border-radius: var(--border-radius);
+            color: var(--c-text);
+            font-family: var(--font-family);
+            outline: none;
+            transition: all 0.2s;
+          }
+          .styled-input:focus, .styled-select:focus, .styled-textarea:focus {
+            border-color: var(--c-primary);
+            box-shadow: 0 0 0 3px rgba(var(--c-primary-rgb), 0.15);
+          }
+          
+          /* Select Specifics */
+          .select-wrapper { position: relative; }
+          .select-wrapper::after {
+            content: "▼";
+            font-size: 0.7em;
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--c-text-sec);
+            pointer-events: none;
+          }
+          .styled-select {
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            padding-right: 2.5rem;
+          }
+
+          /* Textarea Specifics */
+          .styled-textarea {
+            resize: vertical;
+            min-height: 100px;
+            line-height: 1.6;
+          }
+
+          /* Checkbox */
+          .custom-checkbox {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.9rem;
+          }
+          .custom-checkbox input { display: none; }
+          .checkmark {
+            height: 20px;
+            width: 20px;
+            background-color: var(--c-surface);
+            border: 1px solid var(--c-neutral);
+            border-radius: 4px; /* specialized radius for checkboxes usually */
+            margin-right: 10px;
+            position: relative;
+            transition: all 0.2s;
+          }
+          .custom-checkbox input:checked ~ .checkmark {
+            background-color: var(--c-primary);
+            border-color: var(--c-primary);
+          }
+          .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+            left: 6px;
+            top: 2px;
+            width: 6px;
+            height: 12px;
+            border: solid var(--c-bg);
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+          }
+          .custom-checkbox input:checked ~ .checkmark:after { display: block; }
+
+          /* Radio */
+          .custom-radio {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+          }
+          .custom-radio input { display: none; }
+          .radiomark {
+            height: 20px;
+            width: 20px;
+            background-color: var(--c-surface);
+            border: 1px solid var(--c-neutral);
+            border-radius: 50%;
+            margin-right: 10px;
+            position: relative;
+            transition: all 0.2s;
+          }
+          .custom-radio input:checked ~ .radiomark {
+             border-color: var(--c-primary);
+             box-shadow: inset 0 0 0 4px var(--c-primary);
+          }
+
+          /* Slider */
+          .styled-range {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: var(--c-neutral);
+            border-radius: 5px;
+            outline: none;
+            opacity: 0.7;
+            transition: opacity .2s;
+          }
+          .styled-range:hover { opacity: 1; }
+          .styled-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--c-primary);
+            cursor: pointer;
+            box-shadow: 0 0 0 4px rgba(var(--c-primary-rgb), 0.2);
+            transition: box-shadow 0.2s;
+          }
+          .styled-range::-webkit-slider-thumb:hover {
+             box-shadow: 0 0 0 6px rgba(var(--c-primary-rgb), 0.3);
+          }
+
+          /* Toggle Switch */
+          .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+          }
+          .toggle-switch input { opacity: 0; width: 0; height: 0; }
+          .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--c-neutral);
+            transition: .4s;
+            border-radius: 24px;
+          }
+          .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+          }
+          input:checked + .slider { background-color: var(--c-primary); }
+          input:checked + .slider:before { transform: translateX(20px); }
+
+          /* User generated layout CSS */
+          :root {
+  --hud-spacing: 1rem;
+  --hud-border: 1px solid var(--c-neutral);
+  --hud-glow: 0 0 8px rgba(77, 238, 234, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-family), "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Typography & Utilities */
+.warning {
+  color: var(--c-secondary) !important;
+  border-color: var(--c-secondary) !important;
+}
+.active {
+  color: var(--c-primary) !important;
+  text-shadow: var(--hud-glow);
+}
+
+/* Layout Structure */
+.hud-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--hud-spacing);
+  position: relative;
+}
+
+.hud-container::before {
+  content: " ";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(0deg, transparent 0, transparent 2px, rgba(0,0,0,0.3) 3px);
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Header */
+.hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: var(--hud-border);
+  padding-bottom: var(--baseSpacing);
+  margin-bottom: var(--baseSpacing);
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--c-primary);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  margin-right: 1rem;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.status-label {
+  display: block;
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+.timer {
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: 1px solid var(--c-neutral);
+  padding: 2px 8px;
+}
+
+.header-center {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scan-lines {
+  width: 100px;
+  height: 10px;
+  background: repeating-linear-gradient(90deg, var(--c-primary) 0, var(--c-primary) 1px, transparent 2px, transparent 10px);
+  margin-bottom: 5px;
+}
+
+/* Main Grid */
+.hud-main {
+  display: grid;
+  grid-template-columns: 250px 1fr 250px;
+  gap: var(--baseSpacing);
+  flex: 1;
+  min-height: 0;
+}
+
+/* Sidebar Panels */
+.panel {
+  border: var(--hud-border);
+  background: var(--c-surface);
+  padding: var(--baseSpacing);
+  margin-bottom: var(--baseSpacing);
+  position: relative;
+}
+
+.panel::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--c-primary);
+  border-left: 2px solid var(--c-primary);
+}
+
+.profile-panel {
+  display: flex;
+  gap: 10px;
+}
+
+.profile-img {
+  width: 60px;
+  height: 60px;
+  background: #111;
+  border: 1px solid var(--c-neutral);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crosshair {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.crosshair::before, .crosshair::after {
+  content: '';
+  position: absolute;
+  background: var(--c-text-sec);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.crosshair::before { width: 1px; height: 10px; }
+.crosshair::after { width: 10px; height: 1px; }
+
+.profile-info .label {
+  color: var(--c-text-sec);
+  font-size: 0.7rem;
+  margin-top: 4px;
+}
+
+.nav-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #111;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.nav-item:hover, .nav-item.active {
+  color: var(--c-primary);
+}
+
+.indicator {
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 5px currentColor;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.2rem;
+}
+
+.toggle-switch {
+  width: 40px;
+  height: 14px;
+  border: 1px solid var(--c-primary);
+  position: relative;
+}
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  bottom: 2px;
+  width: 15px;
+  background: var(--c-primary);
+}
+
+/* Central Map Viewport */
+.hud-viewport {
+  border: var(--hud-border);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(0deg, transparent 24%, var(--c-neutral) 25%, var(--c-neutral) 26%, transparent 27%, transparent 74%, var(--c-neutral) 75%, var(--c-neutral) 76%, transparent 77%, transparent),
+    linear-gradient(90deg, transparent 24%, var(--c-neutral) 25%, var(--c-neutral) 26%, transparent 27%, transparent 74%, var(--c-neutral) 75%, var(--c-neutral) 76%, transparent 77%, transparent);
+  background-size: 50px 50px;
+}
+
+.terrain-map {
+  flex: 1;
+  position: relative;
+  background: radial-gradient(circle at 60% 40%, rgba(20, 50, 60, 0.4) 0%, transparent 60%);
+}
+
+.danger-zone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 60%;
+  background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(229, 57, 53, 0.1) 10px, rgba(229, 57, 53, 0.1) 20px);
+  border-right: 1px dashed var(--c-secondary);
+  border-bottom: 1px dashed var(--c-secondary);
+}
+
+.target-marker {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--c-accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px var(--c-accent);
+  animation: pulse 2s infinite;
+}
+
+.marker-label {
+  position: absolute;
+  left: 20px;
+  top: -5px;
+  white-space: nowrap;
+  font-size: 0.7rem;
+  background: rgba(0,0,0,0.7);
+  padding: 2px;
+}
+
+.viewport-footer {
+  padding: 10px;
+  border-top: var(--hud-border);
+  display: flex;
+  justify-content: space-between;
+  background: rgba(0,0,0,0.5);
+}
+
+/* Right Sidebar */
+.panel-header {
+  border-bottom: 1px solid var(--c-neutral);
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  color: var(--c-text-sec);
+}
+
+.stat-row {
+  margin-bottom: 12px;
+}
+
+.bar-container {
+  height: 6px;
+  background: #111;
+  margin-top: 4px;
+  border: 1px solid var(--c-neutral);
+  padding: 1px;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--c-primary);
+  box-shadow: var(--hud-glow);
+}
+.bar-fill.warning { background: var(--c-secondary); box-shadow: 0 0 5px var(--c-secondary); }
+
+.drone-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px;
+  border: 1px solid transparent;
+  margin-bottom: 4px;
+  background: rgba(255,255,255,0.02);
+}
+.drone-item.active {
+  border-color: var(--c-primary);
+  box-shadow: inset 0 0 10px rgba(77, 238, 234, 0.1);
+}
+
+.drone-id {
+  font-size: 1.2rem;
+}
+
+/* Footer */
+.hud-footer {
+  height: 80px;
+  border-top: var(--hud-border);
+  margin-top: var(--baseSpacing);
+  display: flex;
+  align-items: flex-end;
+  padding-top: 10px;
+  gap: 20px;
+}
+
+.graph-container {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  overflow: hidden;
+  opacity: 0.8;
+}
+
+.graph-bar {
+  width: 1%;
+  background: var(--c-text-sec);
+  transition: height 0.2s ease;
+}
+
+.system-codes {
+  display: flex;
+  gap: 10px;
+}
+
+.code-block {
+  font-size: 2rem;
+  color: var(--c-surface);
+  -webkit-text-stroke: 1px var(--c-text-sec);
+  font-weight: bold;
+}
+
+@keyframes pulse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  50% { transform: translate(-50%, -50%) scale(1.4); opacity: 0.5; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hud-main {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .hud-sidebar, .hud-sidebar-right {
+    display: none;
+  }
+}
+        </style>
+      </head>
+      <body>
+        <div class="hud-container">
+  <!-- Header Section -->
+  <header class="hud-header">
+    <div class="header-left">
+      <div class="brand-mark"></div>
+      <div class="status-block">
+        <span class="status-label">ONLINE</span>
+        <div class="timer" id="mission-timer">00:01:15</div>
+      </div>
+    </div>
+    <div class="header-center">
+      <div class="scan-lines"></div>
+      <span class="header-title">TET VISION // SAT FEED</span>
+    </div>
+    <div class="header-right">
+      <div class="coordinate">TOUR 3636</div>
+    </div>
+  </header>
+
+  <!-- Main Content Grid -->
+  <main class="hud-main">
+    <!-- Sidebar Controls -->
+    <aside class="hud-sidebar">
+      <div class="panel profile-panel">
+        <div class="profile-img">
+          <div class="crosshair"></div>
+        </div>
+        <div class="profile-info">
+          <div class="label">PILOT</div>
+          <div class="value">JACK HARPER</div>
+          <div class="label">TECH NO</div>
+          <div class="value">49</div>
+        </div>
+      </div>
+
+      <div class="panel nav-list">
+        <div class="nav-item active">
+          <span>MISSION: RESOURCE</span>
+          <div class="indicator"></div>
+        </div>
+        <div class="nav-item">
+          <span>DRONE PATROLS</span>
+          <div class="indicator"></div>
+        </div>
+        <div class="nav-item warning">
+          <span>RADIATION ZONES</span>
+          <div class="indicator"></div>
+        </div>
+      </div>
+
+      <div class="panel command-panel">
+        <div class="switch-row">
+          <label>OFF</label>
+          <div class="toggle-switch"></div>
+          <label class="active">ON</label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Map / Visualization Area -->
+    <section class="hud-viewport">
+      <div class="grid-overlay"></div>
+      <div class="radar-scan"></div>
+      <div class="terrain-map">
+        <div class="danger-zone"></div>
+        <div class="target-marker" style="top: 40%; left: 60%;">
+          <div class="marker-label">DRONE 166</div>
+        </div>
+        <div class="target-marker" style="top: 70%; left: 30%;">
+          <div class="marker-label">GATHERER</div>
+        </div>
+      </div>
+      <div class="viewport-footer">
+        <div class="data-readout">SURFACE ELEVATION DATA</div>
+        <div class="coords-readout">X: 449.2048 Y: 12.001</div>
+      </div>
+    </section>
+
+    <!-- Right Data Column (Drone Stats) -->
+    <aside class="hud-sidebar-right">
+      <div class="panel stats-panel">
+        <div class="panel-header">DRONE DIAGNOSTIC</div>
+        <div class="stat-row">
+          <span class="label">FUEL STATUS</span>
+          <div class="bar-container">
+            <div class="bar-fill" style="width: 75%"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="label">AMMO MATRIX</span>
+          <div class="bar-container">
+            <div class="bar-fill warning" style="width: 30%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel drone-list">
+        <div class="drone-item">
+          <div class="drone-id">150</div>
+          <div class="drone-status">OK</div>
+        </div>
+        <div class="drone-item">
+          <div class="drone-id">151</div>
+          <div class="drone-status">OK</div>
+        </div>
+        <div class="drone-item active">
+          <div class="drone-id">163</div>
+          <div class="drone-status warning">RPR</div>
+        </div>
+        <div class="drone-item">
+          <div class="drone-id">166</div>
+          <div class="drone-status">OK</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Bottom Diagnostics -->
+  <footer class="hud-footer">
+    <div class="graph-container">
+      <div class="graph-bars" id="live-graph"></div>
+    </div>
+    <div class="system-codes">
+      <div class="code-block">A1</div>
+      <div class="code-block">XX</div>
+      <div class="code-block">F7</div>
+      <div class="code-block">Z7</div>
+    </div>
+  </footer>
+</div>
+        
+        
+
+        <script>
+          // --- Auto-Injection for Animations & Interactivity ---
+          document.addEventListener('DOMContentLoaded', () => {
+             // Scroll Reveal
+             const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+             const observer = new IntersectionObserver((entries) => {
+               entries.forEach(entry => {
+                 if (entry.isIntersecting) {
+                   entry.target.classList.add('is-visible');
+                   observer.unobserve(entry.target);
+                 }
+               });
+             }, observerOptions);
+
+             const blockSelectors = ['section', '.card', 'h1', 'p', 'img', 'button', '.btn'];
+             const blocks = document.querySelectorAll(blockSelectors.join(','));
+             blocks.forEach((block, index) => {
+               if (!block.classList.contains('animate-on-scroll')) {
+                   block.classList.add('animate-on-scroll');
+                   const delay = Math.min((index % 8) * 50, 400); 
+                   block.style.transitionDelay = `${delay}ms`;
+                   observer.observe(block);
+               }
+             });
+          });
+
+          // --- User Generated / AI Logic ---
+          try {
+            document.addEventListener('DOMContentLoaded', () => {
+  /* Mission Timer Logic */
+  const timerEl = document.getElementById('mission-timer');
+  let seconds = 75; // Starts at 00:01:15
+
+  setInterval(() => {
+    seconds++;
+    const h = Math.floor(seconds / 3600).toString().padStart(2, '0');
+    const m = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
+    const s = (seconds % 60).toString().padStart(2, '0');
+    timerEl.textContent = `${h}:${m}:${s}`;
+  }, 1000);
+
+  /* Live Graph Animation */
+  const graphContainer = document.getElementById('live-graph');
+  const barCount = 50;
+  
+  // Initialize bars
+  for(let i=0; i<barCount; i++) {
+    const bar = document.createElement('div');
+    bar.className = 'graph-bar';
+    bar.style.height = Math.random() * 100 + '%';
+    // Highlight random bars
+    if(Math.random() > 0.8) {
+      bar.style.backgroundColor = 'var(--c-primary)';
+    }
+    graphContainer.appendChild(bar);
+  }
+
+  // Animate bars randomly
+  setInterval(() => {
+    const bars = document.querySelectorAll('.graph-bar');
+    bars.forEach(bar => {
+      if(Math.random() > 0.5) {
+        bar.style.height = Math.random() * 80 + '%';
+      }
+    });
+  }, 200);
+
+  /* Element Entrance Animation */
+  const observerOptions = {
+    threshold: 0.1
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.panel, .hud-header, .hud-viewport').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+
+  /* Random Coordinate Update Simulation */
+  const coordEl = document.querySelector('.coords-readout');
+  setInterval(() => {
+    const x = (449 + Math.random()).toFixed(4);
+    const y = (12 + Math.random()).toFixed(3);
+    coordEl.textContent = `X: ${x} Y: ${y}`;
+  }, 500);
+});
+          } catch (e) {
+            console.warn("Error in generated theme JS:", e);
+          }
+        </script>
+      </body>
+      </html>
+    

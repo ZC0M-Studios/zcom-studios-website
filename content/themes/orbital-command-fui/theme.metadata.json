@@ -1,0 +1,15 @@
+{
+  "description": "Functional user interface for orbital command center. Features satellite tracking, space operations, and global monitoring systems.",
+  "title": "Orbital Command FUI",
+  "thumbnail": "thumb.svg",
+  "price": "$25",
+  "tags": [
+    "themes",
+    "ui",
+    "design",
+    "orbital-command-fui"
+  ],
+  "date": "2026-06-23",
+  "category": "COMMAND SYSTEMS",
+  "entry": "demo.html"
+}

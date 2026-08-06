@@ -1,0 +1,15 @@
+{
+  "title": "FUI Design System",
+  "date": "2026-06-11",
+  "description": "Comprehensive design system with sci-fi styling. Includes components, colors, typography, and animations.",
+  "category": "SCI-FI SYSTEMS",
+  "price": "$25",
+  "tags": [
+    "themes",
+    "ui",
+    "design",
+    "fui"
+  ],
+  "thumbnail": "thumb.svg",
+  "entry": "demo.html"
+}

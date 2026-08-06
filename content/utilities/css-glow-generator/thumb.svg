@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <filter id="glow1" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b1"/>
+      <feMerge><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow2" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="12" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="#000810"/>
+  <rect x="1" y="1" width="638" height="358" fill="none" stroke="#2a4050" stroke-width="2"/>
+  <path d="M14 34 V14 H34 M606 14 H626 V34 M626 326 V346 H606 M34 346 H14 V326" fill="none" stroke="#4a9ead" stroke-width="2"/>
+  <!-- glowing text -->
+  <text x="320" y="150" font-family="monospace" font-size="64" font-weight="bold" fill="#00e5ff" text-anchor="middle" letter-spacing="8" filter="url(#glow2)" opacity="0.85">NEON</text>
+  <text x="320" y="150" font-family="monospace" font-size="64" font-weight="bold" fill="#eaffff" text-anchor="middle" letter-spacing="8" filter="url(#glow1)">NEON</text>
+  <!-- glowing box -->
+  <rect x="220" y="196" width="200" height="52" fill="rgba(255,61,240,0.06)" stroke="#ff3df0" stroke-width="2" filter="url(#glow2)" opacity="0.8"/>
+  <rect x="220" y="196" width="200" height="52" fill="none" stroke="#ffd8fb" stroke-width="1" filter="url(#glow1)"/>
+  <text x="320" y="229" font-family="monospace" font-size="18" fill="#ffffff" text-anchor="middle" letter-spacing="4">GLOW</text>
+  <!-- css snippet hint -->
+  <text x="320" y="278" font-family="monospace" font-size="14" fill="#5a7080" text-anchor="middle">text-shadow: 0 0 4px, 0 0 8px, 0 0 16px, 0 0 32px;</text>
+  <text x="320" y="316" font-family="monospace" font-size="22" fill="#c8d8e8" text-anchor="middle" letter-spacing="6">CSS.GLOW.GENERATOR</text>
+</svg>

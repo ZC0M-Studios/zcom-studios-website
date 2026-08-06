@@ -1,0 +1,110 @@
+/* ==========================================================================
+   ZSYNTAX — syntax highlighting theme (cyberterm palette)
+   Companion to js/syntax.js. Standalone stylesheet: loaded after
+   zcms-bridge.css so its code-block chrome wins on equal specificity.
+   Palette references style-cyberterm.scss SECTION 1 colors.
+   ========================================================================== */
+
+/* ---- Code block chrome ------------------------------------------------- */
+pre.zsh-block {
+    position: relative;
+    background: #0a1018;                 /* $cyber-black */
+    border: 1px solid #2a4050;           /* $cyber-border */
+    padding: 2.35rem 1rem 1rem;          /* top clears the header strip */
+    margin: 1.25rem 0;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', 'Share Tech Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    tab-size: 4;
+}
+
+/* Header strip across the top of the block */
+pre.zsh-block::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1.7rem;
+    background: #0d1520;                 /* $cyber-dark */
+    border-bottom: 1px solid #2a4050;    /* $cyber-border */
+    pointer-events: none;
+}
+
+/* Language badge (top-left) */
+pre.zsh-block::before {
+    content: attr(data-zsh-lang);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    padding: 0.28rem 0.65rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    color: #5cc8d8;                      /* $cyber-cyan-bright */
+    background: rgba(74, 158, 173, 0.08);/* $cyber-cyan-bg */
+    border-right: 1px solid #2a4050;
+    pointer-events: none;
+}
+
+/* Copy button (top-right) */
+pre.zsh-block .zsh-copy {
+    position: absolute;
+    top: 0.22rem;
+    right: 0.3rem;
+    z-index: 2;
+    padding: 0.12rem 0.6rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: #7090a8;                      /* $cyber-text-secondary */
+    background: transparent;
+    border: 1px solid #2a4050;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+pre.zsh-block .zsh-copy:hover {
+    color: #5cc8d8;
+    border-color: rgba(74, 158, 173, 0.4);
+    background: rgba(74, 158, 173, 0.08);
+}
+pre.zsh-block .zsh-copy.is-copied  { color: #50c878; border-color: #3a9858; } /* $cyber-online */
+pre.zsh-block .zsh-copy.is-failed  { color: #c85050; border-color: #c85050; } /* $cyber-error */
+
+/* Base code text inside highlighted blocks (overrides .prose code cyan) */
+pre.zsh-block code,
+.prose pre.zsh-block code {
+    display: block;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: #c8d8e8;                      /* $cyber-text-primary */
+    font-family: inherit;
+    font-size: inherit;
+    white-space: pre;
+}
+
+/* Themed horizontal scrollbar */
+pre.zsh-block::-webkit-scrollbar { height: 8px; }
+pre.zsh-block::-webkit-scrollbar-track { background: #0d1520; }
+pre.zsh-block::-webkit-scrollbar-thumb { background: #2a4050; }
+pre.zsh-block::-webkit-scrollbar-thumb:hover { background: #3a7a88; }
+
+/* ---- Token colors ------------------------------------------------------ */
+.tok-com   { color: #506070; font-style: italic; }  /* comments   — $cyber-text-tertiary */
+.tok-str   { color: #50c878; }                      /* strings    — $cyber-online */
+.tok-num   { color: #d4a040; }                      /* numbers    — $cyber-warning */
+.tok-const { color: #d4a040; }                      /* true/false/nil/null/None */
+.tok-kw    { color: #e090b0; }                      /* keywords   — $cyber-pink-bright */
+.tok-bi    { color: #5cc8d8; }                      /* builtins   — $cyber-cyan-bright */
+.tok-fn    { color: #7db8e8; }                      /* fn calls   — light steel blue */
+.tok-var   { color: #c0a0e8; }                      /* $vars/self — soft violet */
+.tok-op    { color: #7090a8; }                      /* operators  — $cyber-text-secondary */
+.tok-punc  { color: #7090a8; }                      /* punctuation */
+.tok-meta  { color: #c87090; }                      /* <?php ?> tags — $cyber-pink */
+.tok-dec   { color: #d4a040; }                      /* @decorators */
+
+/* Selection inside code blocks */
+pre.zsh-block ::selection { background: rgba(90, 200, 216, 0.25); }

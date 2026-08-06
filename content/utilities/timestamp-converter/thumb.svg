@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#000810"/>
+  <rect x="1" y="1" width="638" height="358" fill="none" stroke="#2a4050" stroke-width="2"/>
+  <!-- corner brackets -->
+  <path d="M14 34 V14 H34 M606 14 H626 V34 M626 326 V346 H606 M34 346 H14 V326" fill="none" stroke="#4a9ead" stroke-width="2"/>
+  <!-- clock -->
+  <circle cx="160" cy="170" r="72" fill="none" stroke="#4a9ead" stroke-width="3" opacity="0.9"/>
+  <circle cx="160" cy="170" r="72" fill="none" stroke="#4a9ead" stroke-width="8" opacity="0.15"/>
+  <line x1="160" y1="170" x2="160" y2="118" stroke="#c8d8e8" stroke-width="4" stroke-linecap="round"/>
+  <line x1="160" y1="170" x2="198" y2="192" stroke="#4a9ead" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="160" cy="170" r="5" fill="#c8d8e8"/>
+  <!-- ticks -->
+  <line x1="160" y1="102" x2="160" y2="112" stroke="#5a7080" stroke-width="2"/>
+  <line x1="160" y1="228" x2="160" y2="238" stroke="#5a7080" stroke-width="2"/>
+  <line x1="92" y1="170" x2="102" y2="170" stroke="#5a7080" stroke-width="2"/>
+  <line x1="218" y1="170" x2="228" y2="170" stroke="#5a7080" stroke-width="2"/>
+  <!-- arrow -->
+  <path d="M262 170 H316 M304 158 L316 170 L304 182" fill="none" stroke="#5a7080" stroke-width="3"/>
+  <!-- epoch digits -->
+  <text x="345" y="150" font-family="monospace" font-size="34" fill="#4a9ead" letter-spacing="2">17227008</text>
+  <text x="345" y="192" font-family="monospace" font-size="34" fill="#c8d8e8" letter-spacing="2">00</text>
+  <text x="345" y="228" font-family="monospace" font-size="16" fill="#5a7080" letter-spacing="1">s · ms · µs · ns</text>
+  <!-- title -->
+  <text x="320" y="312" font-family="monospace" font-size="22" fill="#c8d8e8" text-anchor="middle" letter-spacing="6">TIMESTAMP.CONVERTER</text>
+</svg>

@@ -1,0 +1,71 @@
+{
+  "version": "1.0",
+  "project": "C:\\xampp\\htdocs",
+  "lastUpdated": "2026-06-23",
+  "tokenBudget": {
+    "sessionMax": 200000,
+    "contextMax": 50000,
+    "safeMargin": 10000,
+    "tier1AlwaysLoaded": 1250,
+    "availableForWork": 188750
+  },
+  "memoryTiers": {
+    "tier1_hot": {
+      "description": "Always loaded - project fingerprint + active rules",
+      "files": [
+        "memory-active.md",
+        "memory-indexes.md",
+        "rules/configuration-template-generation.md",
+        "rules/naming-convention-mapping.md"
+      ],
+      "maxSizeBytes": 7680,
+      "alwaysLoaded": true,
+      "estimatedTokens": 1920
+    },
+    "tier2_warm": {
+      "description": "Load on-demand for specific tasks",
+      "categories": [
+        "theme-operations",
+        "skill-references",
+        "pattern-lookup"
+      ],
+      "maxSizeBytes": 20480,
+      "estimatedTokensPerLoad": 5120,
+      "exampleFiles": [
+        "skills/bulk-resource-migration/SKILL.md",
+        "skills/token-optimization-framework/SKILL.md"
+      ]
+    },
+    "tier3_cold": {
+      "description": "Archived context - load only on explicit request",
+      "location": ".claude-archive/",
+      "maxSizeBytes": 1048576,
+      "loadOn": "explicit",
+      "autoArchiveAfterDays": 30
+    }
+  },
+  "compressionTargets": [
+    {
+      "file": "rules/configuration-template-generation.md",
+      "currentSizeBytes": 850,
+      "strategy": "tldr-first",
+      "priority": "NONE (already compressed)"
+    },
+    {
+      "file": "rules/naming-convention-mapping.md",
+      "currentSizeBytes": 750,
+      "strategy": "tldr-first",
+      "priority": "NONE (already compressed)"
+    }
+  ],
+  "autoArchiveRules": {
+    "enabled": true,
+    "daysBeforeArchive": 30,
+    "excludeFromArchive": [
+      "memory-active.md",
+      "memory-indexes.md",
+      "rules/configuration-template-generation.md",
+      "rules/naming-convention-mapping.md"
+    ]
+  }
+}

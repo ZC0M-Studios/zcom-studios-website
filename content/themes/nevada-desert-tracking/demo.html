@@ -1,0 +1,1073 @@
+
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <style>
+          :root {
+            
+      --c-primary: #568798;
+      --c-primary-rgb: 86,135,152;
+      --c-secondary: #d83a3a;
+      --c-secondary-rgb: 216,58,58;
+      --c-bg: #050a0d;
+      --c-surface: rgba(27, 49, 59, 0.1);
+      --c-text: #9bbecf;
+      --c-text-sec: #496a77;
+      --c-accent: #ffffff;
+      --c-accent-rgb: 255,255,255;
+      --c-neutral: #1b313b;
+      --border-radius: 0px;
+      --box-shadow: 0 0 15px rgba(var(--c-primary-rgb), 0.5);
+      --font-family: "JetBrains Mono", monospace;
+      --base-font-size: 14px;
+      --base-spacing: 0.75rem;
+    
+          }
+          /* Base Reset */
+          body {
+            background-color: var(--c-bg);
+            color: var(--c-text);
+            font-family: var(--font-family);
+            font-size: var(--base-font-size);
+            margin: 0;
+            padding: 2rem;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+          }
+          * { box-sizing: border-box; }
+          
+          /* Animations */
+          .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: opacity, transform;
+          }
+          .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+          }
+
+          /* Interactive Styles & Hover Effects */
+          button, .btn, a.button, a.btn {
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+          }
+          
+          
+          button, .btn, a.button, a.btn {
+            background: transparent;
+            border: 2px solid var(--c-primary);
+            color: var(--c-primary);
+            border-radius: var(--border-radius);
+            padding: 0.5rem 1rem;
+          }
+          button:hover, .btn:hover, a.button:hover, a.btn:hover {
+            background: var(--c-primary);
+            color: var(--c-bg);
+          }
+        
+
+          /* UI Kit Styles */
+          .styled-input, .styled-select, .styled-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--c-surface);
+            border: 1px solid var(--c-neutral);
+            border-radius: var(--border-radius);
+            color: var(--c-text);
+            font-family: var(--font-family);
+            outline: none;
+            transition: all 0.2s;
+          }
+          .styled-input:focus, .styled-select:focus, .styled-textarea:focus {
+            border-color: var(--c-primary);
+            box-shadow: 0 0 0 3px rgba(var(--c-primary-rgb), 0.15);
+          }
+          
+          /* Select Specifics */
+          .select-wrapper { position: relative; }
+          .select-wrapper::after {
+            content: "▼";
+            font-size: 0.7em;
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--c-text-sec);
+            pointer-events: none;
+          }
+          .styled-select {
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            padding-right: 2.5rem;
+          }
+
+          /* Textarea Specifics */
+          .styled-textarea {
+            resize: vertical;
+            min-height: 100px;
+            line-height: 1.6;
+          }
+
+          /* Checkbox */
+          .custom-checkbox {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.9rem;
+          }
+          .custom-checkbox input { display: none; }
+          .checkmark {
+            height: 20px;
+            width: 20px;
+            background-color: var(--c-surface);
+            border: 1px solid var(--c-neutral);
+            border-radius: 4px; /* specialized radius for checkboxes usually */
+            margin-right: 10px;
+            position: relative;
+            transition: all 0.2s;
+          }
+          .custom-checkbox input:checked ~ .checkmark {
+            background-color: var(--c-primary);
+            border-color: var(--c-primary);
+          }
+          .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+            left: 6px;
+            top: 2px;
+            width: 6px;
+            height: 12px;
+            border: solid var(--c-bg);
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+          }
+          .custom-checkbox input:checked ~ .checkmark:after { display: block; }
+
+          /* Radio */
+          .custom-radio {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+          }
+          .custom-radio input { display: none; }
+          .radiomark {
+            height: 20px;
+            width: 20px;
+            background-color: var(--c-surface);
+            border: 1px solid var(--c-neutral);
+            border-radius: 50%;
+            margin-right: 10px;
+            position: relative;
+            transition: all 0.2s;
+          }
+          .custom-radio input:checked ~ .radiomark {
+             border-color: var(--c-primary);
+             box-shadow: inset 0 0 0 4px var(--c-primary);
+          }
+
+          /* Slider */
+          .styled-range {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: var(--c-neutral);
+            border-radius: 5px;
+            outline: none;
+            opacity: 0.7;
+            transition: opacity .2s;
+          }
+          .styled-range:hover { opacity: 1; }
+          .styled-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--c-primary);
+            cursor: pointer;
+            box-shadow: 0 0 0 4px rgba(var(--c-primary-rgb), 0.2);
+            transition: box-shadow 0.2s;
+          }
+          .styled-range::-webkit-slider-thumb:hover {
+             box-shadow: 0 0 0 6px rgba(var(--c-primary-rgb), 0.3);
+          }
+
+          /* Toggle Switch */
+          .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+          }
+          .toggle-switch input { opacity: 0; width: 0; height: 0; }
+          .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--c-neutral);
+            transition: .4s;
+            border-radius: 24px;
+          }
+          .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+          }
+          input:checked + .slider { background-color: var(--c-primary); }
+          input:checked + .slider:before { transform: translateX(20px); }
+
+          /* User generated layout CSS */
+          /* Base & Variables */
+:root {
+  --c-primary: #568798;
+  --c-secondary: #d83a3a;
+  --c-bg: #050a0d;
+  --c-surface: rgba(27, 49, 59, 0.1);
+  --c-text: #9bbecf;
+  --c-text-sec: #496a77;
+  --c-accent: #ffffff;
+  --c-neutral: #1b313b;
+  
+  --font-family: 'Courier New', Courier, monospace;
+  --border-radius: 0px;
+  --box-shadow: none;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-family);
+  font-size: 10px;
+  line-height: 1.2;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-transform: uppercase;
+}
+
+/* Main Wrapper */
+.hud-wrapper {
+  width: 98vw;
+  height: 98vh;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  position: relative;
+}
+
+/* Common Utilities */
+.text-sec { color: var(--c-text-sec); }
+.highlight { color: var(--c-primary); font-size: 1.2em; }
+.align-right { text-align: right; }
+.space-between { display: flex; justify-content: space-between; width: 100%; }
+
+.animate-pulse-fast {
+  animation: text-pulse 1.5s infinite;
+}
+@keyframes text-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Borders & Panels */
+.panel {
+  border: 1px solid var(--c-neutral);
+  background: var(--c-surface);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel::before, .panel::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border: 1px solid var(--c-primary);
+}
+.panel::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+.panel::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+.panel-title {
+  font-size: 0.9em;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--c-neutral);
+  color: var(--c-text-sec);
+  letter-spacing: 1px;
+}
+
+/* Header Layout */
+.hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 40px;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed var(--c-neutral);
+}
+
+.header-block {
+  flex: 1;
+  font-size: 0.9em;
+  letter-spacing: 0.5px;
+}
+
+.timer {
+  font-size: 2em;
+  color: var(--c-accent);
+  letter-spacing: 2px;
+}
+
+/* Main Layout Grid */
+.hud-main {
+  display: grid;
+  grid-template-columns: 180px 1.2fr 150px 1.5fr 160px;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Left Log Panel */
+.log-panel {
+  overflow: hidden;
+}
+.log-content {
+  padding: 10px;
+  font-size: 0.8em;
+  color: var(--c-text-sec);
+  flex: 1;
+  overflow-y: hidden;
+}
+.log-content p { margin-bottom: 3px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.log-footer {
+  padding: 10px;
+  border-top: 1px solid var(--c-neutral);
+  text-align: right;
+}
+.large-num {
+  font-size: 3em;
+  color: var(--c-accent);
+  display: block;
+  margin: 5px 0;
+}
+
+/* Plot Panels (Canvas & Overlays) */
+.plot-panel {
+  display: flex;
+  flex-direction: column;
+}
+.plot-panel .panel-title {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.plot-container {
+  flex: 1;
+  position: relative;
+  margin: 10px;
+  border: 1px solid rgba(27, 49, 59, 0.5);
+  overflow: hidden;
+  background: rgba(0,0,0,0.2);
+}
+.plot-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.plot-label {
+  position: absolute;
+  color: var(--c-text-sec);
+  z-index: 1;
+  pointer-events: none;
+}
+.plot-label.large { top: 40%; left: 10px; font-size: 3em; opacity: 0.5; }
+.plot-label.small { font-size: 0.8em; }
+
+.data-matrix {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: var(--c-text-sec);
+  font-size: 0.7em;
+  line-height: 1.5;
+  text-align: right;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Center Radar Stack */
+.radar-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: none;
+  border: none;
+}
+.radar-module {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+.radar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8em;
+  color: var(--c-text-sec);
+}
+.radar-info .box {
+  border: 1px solid var(--c-neutral);
+  padding: 2px 4px;
+  text-align: center;
+}
+.radar-target {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+.radar-target .circle {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid var(--c-primary);
+}
+.radar-target .outer { width: 100%; height: 100%; opacity: 0.5; }
+.radar-target .inner { width: 50%; height: 50%; border-style: dashed; }
+.radar-target .crosshair {
+  position: absolute;
+  background: var(--c-primary);
+  opacity: 0.5;
+}
+.radar-target .crosshair.x { top: 50%; left: -10%; width: 120%; height: 1px; }
+.radar-target .crosshair.y { left: 50%; top: -10%; height: 120%; width: 1px; }
+.radar-divider {
+  text-align: center;
+  font-size: 0.9em;
+  color: var(--c-primary);
+  border-bottom: 1px dashed var(--c-neutral);
+  margin: 5px 0;
+  padding-bottom: 5px;
+}
+
+/* Right Controls */
+.controls-panel .control-group {
+  padding: 15px 10px;
+}
+.coords {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8em;
+  margin-bottom: 10px;
+  color: var(--c-text-sec);
+}
+.dual-radar {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 10px;
+}
+.mini-radar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--c-primary);
+  position: relative;
+}
+.mini-radar .cross {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 6px; height: 6px;
+  border-top: 1px solid var(--c-primary);
+  border-left: 1px solid var(--c-primary);
+  transform: translate(-50%, -50%);
+}
+.divider-line {
+  font-size: 0.7em;
+  color: var(--c-text-sec);
+  border-bottom: 1px solid var(--c-neutral);
+  padding-bottom: 5px;
+  text-align: center;
+}
+.big-stats {
+  margin-top: auto;
+  padding: 10px;
+  text-align: center;
+}
+.big-stats .nums {
+  display: flex;
+  justify-content: space-around;
+  font-size: 2.5em;
+  color: var(--c-accent);
+  margin: 10px 0;
+}
+.big-stats .sub {
+  color: var(--c-text-sec);
+}
+
+/* Footer Layout */
+.hud-footer {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: 8px;
+  height: 90px;
+}
+
+.matrix-block {
+  border: 1px solid var(--c-neutral);
+  background: var(--c-surface);
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.matrix-label {
+  font-size: 1.5em;
+  color: var(--c-accent);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.grid-system {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 2px;
+  flex: 1;
+}
+
+.grid-box {
+  aspect-ratio: 1;
+  border: 1px solid var(--c-neutral);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.7em;
+  color: var(--c-text-sec);
+}
+.grid-box.active {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+}
+
+.matrix-logs {
+  font-size: 0.7em;
+  color: var(--c-text-sec);
+  white-space: nowrap;
+}
+
+.center-graph-block {
+  border: 1px solid var(--c-neutral);
+  background: var(--c-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5px 10px;
+}
+
+.graph-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8em;
+  color: var(--c-text-sec);
+}
+
+.graph-line-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.vector-line {
+  width: 100%;
+  height: 100%;
+}
+.terrain-node {
+  transition: y 0.05s linear;
+}
+        </style>
+      </head>
+      <body>
+        <div class="hud-wrapper">
+  <header class="hud-header">
+    <div class="header-block">
+      <span class="timer" id="main-timer">00:36:47:12</span>
+    </div>
+    <div class="header-block text-sec">
+      NEVADA DESERT &nbsp;|&nbsp; COORDINATES &nbsp;35.0083&deg; N, 115.4750&deg; W
+    </div>
+    <div class="header-block text-sec align-right">
+      NEVADA DESERT &nbsp;|&nbsp; COORDINATES &nbsp;35.0083&deg; N, 115.4750&deg; W
+    </div>
+  </header>
+
+  <main class="hud-main">
+    <!-- Left Log Panel -->
+    <section class="panel log-panel">
+      <div class="panel-title">REMOTE PANEL / 0</div>
+      <div class="log-content" id="log-output">
+        <p>COPY SRXGH EST TO RAM AT</p>
+        <p>RAM_START > SIZE ISTARTUP_DATA}</p>
+        <p>MOV EAX RAM_START</p>
+        <p>ADD EAX OFFSET (END_DATA)</p>
+        <p>MOV EBX, RAM_START</p>
+        <p>MOV ECX, CD_BASE</p>
+        <p>ADD ECX, OFFSET (EXT_SPRING)</p>
+        <br>
+        <p>MOV EAX ESI DESCRIPTOR</p>
+        <p>REP MOVS BYTE PTR ES:[EDI], BYTE PTR DS:[ESI]</p>
+        <br>
+        <p>PUSH ECX</p>
+        <p>MOV [EDI].BAS_0_15=EXT_DESC_OFF.CX</p>
+        <p>ROR ECX,16</p>
+        <p>MOV [EDI].BAS_16_23=EXT_DESC_OFF.CL</p>
+        <p>>>>>>>>>>>>></p>
+        <br>
+        <p>LOAD GDTB AND IDTR</p>
+        <p>MOV EBX,RAM_START</p>
+        <p>OR AHH, EXECUTE A 32 BIT INST</p>
+        <p>LGDT APP_GDT_RAM[EBX]</p>
+        <p>OR AHH, EXECUTE A 32 BIT INST</p>
+        <p>LIDT APP_IDT_RAM[EBX]</p>
+      </div>
+      <div class="log-footer">
+        <div class="footer-stats">
+          <span>... R7</span>
+          <span class="large-num">3</span>
+          <span>...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Center-Left Plot Panel -->
+    <section class="panel plot-panel">
+      <div class="panel-title space-between">
+        <span>POS X: 80.762.4 Y: 35.782.3 Z: 22.282.1</span>
+        <span class="highlight">TR_808</span>
+      </div>
+      <div class="plot-container" id="plot-1">
+        <canvas class="plot-canvas"></canvas>
+        <div class="plot-label large">8K</div>
+        <div class="plot-label small" style="top: 40%; left: 30%;">T: 827</div>
+        <div class="plot-label small" style="top: 45%; left: 55%;">D: 821</div>
+        <div class="plot-label small" style="bottom: 15%; right: 20%;">T: 827</div>
+      </div>
+    </section>
+
+    <!-- Center Radar Stack -->
+    <section class="panel radar-panel">
+      <div class="radar-module">
+        <div class="radar-info left">
+          <span>P: 738</span><span>Z: 823</span><span>P</span>
+        </div>
+        <div class="radar-target">
+          <div class="circle outer"></div>
+          <div class="circle inner"></div>
+          <div class="crosshair x"></div>
+          <div class="crosshair y"></div>
+        </div>
+        <div class="radar-info right">
+          <span class="box">X</span><span class="box">Y</span><span class="box">Z</span>
+        </div>
+      </div>
+      <div class="radar-divider">TR_808</div>
+      <div class="radar-module">
+        <div class="radar-info left">
+          <span>P: 738</span><span>Z: 823</span><span>P</span>
+        </div>
+        <div class="radar-target">
+          <div class="circle outer"></div>
+          <div class="circle inner"></div>
+          <div class="crosshair x"></div>
+          <div class="crosshair y"></div>
+        </div>
+        <div class="radar-info right">
+          <span class="box">X</span><span class="box">Y</span><span class="box">Z</span>
+        </div>
+      </div>
+      <div class="radar-divider">TR_809</div>
+      <div class="radar-module">
+        <div class="radar-info left">
+          <span>P: 738</span><span>Z: 823</span><span>P</span>
+        </div>
+        <div class="radar-target">
+          <div class="circle outer"></div>
+          <div class="circle inner"></div>
+          <div class="crosshair x"></div>
+          <div class="crosshair y"></div>
+        </div>
+        <div class="radar-info right">
+          <span class="box">X</span><span class="box">Y</span><span class="box">Z</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Center-Right Plot Panel -->
+    <section class="panel plot-panel">
+      <div class="panel-title space-between">
+        <span class="highlight">TR_809</span>
+        <span>POS X: 80.762.4 Y: 35.782.3 Z: 22.282.1</span>
+      </div>
+      <div class="plot-container" id="plot-2">
+        <canvas class="plot-canvas"></canvas>
+        <div class="data-matrix">
+           657 657 &nbsp; 657 657<br>
+           938 938 &nbsp; 938 938<br>
+           294 294 &nbsp; 294 294
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Controls Panel -->
+    <section class="panel controls-panel">
+      <div class="panel-title">REMOTE PANEL / 8</div>
+      <div class="control-group">
+        <div class="coords">
+           <span>P: 738</span><span>T: 827</span><br>
+           <span>Z: 823</span><span>F: 31</span>
+        </div>
+        <div class="dual-radar">
+           <div class="mini-radar"><div class="cross"></div></div>
+           <div class="mini-radar"><div class="cross"></div></div>
+        </div>
+        <div class="divider-line">LOC REM CONTROL 01</div>
+      </div>
+
+      <div class="control-group">
+        <div class="coords">
+           <span>P: 738</span><span>T: 827</span><br>
+           <span>Z: 823</span><span>F: 31</span>
+        </div>
+        <div class="dual-radar">
+           <div class="mini-radar"><div class="cross"></div></div>
+           <div class="mini-radar"><div class="cross"></div></div>
+        </div>
+        <div class="divider-line">LOC REM CONTROL 02</div>
+      </div>
+
+      <div class="big-stats">
+        <span class="sub">... R7</span>
+        <div class="nums">
+          <span>77</span>
+          <span>3</span>
+        </div>
+        <span class="sub">....</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hud-footer">
+    <!-- Left Matrix -->
+    <div class="matrix-block" id="matrix-left">
+        <div class="matrix-label">7 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 7</div>
+        <div class="grid-system">
+            <!-- Gen via JS -->
+        </div>
+    </div>
+
+    <!-- Center Graph -->
+    <div class="center-graph-block">
+        <div class="graph-header">
+            <span class="animate-pulse-fast">SEQUENCING TERRAIN JUSTIFY</span>
+            <span>T20 340-009</span>
+        </div>
+        <div class="graph-line-container">
+            <svg viewBox="0 0 100 20" class="vector-line">
+                <polyline points="0,15 30,15 40,5 60,5 70,18 100,18" fill="none" stroke="var(--c-primary)" stroke-width="0.5" class="terrain-line"/>
+                <rect x="38" y="3" width="4" height="4" fill="none" stroke="var(--c-accent)" stroke-width="0.5" class="terrain-node"/>
+                <rect x="68" y="16" width="4" height="4" fill="none" stroke="var(--c-accent)" stroke-width="0.5" class="terrain-node"/>
+            </svg>
+        </div>
+         <div class="graph-header bottom">
+            <span>MAIN SETUP SYS-T</span>
+            <span>AD / AR / U</span>
+        </div>
+    </div>
+
+    <!-- Right Matrix -->
+    <div class="matrix-block" id="matrix-right">
+        <div class="grid-system">
+            <!-- Gen via JS -->
+        </div>
+        <div class="matrix-logs">
+            > APT GET --I INSTALL GIT-CORE<br>
+            > GIT CLONE HTTP://GITHUB.COM/AC/ACREED.GIT<br>
+            > CD ACREED<br>
+            > PYTHON SETUP.PY INSTALL
+        </div>
+    </div>
+  </footer>
+</div>
+        
+        
+
+        <script>
+          // --- Auto-Injection for Animations & Interactivity ---
+          document.addEventListener('DOMContentLoaded', () => {
+             // Scroll Reveal
+             const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+             const observer = new IntersectionObserver((entries) => {
+               entries.forEach(entry => {
+                 if (entry.isIntersecting) {
+                   entry.target.classList.add('is-visible');
+                   observer.unobserve(entry.target);
+                 }
+               });
+             }, observerOptions);
+
+             const blockSelectors = ['section', '.card', 'h1', 'p', 'img', 'button', '.btn'];
+             const blocks = document.querySelectorAll(blockSelectors.join(','));
+             blocks.forEach((block, index) => {
+               if (!block.classList.contains('animate-on-scroll')) {
+                   block.classList.add('animate-on-scroll');
+                   const delay = Math.min((index % 8) * 50, 400); 
+                   block.style.transitionDelay = `${delay}ms`;
+                   observer.observe(block);
+               }
+             });
+          });
+
+          // --- User Generated / AI Logic ---
+          try {
+            document.addEventListener('DOMContentLoaded', () => {
+  // --- 1. Timer Logic ---
+  const timerEl = document.getElementById('main-timer');
+  let timeStr = '00:36:47:12';
+  let parts = timeStr.split(':').map(Number);
+
+  setInterval(() => {
+    parts[3]++; 
+    if (parts[3] > 59) { parts[3] = 0; parts[2]++; }
+    if (parts[2] > 59) { parts[2] = 0; parts[1]++; }
+    if (parts[1] > 59) { parts[1] = 0; parts[0]++; }
+    
+    const format = (n) => n.toString().padStart(2, '0');
+    timerEl.textContent = `${format(parts[0])}:${format(parts[1])}:${format(parts[2])}:${format(parts[3])}`;
+  }, 33);
+
+  // --- 2. Enhanced 2D Canvas Plot Animations ---
+  class PlotAnimator {
+    constructor(containerId, dotCount) {
+      this.container = document.getElementById(containerId);
+      if (!this.container) return;
+      
+      this.canvas = this.container.querySelector('canvas');
+      this.ctx = this.canvas.getContext('2d');
+      this.dots = [];
+      this.dotCount = dotCount;
+      
+      // Extract secondary color from CSS variables (default fallback to #d83a3a equivalent)
+      this.rgbColor = '216, 58, 58'; 
+      
+      this.scanY = 0;
+      this.scanSpeed = Math.random() * 0.5 + 0.5;
+
+      this.init();
+      this.animate = this.animate.bind(this);
+      requestAnimationFrame(this.animate);
+      
+      window.addEventListener('resize', () => this.resize());
+    }
+
+    init() {
+      this.resize();
+      this.dots = [];
+      for (let i = 0; i < this.dotCount; i++) {
+        this.dots.push({
+          x: Math.random() * this.canvas.width,
+          y: Math.random() * this.canvas.height,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
+          baseAlpha: Math.random() * 0.5 + 0.2,
+          phase: Math.random() * Math.PI * 2,
+          glow: Math.random() > 0.8,
+          size: Math.random() * 1.5 + 0.5
+        });
+      }
+    }
+
+    resize() {
+      const rect = this.container.getBoundingClientRect();
+      this.canvas.width = rect.width;
+      this.canvas.height = rect.height;
+    }
+
+    animate() {
+      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+      // Draw sweeping scan line
+      this.scanY += this.scanSpeed;
+      if (this.scanY > this.canvas.height) this.scanY = 0;
+      
+      this.ctx.fillStyle = `rgba(${this.rgbColor}, 0.15)`;
+      this.ctx.fillRect(0, this.scanY, this.canvas.width, 2);
+      this.ctx.fillStyle = `rgba(${this.rgbColor}, 0.05)`;
+      this.ctx.fillRect(0, this.scanY - 10, this.canvas.width, 10);
+
+      // Update and draw dots
+      this.dots.forEach(dot => {
+        // Slight drift
+        dot.x += dot.vx;
+        dot.y += dot.vy;
+        
+        // Wrap around bounds
+        if (dot.x < 0) dot.x = this.canvas.width;
+        if (dot.x > this.canvas.width) dot.x = 0;
+        if (dot.y < 0) dot.y = this.canvas.height;
+        if (dot.y > this.canvas.height) dot.y = 0;
+
+        // Pulse effect
+        dot.phase += 0.05;
+        let currentAlpha = dot.baseAlpha + Math.sin(dot.phase) * 0.3;
+        
+        // Flash brightly if scanline passes over
+        if (Math.abs(dot.y - this.scanY) < 5) {
+           currentAlpha = 1;
+        }
+
+        currentAlpha = Math.max(0, Math.min(1, currentAlpha));
+
+        this.ctx.beginPath();
+        this.ctx.arc(dot.x, dot.y, dot.size, 0, Math.PI * 2);
+        this.ctx.fillStyle = `rgba(${this.rgbColor}, ${currentAlpha})`;
+        
+        if (dot.glow || currentAlpha > 0.8) {
+          this.ctx.shadowBlur = 5;
+          this.ctx.shadowColor = `rgba(${this.rgbColor}, ${currentAlpha})`;
+        } else {
+          this.ctx.shadowBlur = 0;
+        }
+        
+        this.ctx.fill();
+      });
+
+      requestAnimationFrame(this.animate);
+    }
+  }
+
+  new PlotAnimator('plot-1', 60);
+  new PlotAnimator('plot-2', 80);
+
+  // --- 3. Generate Bottom Matrix Grid Boxes ---
+  function generateGrid(containerId, count) {
+      const container = document.querySelector(`#${containerId} .grid-system`);
+      if(!container) return;
+      
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-*'.split('');
+      
+      for(let i=0; i<count; i++) {
+          const box = document.createElement('div');
+          box.classList.add('grid-box');
+          
+          if(Math.random() > 0.4) {
+              box.textContent = chars[Math.floor(Math.random() * chars.length)];
+          }
+          
+          if(Math.random() > 0.85) {
+              box.classList.add('active');
+          }
+          
+          container.appendChild(box);
+      }
+  }
+
+  generateGrid('matrix-left', 42);
+  generateGrid('matrix-right', 42);
+
+  // --- 4. Subtle scroll effect on logs ---
+  const logOutput = document.getElementById('log-output');
+  if(logOutput) {
+      setInterval(() => {
+          const p = document.createElement('p');
+          const hex = Math.floor(Math.random()*16777215).toString(16).toUpperCase();
+          p.textContent = `> SYS_CHK 0x${hex} OK`;
+          logOutput.appendChild(p);
+          
+          if(logOutput.childElementCount > 15) {
+              logOutput.removeChild(logOutput.firstChild);
+          }
+          logOutput.scrollTop = logOutput.scrollHeight;
+      }, 1500);
+  }
+
+  // --- 5. Sequencing Terrain Animation ---
+  const terrainPolyline = document.querySelector('.terrain-line');
+  const terrainNodes = document.querySelectorAll('.terrain-node');
+  let terrainOffset = 0;
+  let lastTerrainTime = 0;
+
+  function getTerrainY(x, offset) {
+      let y = 10 
+            + Math.sin((x + offset) * 0.08) * 4 
+            + Math.cos((x + offset) * 0.15) * 3
+            + Math.sin((x + offset) * 0.04) * 2;
+      return Math.max(2, Math.min(18, y));
+  }
+
+  function updateTerrain(time) {
+      if (!lastTerrainTime) lastTerrainTime = time;
+      let delta = time - lastTerrainTime;
+      lastTerrainTime = time;
+      
+      terrainOffset += delta * 0.015;
+      let pointsStr = '';
+      
+      for (let x = 0; x <= 100; x += 2) {
+          let y = getTerrainY(x, terrainOffset);
+          pointsStr += `${x},${y.toFixed(1)} `;
+      }
+      
+      if (terrainPolyline) {
+          terrainPolyline.setAttribute('points', pointsStr.trim());
+      }
+      
+      if (terrainNodes.length >= 2) {
+          let n1Y = getTerrainY(38, terrainOffset);
+          terrainNodes[0].setAttribute('y', (n1Y - 2).toFixed(1));
+          
+          let n2Y = getTerrainY(68, terrainOffset);
+          terrainNodes[1].setAttribute('y', (n2Y - 2).toFixed(1));
+      }
+
+      requestAnimationFrame(updateTerrain);
+  }
+  
+  if (terrainPolyline) {
+      requestAnimationFrame(updateTerrain);
+  }
+});
+          } catch (e) {
+            console.warn("Error in generated theme JS:", e);
+          }
+        </script>
+      </body>
+      </html>
+    

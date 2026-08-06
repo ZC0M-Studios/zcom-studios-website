@@ -1,0 +1,24 @@
+# ZCMS — Apache config (XAMPP local + HostGator cPanel). No rewrite rules by design.
+
+ErrorDocument 404 /404.php
+
+# Never list directory contents
+Options -Indexes
+
+# The content index cache contains draft items and server paths — pretend it doesn't exist
+RedirectMatch 404 ^/cache/
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css              "access plus 30 days"
+    ExpiresByType application/javascript "access plus 30 days"
+    ExpiresByType image/svg+xml         "access plus 30 days"
+    ExpiresByType image/png             "access plus 30 days"
+    ExpiresByType image/jpeg            "access plus 30 days"
+    ExpiresByType image/x-icon          "access plus 30 days"
+    ExpiresByType font/woff2            "access plus 30 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>

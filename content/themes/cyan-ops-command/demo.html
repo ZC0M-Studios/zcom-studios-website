@@ -1,0 +1,387 @@
+
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <style>
+          :root {
+            
+      --c-primary: #00FFFF;
+      --c-secondary: #008B8B;
+      --c-bg: #021216;
+      --c-surface: #05262E;
+      --c-text: #A4F4F9;
+      --c-text-sec: #4A8C94;
+      --c-accent: #FF5722;
+      --c-neutral: #1E4D53;
+      --border-radius: 0px;
+      --box-shadow: 0 0 15px var(--c-primary);
+      --font-family: "JetBrains Mono", monospace;
+    
+          }
+          body {
+            background-color: var(--c-bg);
+            color: var(--c-text);
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 2rem;
+            transition: background-color 0.3s, color 0.3s;
+          }
+          * {
+            box-sizing: border-box;
+          }
+          /* Scrollbar styling for a cleaner look */
+          ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+          }
+          ::-webkit-scrollbar-track {
+            background: transparent;
+          }
+          ::-webkit-scrollbar-thumb {
+            background: var(--c-neutral);
+            border-radius: 4px;
+          }
+          
+          /* User generated layout CSS */
+          :root {
+  --grid-gap: 8px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-family), monospace;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.hud-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.top-bar {
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  color: var(--c-text-sec);
+  border-bottom: 1px solid var(--c-neutral);
+  padding-bottom: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.status-blink {
+  color: var(--c-primary);
+  margin-right: 8px;
+  animation: blink 2s infinite;
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr 300px;
+  gap: var(--grid-gap);
+  flex: 1;
+  overflow: hidden;
+}
+
+.panel {
+  border: 1px solid var(--c-neutral);
+  background: var(--c-surface);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--box-shadow);
+}
+
+.panel-header {
+  background: rgba(0, 255, 255, 0.05);
+  border-bottom: 1px solid var(--c-neutral);
+  padding: 4px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--c-primary);
+}
+
+.window-controls span {
+  margin-left: 6px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.panel-content {
+  padding: 10px;
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+}
+
+.panel-content.no-padding {
+  padding: 0;
+}
+
+/* Readouts */
+.readout-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--c-neutral);
+  padding: 2px 0;
+  margin-bottom: 2px;
+  font-size: 10px;
+}
+
+.label {
+  color: var(--c-text-sec);
+}
+
+.value {
+  color: var(--c-text);
+}
+
+.highlight {
+  color: var(--c-accent);
+}
+
+/* Visualizers */
+.visualizer-box {
+  margin-top: 15px;
+  border: 1px solid var(--c-neutral);
+  height: 80px;
+  position: relative;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bars {
+  width: 100%;
+  height: 100%;
+  background-image: repeating-linear-gradient(90deg, 
+    transparent 0px, 
+    transparent 4px, 
+    var(--c-primary) 4px, 
+    var(--c-primary) 5px);
+  opacity: 0.3;
+  mask-image: linear-gradient(to top, black 20%, transparent 80%);
+}
+
+.waveform, .waveform-complex {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: var(--c-primary);
+  opacity: 0.5;
+  clip-path: polygon(0% 50%, 10% 40%, 20% 60%, 30% 30%, 40% 70%, 50% 50%, 60% 80%, 70% 20%, 80% 60%, 90% 40%, 100% 50%, 100% 100%, 0% 100%);
+}
+
+.waveform-complex {
+  background: var(--c-text-sec);
+  clip-path: polygon(0% 50%, 5% 45%, 10% 55%, 15% 40%, 20% 60%, 25% 35%, 30% 65%, 35% 30%, 40% 70%, 45% 45%, 50% 55%, 55% 40%, 60% 60%, 65% 35%, 70% 65%, 75% 40%, 80% 60%, 85% 45%, 90% 55%, 95% 48%, 100% 50%, 100% 100%, 0% 100%);
+}
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 8px;
+  color: var(--c-text-sec);
+  font-weight: normal;
+  border-bottom: 2px solid var(--c-neutral);
+  background: rgba(0,0,0,0.2);
+}
+
+.data-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--c-neutral);
+  color: var(--c-text);
+}
+
+.data-table tr:hover {
+  background: rgba(0, 255, 255, 0.1);
+}
+
+.active-row td {
+  background: rgba(0, 255, 255, 0.15);
+  color: var(--c-primary);
+  text-shadow: 0 0 5px var(--c-primary);
+}
+
+/* Raw Hex Dump */
+.hex-grid {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  font-size: 10px;
+}
+
+.hex-grid span {
+  color: var(--c-text-sec);
+}
+
+.hex-grid .highlight {
+  color: var(--c-primary);
+  font-weight: bold;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--c-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-neutral);
+}
+        </style>
+      </head>
+      <body>
+        <div class="hud-container">
+  <header class="top-bar">
+    <span class="status-blink">●</span> MISSION CONTROL // SYSTEM_READY
+  </header>
+
+  <main class="grid-layout">
+    <!-- Left Column: Graphs -->
+    <section class="panel graph-panel">
+      <div class="panel-header">
+        <span class="panel-title">GRAPH VIEW</span>
+        <div class="window-controls"><span>_</span><span>□</span><span>x</span></div>
+      </div>
+      <div class="panel-content">
+        <div class="data-readout">
+          <div class="readout-row">
+            <span class="label">DEAS</span>
+            <span class="value">333.467</span>
+          </div>
+          <div class="readout-row">
+            <span class="label">PAK</span>
+            <span class="value highlight">41.01.98</span>
+          </div>
+          <div class="readout-row">
+            <span class="label">ENG</span>
+            <span class="value">547.369</span>
+          </div>
+        </div>
+        <div class="visualizer-box">
+          <div class="bars"></div>
+          <div class="waveform"></div>
+        </div>
+        <div class="visualizer-box">
+           <div class="waveform-complex"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Center Column: Data Table -->
+    <section class="panel table-panel">
+      <div class="panel-header">
+        <span class="panel-title">SPK ID // ABS MAG S.</span>
+        <div class="window-controls"><span>_</span><span>□</span><span>x</span></div>
+      </div>
+      <div class="panel-content no-padding">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>NAME</th>
+              <th>SPK ID</th>
+              <th>MAG</th>
+              <th>P1</th>
+              <th>P2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>OSTONA</td>
+              <td>X-NN79901</td>
+              <td>28.37%</td>
+              <td>269.51</td>
+              <td>782</td>
+            </tr>
+            <tr>
+              <td>GL-27</td>
+              <td>G-ZZ29910</td>
+              <td>27.88%</td>
+              <td>134.92</td>
+              <td>951</td>
+            </tr>
+            <tr>
+              <td>SS-48</td>
+              <td>S-AA10023</td>
+              <td>66.32%</td>
+              <td>955.29</td>
+              <td>23272</td>
+            </tr>
+            <tr class="active-row">
+              <td>CF-39</td>
+              <td>C-FF99102</td>
+              <td>85.32%</td>
+              <td>745.77</td>
+              <td>2774</td>
+            </tr>
+            <tr>
+              <td>KX-36</td>
+              <td>K-XX38821</td>
+              <td>62.72%</td>
+              <td>401.30</td>
+              <td>649</td>
+            </tr>
+            <tr>
+              <td>BW-52</td>
+              <td>B-WW11293</td>
+              <td>49.49%</td>
+              <td>233.05</td>
+              <td>290</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Right Column: Raw Data -->
+    <section class="panel raw-panel">
+      <div class="panel-header">
+        <span class="panel-title">RAW DATA DUMP</span>
+        <div class="window-controls"><span>_</span><span>□</span><span>x</span></div>
+      </div>
+      <div class="panel-content">
+        <div class="hex-grid">
+          <span>02:45</span> <span>MCC002234</span> <span>5853</span>
+          <span>02:40</span> <span>MCC017951</span> <span>3894</span>
+          <span class="highlight">02:35</span> <span class="highlight">MCC022058</span> <span class="highlight">6759</span>
+          <span>02:30</span> <span>MCC033311</span> <span>645</span>
+          <span>02:25</span> <span>MCC039604</span> <span>32</span>
+          <span>02:20</span> <span>MCC057934</span> <span>2632</span>
+          <span>02:15</span> <span>MCC079139</span> <span>2808</span>
+          <span>02:10</span> <span>MCC085422</span> <span>946</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+      </body>
+      </html>
+    

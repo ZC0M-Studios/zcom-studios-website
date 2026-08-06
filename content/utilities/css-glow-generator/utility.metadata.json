@@ -1,0 +1,9 @@
+{
+  "title": "CSS Glow Generator",
+  "date": "2026-08-03",
+  "description": "Design neon text and box glow effects with layered shadows, live preview, pulse/flicker animation keyframes and copy-ready CSS — the same effect language behind our sci-fi HUD themes.",
+  "body": "Real neon isn't one shadow — it's layers of them, with exponentially increasing blur and fading opacity, and a white-hot core where the tube would be. This generator builds that stack for you: pick a color, tune layers, blur, and intensity, watch the live preview, and copy production-ready CSS.\n\nTwo modes cover most sci-fi UI needs: text glow (layered text-shadow) and box glow (layered box-shadow with optional inner glow and matching border) for buttons, cards and HUD panels. Optional pulse and flicker animations ship as keyframes that animate opacity only — GPU-composited, 60fps, with a prefers-reduced-motion fallback included.\n\nRuns entirely in your browser. If you like the aesthetic, the themes collection takes it much further.",
+  "tags": ["utilities", "css", "design", "ui"],
+  "thumbnail": "thumb.svg",
+  "entry": "tool.html"
+}

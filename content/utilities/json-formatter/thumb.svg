@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#000810"/>
+  <rect x="1" y="1" width="638" height="358" fill="none" stroke="#2a4050" stroke-width="2"/>
+  <path d="M14 34 V14 H34 M606 14 H626 V34 M626 326 V346 H606 M34 346 H14 V326" fill="none" stroke="#4a9ead" stroke-width="2"/>
+  <!-- braces -->
+  <text x="120" y="200" font-family="monospace" font-size="150" fill="#4a9ead" opacity="0.9">{</text>
+  <text x="460" y="200" font-family="monospace" font-size="150" fill="#4a9ead" opacity="0.9">}</text>
+  <!-- json body -->
+  <text x="215" y="120" font-family="monospace" font-size="19" fill="#4a9ead">"status"<tspan fill="#5a7080">:</tspan> <tspan fill="#5ad88a">"valid"</tspan><tspan fill="#5a7080">,</tspan></text>
+  <text x="215" y="152" font-family="monospace" font-size="19" fill="#4a9ead">"line"<tspan fill="#5a7080">:</tspan> <tspan fill="#e0b05a">214</tspan><tspan fill="#5a7080">,</tspan></text>
+  <text x="215" y="184" font-family="monospace" font-size="19" fill="#4a9ead">"sorted"<tspan fill="#5a7080">:</tspan> <tspan fill="#e05a6a">true</tspan><tspan fill="#5a7080">,</tspan></text>
+  <text x="215" y="216" font-family="monospace" font-size="19" fill="#4a9ead">"local"<tspan fill="#5a7080">:</tspan> <tspan fill="#e05a6a">true</tspan></text>
+  <!-- check -->
+  <path d="M478 92 L492 108 L520 74" fill="none" stroke="#5ad88a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="312" font-family="monospace" font-size="22" fill="#c8d8e8" text-anchor="middle" letter-spacing="6">JSON.FORMATTER</text>
+</svg>

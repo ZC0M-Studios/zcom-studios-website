@@ -1,0 +1,9 @@
+{
+  "title": "JWT Decoder",
+  "date": "2026-08-03",
+  "description": "Decode and inspect JSON Web Tokens: header, payload, humanized expiry claims and optional HMAC signature verification (HS256/384/512) — 100% client-side, your token never leaves your browser.",
+  "body": "Paste a JWT and instantly see its decoded header and payload with syntax coloring, a claims timeline that humanizes iat/nbf/exp into local time and relative time, and a live ACTIVE / EXPIRED / NOT YET VALID status badge. For HMAC-signed tokens you can paste the shared secret and verify the signature locally via WebCrypto.\n\nUnlike most JWT sites, there is no backend at all: decoding and verification run entirely in this page's JavaScript. Nothing is transmitted, logged or stored — which is exactly what you want when the thing you're debugging is an auth token.",
+  "tags": ["utilities", "dev-tools", "jwt", "security"],
+  "thumbnail": "thumb.svg",
+  "entry": "tool.html"
+}

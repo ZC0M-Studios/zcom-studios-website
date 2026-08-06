@@ -1,0 +1,38 @@
+/* zcms-bridge.css — styles for ZCMS markup not covered by style-cyberterm.css,
+   using the cyberterm palette (#4a9ead accent, #2a4050 borders, #c8d8e8 text). */
+
+/* Single item pages */
+.single h1 { color: #c8d8e8; margin: .3rem 0 .2rem; }
+.single time { color: #7090a8; font-size: .8rem; }
+.single-thumb { max-width: 100%; border: 1px solid #2a4050; margin: 1rem 0; }
+.lede { font-size: 1rem; color: #7090a8; margin: .8rem 0; }
+
+/* Markdown body */
+.prose { color: #c8d8e8; margin-top: 1rem; }
+.prose h2, .prose h3, .prose h4 { color: #4a9ead; margin: 1.2rem 0 .5rem; }
+.prose a { color: #4a9ead; }
+.prose img { max-width: 100%; border: 1px solid #2a4050; }
+.prose pre { background: #0d1520; border: 1px solid #2a4050; padding: 1rem; overflow-x: auto; margin: 1rem 0; }
+.prose code { background: #0d1520; border: 1px solid #2a4050; padding: .1em .35em; font-size: .9em; color: #4a9ead; }
+.prose pre code { background: none; border: 0; padding: 0; }
+.prose blockquote { border-left: 3px solid #4a9ead; margin: 1rem 0; padding: .2rem 1rem; color: #7090a8; }
+.prose ul, .prose ol { padding-left: 1.4rem; margin: .6rem 0; }
+
+/* Card thumbnails inside article-card */
+.article-card .card-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; border: 1px solid #2a4050; margin-bottom: .6rem; }
+.article-card-title a { color: inherit; text-decoration: none; }
+.article-card-title a:hover { color: #4a9ead; }
+
+/* Folder-item action buttons */
+.actions { display: flex; gap: .6rem; margin: 1.2rem 0; flex-wrap: wrap; }
+
+/* Tag cloud (tag.php with no ?tag=) */
+.tags-cloud { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tags-cloud .article-tag { font-size: .9rem; padding: .3rem .8rem; }
+.tags-cloud .count { color: #7090a8; margin-left: .3rem; }
+
+/* Inline tag row on single pages */
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+
+/* Related section spacing */
+.related { margin-top: 2.5rem; }

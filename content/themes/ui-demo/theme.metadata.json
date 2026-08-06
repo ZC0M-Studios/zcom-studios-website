@@ -1,0 +1,15 @@
+{
+  "title": "UI Component Demo",
+  "date": "2026-06-11",
+  "description": "Interactive showcase of various UI components and patterns. Explore buttons, cards, modals, and more.",
+  "category": "COMPONENTS",
+  "price": "$25",
+  "tags": [
+    "themes",
+    "ui",
+    "design",
+    "ui-demo"
+  ],
+  "thumbnail": "thumb.svg",
+  "entry": "demo.html"
+}

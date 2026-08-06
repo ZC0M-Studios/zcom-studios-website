@@ -1,0 +1,15 @@
+{
+  "description": "Interactive 3D visualization interface with dynamic three-dimensional elements and real-time rendering effects.",
+  "title": "3D Demo Interface",
+  "thumbnail": "thumb.svg",
+  "price": "$25",
+  "tags": [
+    "themes",
+    "ui",
+    "design",
+    "demo-3d"
+  ],
+  "date": "2026-06-23",
+  "category": "INTERACTIVE",
+  "entry": "demo.html"
+}

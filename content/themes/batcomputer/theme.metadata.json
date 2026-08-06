@@ -1,0 +1,15 @@
+{
+  "title": "Batcomputer Interface",
+  "date": "2026-06-11",
+  "description": "Advanced tactical interface inspired by Wayne Enterprises technology. Features hex displays, network monitoring, and system status panels.",
+  "category": "TACTICAL SYSTEMS",
+  "price": "$25",
+  "tags": [
+    "themes",
+    "ui",
+    "design",
+    "batcomputer"
+  ],
+  "thumbnail": "thumb.svg",
+  "entry": "demo.html"
+}

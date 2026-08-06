@@ -1,0 +1,516 @@
+
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <style>
+          :root {
+            
+      --c-primary: #00f0ff;
+      --c-secondary: #005f73;
+      --c-bg: #050608;
+      --c-surface: #0b1015;
+      --c-text: #e0f7fa;
+      --c-text-sec: #546e7a;
+      --c-accent: #0affba;
+      --c-neutral: #263238;
+      --border-radius: 0px;
+      --box-shadow: 0 0 15px var(--c-primary);
+      --font-family: "JetBrains Mono", monospace;
+    
+          }
+          body {
+            background-color: var(--c-bg);
+            color: var(--c-text);
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 2rem;
+            transition: background-color 0.3s, color 0.3s;
+          }
+          * {
+            box-sizing: border-box;
+          }
+          /* Scrollbar styling for a cleaner look */
+          ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+          }
+          ::-webkit-scrollbar-track {
+            background: transparent;
+          }
+          ::-webkit-scrollbar-thumb {
+            background: var(--c-neutral);
+            border-radius: 4px;
+          }
+          
+          /* User generated layout CSS */
+          :root {
+  --gap: 1rem;
+}
+
+body {
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-family);
+  margin: 0;
+  padding: 20px;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+  box-sizing: border-box;
+}
+
+* {
+  box-sizing: inherit;
+}
+
+/* Utility */
+.text-hl { color: var(--c-accent); }
+.mono-dim { color: var(--c-text-sec); }
+.status-ok { color: var(--c-primary); }
+
+/* Main Layout */
+.fui-terminal {
+  max-width: 1400px;
+  margin: 0 auto;
+  border: 1px solid var(--c-neutral);
+  padding: 10px;
+  background: radial-gradient(circle at center, var(--c-surface) 0%, var(--c-bg) 100%);
+}
+
+.top-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  align-items: center;
+  border-bottom: 1px solid var(--c-neutral);
+  padding-bottom: 10px;
+}
+
+.bar-seg {
+  background: var(--c-neutral);
+  color: var(--c-text-sec);
+  padding: 4px 12px;
+  font-weight: bold;
+  position: relative;
+}
+
+.bar-seg.active {
+  background: var(--c-secondary);
+  color: var(--c-primary);
+  border-left: 2px solid var(--c-primary);
+}
+
+.bar-fill {
+  flex-grow: 1;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--c-neutral), var(--c-neutral) 2px, transparent 2px, transparent 6px);
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 250px 1fr 200px;
+  gap: 20px;
+}
+
+/* Left Column */
+.col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.status-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat-box {
+  background: var(--c-surface);
+  border: 1px solid var(--c-neutral);
+  padding: 8px;
+  position: relative;
+}
+
+.stat-box .label {
+  display: block;
+  color: var(--c-text);
+  margin-bottom: 4px;
+}
+
+.micro-bar {
+  height: 4px;
+  width: 100%;
+  background: var(--c-primary);
+  box-shadow: 0 0 5px var(--c-primary);
+}
+
+.list-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+
+.list-item.active {
+  opacity: 1;
+}
+
+.id-block {
+  font-size: 24px;
+  border: 1px solid var(--c-neutral);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-text);
+  width: 60px;
+}
+
+.list-item.active .id-block {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+  text-shadow: 0 0 5px var(--c-primary);
+}
+
+.data-block {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.row-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--c-primary);
+  background: var(--c-secondary);
+  padding: 2px 5px;
+  font-size: 10px;
+}
+
+.progress-track {
+  height: 2px;
+  background: var(--c-neutral);
+  margin: 5px 0;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--c-accent);
+  box-shadow: 0 0 4px var(--c-accent);
+}
+
+.progress-track::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 2px;
+  height: 6px;
+  background: var(--c-text-sec);
+}
+
+.filename {
+  font-size: 10px;
+  color: var(--c-text-sec);
+}
+
+/* Center Column */
+.col-center {
+  border: 1px solid var(--c-neutral);
+  padding: 1px;
+  background: rgba(255,255,255,0.02);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  background: var(--c-surface);
+  padding: 10px;
+  border-bottom: 1px solid var(--c-neutral);
+  margin-bottom: 10px;
+}
+
+.panel-id {
+  font-size: 18px;
+  margin-right: 20px;
+  color: var(--c-text);
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: normal;
+  letter-spacing: 2px;
+  color: var(--c-text-sec);
+}
+
+.table-head {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 5px 15px;
+  background: var(--c-secondary);
+  color: var(--c-text-sec);
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px 15px;
+  border-bottom: 1px solid var(--c-neutral);
+  font-family: var(--font-family);
+}
+
+.table-row:hover {
+  background: rgba(0, 240, 255, 0.05);
+}
+
+.striped-graph {
+  margin: 20px 0;
+  border: 1px solid var(--c-neutral);
+  padding: 5px;
+}
+
+.stripes {
+  height: 30px;
+  background: repeating-linear-gradient(45deg, var(--c-secondary), var(--c-secondary) 4px, transparent 4px, transparent 8px);
+  border-bottom: 1px solid var(--c-neutral);
+}
+
+.graph-meta {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px;
+  font-size: 10px;
+  color: var(--c-accent);
+}
+
+.log-header {
+  background: var(--c-primary);
+  color: var(--c-bg);
+  padding: 5px 10px;
+  font-weight: bold;
+  width: fit-content;
+  margin-bottom: 10px;
+}
+
+.log-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 11px;
+}
+
+.log-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 10px;
+  border-bottom: 1px solid #1a2634;
+  color: var(--c-text-sec);
+}
+
+.log-list li .tag {
+  color: var(--c-text);
+}
+
+/* Right Column */
+.col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.vertical-bars {
+  display: flex;
+  justify-content: space-between;
+  height: 100px;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--c-neutral);
+  padding-bottom: 10px;
+}
+
+.v-bar {
+  width: 8px;
+  height: 100%;
+  background: var(--c-surface);
+  position: relative;
+}
+
+.v-bar .fill {
+  background: var(--c-accent);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  box-shadow: 0 0 8px var(--c-accent);
+}
+
+.gauges {
+  display: flex;
+  justify-content: space-around;
+  padding: 20px 0;
+}
+
+.gauge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--c-neutral);
+  border-top-color: var(--c-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-primary);
+  font-size: 10px;
+  box-shadow: 0 0 5px rgba(0, 240, 255, 0.2);
+}
+
+.fui-branding h1 {
+  font-size: 60px;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--c-primary);
+  text-align: right;
+  margin: 0;
+  opacity: 0.8;
+}
+        </style>
+      </head>
+      <body>
+        <div class="fui-terminal">
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="bar-seg">DATA_VIEW.PR</div>
+    <div class="bar-seg active">CODE. D</div>
+    <div class="bar-fill"></div>
+    <div class="bar-seg right">READ_WRITE</div>
+  </header>
+
+  <div class="main-grid">
+    <!-- Left Column: Navigation/Status -->
+    <aside class="col-left">
+      <div class="status-row">
+        <div class="stat-box">
+          <span class="label">A 01</span>
+          <div class="micro-bar"></div>
+        </div>
+        <div class="stat-box">
+          <span class="label">A 02</span>
+          <div class="micro-bar"></div>
+        </div>
+      </div>
+      
+      <div class="list-module">
+        <div class="list-item active">
+          <div class="id-block">A1</div>
+          <div class="data-block">
+            <div class="row-meta"><span>DSK</span> <span>37 MB</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 70%"></div></div>
+            <div class="filename">FILE 1 SEED. AC-E</div>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="id-block">A2</div>
+          <div class="data-block">
+            <div class="row-meta"><span>DSK</span> <span>33 MB</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 45%"></div></div>
+            <div class="filename">FILE 2 SEED. AC-E</div>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="id-block">A3</div>
+          <div class="data-block">
+            <div class="row-meta"><span>DSK</span> <span>13 MB</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 20%"></div></div>
+            <div class="filename">FILE 3 SEED. AC-E</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Column: Data Processing -->
+    <main class="col-center">
+      <div class="panel-header">
+        <span class="panel-id">A 055</span>
+        <h2>DATA PROCESSING</h2>
+      </div>
+      
+      <div class="data-table">
+        <div class="table-head">
+          <span>STATUS</span>
+          <span>ACTIVITY</span>
+          <span>PORTS</span>
+          <span>NODE</span>
+        </div>
+        <div class="table-row">
+          <span class="mono-dim">0345</span>
+          <span class="text-hl">8550</span>
+          <span>SOCKET: 3300</span>
+          <span class="status-ok">3919</span>
+        </div>
+        <div class="table-row">
+          <span class="mono-dim">0344</span>
+          <span class="text-hl">7153</span>
+          <span>SOCKET: 3288</span>
+          <span class="status-ok">3012</span>
+        </div>
+        <div class="table-row">
+          <span class="mono-dim">9844</span>
+          <span class="text-hl">1410</span>
+          <span>SOCKET: 6686</span>
+          <span class="status-ok">3313</span>
+        </div>
+      </div>
+
+      <div class="striped-graph">
+        <div class="stripes"></div>
+        <div class="graph-meta">
+          <span>00:09 PS</span>
+          <span>CHECKSUM_ENABLED</span>
+        </div>
+      </div>
+
+      <div class="comms-log">
+        <div class="log-header">COMMS. B</div>
+        <ul class="log-list">
+          <li><span>192.168.206.201</span> <span class="tag">CORETEMP_1</span></li>
+          <li><span>192.168.155.355</span> <span class="tag">CORETEMP_2</span></li>
+          <li><span>192.168.209.242</span> <span class="tag">CORETEMP_3</span></li>
+          <li><span>192.168.717.350</span> <span class="tag">CORETEMP_4</span></li>
+        </ul>
+      </div>
+    </main>
+
+    <!-- Right Column: Graphs -->
+    <aside class="col-right">
+      <div class="panel-header small">DATA. VIEW. PR</div>
+      <div class="vertical-bars">
+        <div class="v-bar"><div class="fill" style="height: 40%"></div></div>
+        <div class="v-bar"><div class="fill" style="height: 80%"></div></div>
+        <div class="v-bar"><div class="fill" style="height: 60%"></div></div>
+        <div class="v-bar"><div class="fill" style="height: 30%"></div></div>
+        <div class="v-bar"><div class="fill" style="height: 90%"></div></div>
+      </div>
+      
+      <div class="gauges">
+        <div class="gauge">39</div>
+        <div class="gauge">83</div>
+        <div class="gauge">92</div>
+      </div>
+
+      <div class="fui-branding">
+        <h1>FUI<br>KIT</h1>
+      </div>
+    </aside>
+  </div>
+</div>
+      </body>
+      </html>
+    

@@ -1,0 +1,15 @@
+{
+  "description": "Futuristic HUD interface with cybernetic elements. Features scan lines, glowing displays, and high-tech visual effects.",
+  "title": "Cybernetic HUD Interface",
+  "thumbnail": "thumb.svg",
+  "price": "$25",
+  "tags": [
+    "themes",
+    "ui",
+    "design",
+    "cybernetic-hud"
+  ],
+  "date": "2026-06-23",
+  "category": "RETRO FUTURISM",
+  "entry": "demo.html"
+}

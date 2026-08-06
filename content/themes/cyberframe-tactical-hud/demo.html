@@ -1,0 +1,839 @@
+
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <style>
+          :root {
+            
+      --c-primary: #FFFFFF;
+      --c-secondary: #00F0FF;
+      --c-bg: #050505;
+      --c-surface: #0F1115;
+      --c-text: #E0E0E0;
+      --c-text-sec: #00F0FF;
+      --c-accent: #FF2A2A;
+      --c-neutral: #333333;
+      --border-radius: 0px;
+      --box-shadow: 0 0 15px var(--c-primary);
+      --font-family: "JetBrains Mono", monospace;
+    
+          }
+          /* Base Reset & Smoothness */
+          body {
+            background-color: var(--c-bg);
+            color: var(--c-text);
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 2rem;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+          }
+          * { box-sizing: border-box; }
+          
+          /* --- Dynamic Animation Classes (Injected) --- */
+          .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: opacity, transform;
+          }
+          .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+          }
+
+          /* Global Interactive Element Styles */
+          button, .btn, a.button, a.btn, input[type="submit"], input[type="button"] {
+            transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+          }
+          
+          /* Hover Scale & Brightness */
+          button:hover, .btn:hover, a.button:hover, a.btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+          }
+          
+          button:active, .btn:active, a.button:active, a.btn:active {
+            transform: translateY(0);
+            transform: scale(0.98);
+          }
+
+          /* Text Links */
+          a:not(.btn):not(.button) {
+            transition: color 0.2s;
+            position: relative;
+          }
+          
+          /* Scrollbar styling */
+          ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+          }
+          ::-webkit-scrollbar-track {
+            background: transparent;
+          }
+          ::-webkit-scrollbar-thumb {
+            background: var(--c-neutral);
+            border-radius: 4px;
+            opacity: 0.5;
+          }
+          ::-webkit-scrollbar-thumb:hover {
+            background: var(--c-secondary);
+          }
+          
+          /* User generated layout CSS */
+          :root {
+  --c-primary: #FFFFFF;
+  --c-secondary: #00F0FF;
+  --c-bg: #050505;
+  --c-surface: #0F1115;
+  --c-text: #E0E0E0;
+  --c-text-sec: #00F0FF;
+  --c-accent: #FF2A2A;
+  --c-neutral: #333333;
+  --border-radius: 0px;
+  --font-family: 'Courier New', Courier, monospace;
+  --box-shadow: 0 0 10px rgba(0, 240, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-family);
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Background Grid */
+.bg-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(var(--c-neutral) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-neutral) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.1;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Layout */
+.hud-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Header */
+.hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid var(--c-neutral);
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.hud-header::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  right: 0;
+  width: 30%;
+  height: 2px;
+  background-color: var(--c-secondary);
+  box-shadow: 0 0 8px var(--c-secondary);
+}
+
+.brand-block h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.glitch-text {
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--c-primary);
+  text-shadow: 2px 0 var(--c-accent), -2px 0 var(--c-secondary);
+}
+
+.sub-text {
+  font-size: 10px;
+  color: var(--c-neutral);
+  margin-top: 5px;
+}
+
+.top-decoration {
+  flex-grow: 1;
+  margin: 0 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.barcode {
+  height: 20px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--c-primary),
+    var(--c-primary) 2px,
+    transparent 2px,
+    transparent 4px,
+    var(--c-primary) 4px,
+    var(--c-primary) 8px,
+    transparent 8px,
+    transparent 12px
+  );
+  opacity: 0.5;
+}
+
+.header-stats {
+  text-align: right;
+  font-size: 14px;
+  color: var(--c-text-sec);
+}
+
+.header-stats span {
+  display: block;
+}
+
+/* Main Content */
+.hud-main {
+  display: flex;
+  flex: 1;
+  gap: 20px;
+  overflow: hidden;
+}
+
+/* Sidebars */
+.hud-sidebar {
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel {
+  background: rgba(15, 17, 21, 0.8);
+  border: 1px solid var(--c-neutral);
+  padding: 15px;
+  position: relative;
+}
+
+.panel-header {
+  color: var(--c-secondary);
+  font-size: 12px;
+  margin-bottom: 15px;
+  border-bottom: 1px dashed var(--c-neutral);
+  padding-bottom: 5px;
+}
+
+/* Nav List */
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-list li {
+  padding: 8px 10px;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.nav-list li:hover, .nav-list li.active {
+  background: rgba(0, 240, 255, 0.1);
+  border-left: 2px solid var(--c-secondary);
+  color: var(--c-primary);
+}
+
+/* Status Bars */
+.status-row {
+  margin-bottom: 10px;
+}
+
+.status-row label {
+  font-size: 10px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.progress-bar {
+  height: 6px;
+  background: var(--c-neutral);
+  width: 100%;
+  position: relative;
+}
+
+.progress-bar .fill {
+  height: 100%;
+  background: var(--c-secondary);
+  box-shadow: 0 0 5px var(--c-secondary);
+}
+
+.progress-bar.warning .fill {
+  background: var(--c-accent);
+  box-shadow: 0 0 5px var(--c-accent);
+}
+
+/* Center Content */
+.hud-content {
+  flex: 1;
+  position: relative;
+}
+
+.main-frame {
+  height: 100%;
+  border: 1px solid var(--c-primary);
+  position: relative;
+  padding: 30px;
+  background: rgba(5, 5, 5, 0.5);
+  /* Chamfer Effect via clip-path */
+  clip-path: polygon(
+    20px 0, 100% 0, 100% calc(100% - 20px), 
+    calc(100% - 20px) 100%, 0 100%, 0 20px
+  );
+}
+
+/* Decorative Corners */
+.frame-corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--c-secondary);
+  transition: all 0.3s ease;
+}
+
+.top-left {
+  top: 0; left: 0;
+  border-right: none; border-bottom: none;
+}
+.top-right {
+  top: 0; right: 0;
+  border-left: none; border-bottom: none;
+}
+.bottom-left {
+  bottom: 0; left: 0;
+  border-right: none; border-top: none;
+}
+.bottom-right {
+  bottom: 0; right: 0;
+  border-left: none; border-top: none;
+}
+
+.content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--c-neutral);
+}
+
+.data-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.data-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-neutral);
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.icon-box {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--c-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tiny {
+  font-size: 10px;
+  color: var(--c-neutral);
+}
+
+.large-readout {
+  grid-column: span 2;
+  background: #000;
+  border: 1px solid var(--c-neutral);
+  height: 200px;
+  padding: 10px;
+  font-family: monospace;
+  position: relative;
+  overflow: hidden;
+}
+
+.code-block {
+  margin: 0;
+  color: var(--c-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.scanner-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--c-secondary);
+  box-shadow: 0 0 10px var(--c-secondary);
+  animation: scan 3s infinite linear;
+  opacity: 0.5;
+}
+
+@keyframes scan {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.action-row {
+  display: flex;
+  gap: 15px;
+  margin-top: auto;
+}
+
+.cyber-btn {
+  background: transparent;
+  border: 1px solid var(--c-secondary);
+  color: var(--c-secondary);
+  padding: 10px 30px;
+  font-family: var(--font-family);
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+}
+
+.cyber-btn:hover {
+  background: var(--c-secondary);
+  color: var(--c-bg);
+  box-shadow: 0 0 15px var(--c-secondary);
+}
+
+.cyber-btn.secondary {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+
+.cyber-btn.secondary:hover {
+  background: var(--c-accent);
+  color: var(--c-bg);
+  box-shadow: 0 0 15px var(--c-accent);
+}
+
+/* Right Column */
+.tool-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.tool-item {
+  border: 1px solid var(--c-neutral);
+  text-align: center;
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tool-item.active, .tool-item:hover {
+  border-color: var(--c-primary);
+  background: rgba(255,255,255,0.1);
+}
+
+.log-list {
+  list-style: none;
+  padding: 0;
+  font-size: 11px;
+  color: var(--c-neutral);
+}
+
+.log-list li {
+  margin-bottom: 5px;
+  border-bottom: 1px solid #1a1a1a;
+  padding-bottom: 2px;
+}
+
+.loading-zone {
+  margin-top: auto;
+  border: 1px solid var(--c-neutral);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 2px solid transparent;
+  border-top: 2px solid var(--c-secondary);
+  border-right: 2px solid var(--c-secondary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+/* Footer */
+.hud-footer {
+  margin-top: 10px;
+  border-top: 1px solid var(--c-neutral);
+  padding-top: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker span {
+  display: inline-block;
+  animation: ticker 20s linear infinite;
+  color: var(--c-accent);
+  font-size: 12px;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .hud-main {
+    flex-direction: column;
+  }
+  .hud-sidebar {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .panel { flex: 1; }
+}
+        </style>
+      </head>
+      <body>
+        <div class="hud-container">
+  <!-- Background Grid -->
+  <div class="bg-grid"></div>
+  
+  <!-- Top Bar -->
+  <header class="hud-header">
+    <div class="brand-block">
+      <div class="glitch-text" data-text="CYBERPUNK">CYBERPUNK</div>
+      <div class="sub-text">SYSTEM_V.2.04 // BRUSH & PATTERN</div>
+    </div>
+    <div class="top-decoration">
+      <div class="barcode"></div>
+      <div class="scan-line"></div>
+    </div>
+    <div class="header-stats">
+      <span>CPU: <span class="dynamic-num">45</span>%</span>
+      <span>MEM: <span class="dynamic-num">12</span>TB</span>
+    </div>
+  </header>
+
+  <main class="hud-main">
+    <!-- Left Column: Navigation & Status -->
+    <aside class="hud-sidebar left">
+      <div class="panel nav-panel">
+        <div class="panel-header">// NAVIGATION</div>
+        <ul class="nav-list">
+          <li class="active">DASHBOARD</li>
+          <li>DATABASE</li>
+          <li>SECURITY</li>
+          <li>NET_RUNNER</li>
+        </ul>
+      </div>
+      
+      <div class="panel status-panel">
+        <div class="panel-header">// STATUS</div>
+        <div class="status-row">
+          <label>SHIELD</label>
+          <div class="progress-bar"><div class="fill" style="width: 75%"></div></div>
+        </div>
+        <div class="status-row">
+          <label>HULL</label>
+          <div class="progress-bar warning"><div class="fill" style="width: 40%"></div></div>
+        </div>
+      </div>
+
+      <div class="deco-box">
+        <div class="crosshair"></div>
+      </div>
+    </aside>
+
+    <!-- Center: Main Data View -->
+    <section class="hud-content">
+      <div class="main-frame chamfer-border">
+        <div class="frame-corner top-left"></div>
+        <div class="frame-corner top-right"></div>
+        <div class="frame-corner bottom-left"></div>
+        <div class="frame-corner bottom-right"></div>
+        
+        <div class="content-header">
+          <h3>[ ACTIVE_TARGET_ANALYSIS ]</h3>
+          <div class="decor-dots">:::</div>
+        </div>
+        
+        <div class="data-grid">
+          <div class="data-card">
+            <div class="icon-box">
+              <div class="cyber-shape-1"></div>
+            </div>
+            <div class="data-info">
+              <h4>SECTOR_07</h4>
+              <p class="tiny">NO SIGNAL DETECTED</p>
+            </div>
+          </div>
+          
+          <div class="data-card">
+            <div class="icon-box">
+              <div class="cyber-shape-2"></div>
+            </div>
+            <div class="data-info">
+              <h4>BIO_READING</h4>
+              <p class="tiny">STABLE // NOMINAL</p>
+            </div>
+          </div>
+
+          <div class="large-readout">
+             <div class="scan-window">
+               <div class="scanner-line"></div>
+               <pre class="code-block">
+> INITIALIZING HANDSHAKE...
+> ACCESS GRANTED
+> DOWNLOADING PACKETS...
+> ...................
+               </pre>
+             </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="cyber-btn">INITIATE</button>
+          <button class="cyber-btn secondary">ABORT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Tools & Info -->
+    <aside class="hud-sidebar right">
+      <div class="panel tool-panel">
+        <div class="panel-header">// TOOLS</div>
+        <div class="tool-grid">
+          <div class="tool-item">A</div>
+          <div class="tool-item">B</div>
+          <div class="tool-item active">C</div>
+          <div class="tool-item">D</div>
+        </div>
+      </div>
+      
+      <div class="panel info-panel">
+        <div class="panel-header">// LOGS</div>
+        <ul class="log-list">
+          <li>[10:42] CONN_EST</li>
+          <li>[10:44] PKT_LOSS</li>
+          <li>[10:45] RETRY_01</li>
+        </ul>
+      </div>
+
+      <div class="loading-zone">
+         <div class="spinner"></div>
+         <div class="text-center tiny">PROCESSING</div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="hud-footer">
+    <div class="ticker">
+       <span>SYSTEM MESSAGE: WEATHER WARNING IN SECTOR 4 // UNAUTHORIZED ACCESS DETECTED IN SECTOR 9 // MAINTENANCE REQUIRED</span>
+    </div>
+  </footer>
+</div>
+        <script>
+          // --- Auto-Injection for Animations & Interactivity ---
+          document.addEventListener('DOMContentLoaded', () => {
+             // 1. Intersection Observer for Scroll Reveal
+             const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+             const observer = new IntersectionObserver((entries) => {
+               entries.forEach(entry => {
+                 if (entry.isIntersecting) {
+                   entry.target.classList.add('is-visible');
+                   observer.unobserve(entry.target);
+                 }
+               });
+             }, observerOptions);
+
+             // Heuristics to select layout blocks for animation
+             const blockSelectors = [
+               'section', 'article', '.card', '.container > div', 
+               'h1', 'h2', 'h3', 'p', 'img', 'button', '.btn', 'ul > li'
+             ];
+             
+             const blocks = document.querySelectorAll(blockSelectors.join(','));
+             blocks.forEach((block, index) => {
+               // Only animate if it doesn't already have an animation class
+               if (!block.classList.contains('animate-on-scroll')) {
+                   block.classList.add('animate-on-scroll');
+                   // Stagger delay based on index for a cascade effect
+                   // Cap delay at 500ms so bottom elements don't wait forever
+                   const delay = Math.min((index % 8) * 50, 400); 
+                   block.style.transitionDelay = `${delay}ms`;
+                   observer.observe(block);
+               }
+             });
+             
+             // 2. Button Ripple Effect (Optional flair)
+             const buttons = document.querySelectorAll('button, .btn');
+             buttons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const ripple = document.createElement('span');
+                    ripple.style.position = 'absolute';
+                    ripple.style.top = `${y}px`;
+                    ripple.style.left = `${x}px`;
+                    ripple.style.transform = 'translate(-50%, -50%)';
+                    ripple.style.width = '0';
+                    ripple.style.height = '0';
+                    ripple.style.background = 'rgba(255,255,255,0.4)';
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.pointerEvents = 'none';
+                    ripple.style.transition = 'width 0.4s ease-out, height 0.4s ease-out, opacity 0.4s ease-out';
+                    
+                    this.appendChild(ripple);
+                    
+                    // Force reflow
+                    setTimeout(() => {
+                        ripple.style.width = '300px';
+                        ripple.style.height = '300px';
+                        ripple.style.opacity = '0';
+                    }, 10);
+                    
+                    setTimeout(() => ripple.remove(), 500);
+                });
+             });
+          });
+
+          // --- User Generated / AI Logic ---
+          try {
+            document.addEventListener('DOMContentLoaded', () => {
+  // 1. Entrance Animation
+  const panels = document.querySelectorAll('.panel, .main-frame');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = 'translateY(0)';
+        }, index * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  panels.forEach(panel => {
+    panel.style.opacity = '0';
+    panel.style.transform = 'translateY(20px)';
+    panel.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(panel);
+  });
+
+  // 2. Dynamic Numbers
+  const numElements = document.querySelectorAll('.dynamic-num');
+  
+  setInterval(() => {
+    numElements.forEach(el => {
+      // Random fluctuation
+      const current = parseInt(el.innerText);
+      const change = Math.floor(Math.random() * 5) - 2;
+      let newVal = current + change;
+      if(newVal > 99) newVal = 99;
+      if(newVal < 0) newVal = 0;
+      el.innerText = newVal;
+    });
+  }, 2000);
+
+  // 3. Simple Tab Switching for Nav
+  const navItems = document.querySelectorAll('.nav-list li');
+  navItems.forEach(item => {
+    item.addEventListener('click', () => {
+      navItems.forEach(n => n.classList.remove('active'));
+      item.classList.add('active');
+      // Simulation of page change
+      const contentHeader = document.querySelector('.content-header h3');
+      if(contentHeader) {
+         contentHeader.innerText = `[ ${item.innerText}_VIEW ]`;
+         contentHeader.style.color = 'var(--c-primary)';
+         setTimeout(() => contentHeader.style.color = '', 200);
+      }
+    });
+  });
+
+  // 4. Button Interaction Effect
+  const btns = document.querySelectorAll('.cyber-btn');
+  btns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+       const originalText = e.target.innerText;
+       e.target.innerText = 'EXECUTING...';
+       e.target.style.pointerEvents = 'none';
+       setTimeout(() => {
+          e.target.innerText = originalText;
+          e.target.style.pointerEvents = 'all';
+       }, 1500);
+    });
+  });
+});
+          } catch (e) {
+            console.warn("Error in generated theme JS:", e);
+          }
+        </script>
+      </body>
+      </html>
+    

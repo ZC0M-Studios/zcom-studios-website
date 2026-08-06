@@ -1,0 +1,38 @@
+[
+  {
+    "placeholder": true,
+    "author": "Jane D.",
+    "role": "Owner, Sample Bakery",
+    "project": "Business website",
+    "rating": 5,
+    "date": "2026-06-14",
+    "quote": "Placeholder testimonial. The redesign captured exactly what our shop feels like in person, and we were able to preview every change live before anything went public. Orders through the site doubled in the first month."
+  },
+  {
+    "placeholder": true,
+    "author": "Marcus T.",
+    "role": "Founder, Example Fitness Co.",
+    "project": "Landing page + booking",
+    "rating": 5,
+    "date": "2026-04-02",
+    "quote": "Placeholder testimonial. Fast turnaround, clear communication, and the preview link made sign-off painless — I sent it to my whole team from my phone. Would absolutely work together again."
+  },
+  {
+    "placeholder": true,
+    "author": "Priya S.",
+    "role": "Manager, Placeholder Dental",
+    "project": "Site refresh + SEO",
+    "rating": 4,
+    "date": "2026-02-20",
+    "quote": "Placeholder testimonial. Our old site was slow and impossible to update. The new one is quick, looks professional on phones, and we can edit content ourselves now. One small revision round was all it took."
+  },
+  {
+    "placeholder": true,
+    "author": "Alex R.",
+    "role": "Sample Nonprofit Org",
+    "project": "Event microsite",
+    "rating": 5,
+    "date": "2025-11-08",
+    "quote": "Placeholder testimonial. Built and launched our event site in under two weeks, on budget, with zero surprises. Attendees kept complimenting how easy it was to find everything."
+  }
+]

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#000810"/>
+  <rect x="1" y="1" width="638" height="358" fill="none" stroke="#2a4050" stroke-width="2"/>
+  <path d="M14 34 V14 H34 M606 14 H626 V34 M626 326 V346 H606 M34 346 H14 V326" fill="none" stroke="#4a9ead" stroke-width="2"/>
+  <!-- diff block -->
+  <rect x="90" y="70" width="460" height="190" fill="#050d16" stroke="#2a4050"/>
+  <!-- context line -->
+  <rect x="90" y="78" width="460" height="24" fill="none"/>
+  <text x="106" y="95" font-family="monospace" font-size="15" fill="#5a7080">  server_name example.com;</text>
+  <!-- removed lines -->
+  <rect x="90" y="106" width="460" height="26" fill="rgba(224,90,106,0.12)"/>
+  <text x="106" y="124" font-family="monospace" font-size="15" fill="#e05a6a">- listen 80;</text>
+  <rect x="90" y="134" width="460" height="26" fill="rgba(224,90,106,0.12)"/>
+  <text x="106" y="152" font-family="monospace" font-size="15" fill="#e05a6a">- try_files $uri =404;</text>
+  <!-- added lines -->
+  <rect x="90" y="164" width="460" height="26" fill="rgba(90,216,138,0.10)"/>
+  <text x="106" y="182" font-family="monospace" font-size="15" fill="#5ad88a">+ listen 443 ssl;</text>
+  <rect x="90" y="192" width="460" height="26" fill="rgba(90,216,138,0.10)"/>
+  <text x="106" y="210" font-family="monospace" font-size="15" fill="#5ad88a">+ try_files $uri /index.php;</text>
+  <!-- context -->
+  <text x="106" y="246" font-family="monospace" font-size="15" fill="#5a7080">  location / { ... }</text>
+  <!-- stats -->
+  <text x="470" y="95" font-family="monospace" font-size="15" fill="#5ad88a">+2</text>
+  <text x="505" y="95" font-family="monospace" font-size="15" fill="#e05a6a">−2</text>
+  <text x="320" y="312" font-family="monospace" font-size="22" fill="#c8d8e8" text-anchor="middle" letter-spacing="6">DIFF.CHECKER</text>
+</svg>

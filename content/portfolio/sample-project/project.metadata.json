@@ -1,0 +1,13 @@
+{
+  "draft": true,
+  "title": "Sample Portfolio Project",
+  "date": "2026-06-01",
+  "description": "Drop a whole folder into content/portfolio/ — assets, demo files, and this metadata JSON — and it becomes a card automatically.",
+  "body": "Longer write-up goes here. You can also keep an index.html inside this folder and point 'entry' at it for a live demo button.",
+  "tags": ["portfolio", "php", "demo"],
+  "thumbnail": "thumb.svg",
+  "entry": "index.html",
+  "links": {
+    "github": "https://github.com/zcom-studios"
+  }
+}

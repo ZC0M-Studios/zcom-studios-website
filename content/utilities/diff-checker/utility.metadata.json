@@ -1,0 +1,9 @@
+{
+  "title": "Diff Checker",
+  "date": "2026-08-03",
+  "description": "Compare two blocks of text line by line with character-level highlighting of what actually changed — LCS-based like git diff, computed entirely in your browser with nothing uploaded.",
+  "body": "Paste the original and modified text side by side and get an instant unified diff: deletions in red, insertions in green, and when a line was edited rather than replaced, the exact changed characters are highlighted inside it. Long unchanged stretches collapse automatically and expand on click.\n\nOptions cover the usual false-positive killers: ignore case, ignore trailing whitespace, or ignore all whitespace for re-indented code. Because the diff is computed with local JavaScript and never uploaded, it's safe for configs, contracts and unreleased copy.",
+  "tags": ["utilities", "dev-tools", "text", "diff"],
+  "thumbnail": "thumb.svg",
+  "entry": "tool.html"
+}

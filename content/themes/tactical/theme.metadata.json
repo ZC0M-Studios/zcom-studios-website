@@ -1,0 +1,15 @@
+{
+  "title": "Tactical Dashboard",
+  "date": "2026-06-11",
+  "description": "Military-inspired tactical interface with data visualization and control panels. Great for monitoring and management systems.",
+  "category": "MILITARY UI",
+  "price": "$25",
+  "tags": [
+    "themes",
+    "ui",
+    "design",
+    "tactical"
+  ],
+  "thumbnail": "thumb.svg",
+  "entry": "demo.html"
+}

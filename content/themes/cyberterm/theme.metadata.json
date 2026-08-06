@@ -1,0 +1,15 @@
+{
+  "title": "Cyber Terminal",
+  "date": "2026-06-11",
+  "description": "Cyberpunk terminal aesthetic with glowing neon effects. Perfect for tech-forward, hacker-inspired interfaces.",
+  "category": "RETRO FUTURISM",
+  "price": "$25",
+  "tags": [
+    "themes",
+    "ui",
+    "design",
+    "cyberterm"
+  ],
+  "thumbnail": "thumb.svg",
+  "entry": "demo.html"
+}

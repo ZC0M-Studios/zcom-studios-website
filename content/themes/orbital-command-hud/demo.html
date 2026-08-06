@@ -1,0 +1,841 @@
+
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <style>
+          :root {
+            
+      --c-primary: #00f0ff;
+      --c-primary-rgb: 0,240,255;
+      --c-secondary: #007a99;
+      --c-secondary-rgb: 0,122,153;
+      --c-bg: #020b14;
+      --c-surface: #051525;
+      --c-text: #e0f7fa;
+      --c-text-sec: #4a8db7;
+      --c-accent: #ff9900;
+      --c-accent-rgb: 255,153,0;
+      --c-neutral: #1a3c5a;
+      --border-radius: 0px;
+      --box-shadow: 0 0 15px rgba(var(--c-primary-rgb), 0.5);
+      --font-family: "JetBrains Mono", monospace;
+    
+          }
+          /* Base Reset */
+          body {
+            background-color: var(--c-bg);
+            color: var(--c-text);
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 2rem;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+          }
+          * { box-sizing: border-box; }
+          
+          /* Animations */
+          .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: opacity, transform;
+          }
+          .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+          }
+
+          /* Interactive Styles & Hover Effects */
+          button, .btn, a.button, a.btn {
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+          }
+          
+          /* Enhanced Hover with RGB glow */
+          button:hover, .btn:hover, a.button:hover, a.btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+            box-shadow: 0 8px 20px -4px rgba(var(--c-primary-rgb), 0.4);
+            border-color: var(--c-accent);
+          }
+          
+          button:active, .btn:active {
+            transform: scale(0.98) translateY(0);
+            box-shadow: 0 2px 10px -2px rgba(var(--c-primary-rgb), 0.3);
+          }
+
+          /* UI Kit Styles */
+          .styled-input {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--c-surface);
+            border: 1px solid var(--c-neutral);
+            border-radius: var(--border-radius);
+            color: var(--c-text);
+            font-family: var(--font-family);
+            outline: none;
+            transition: all 0.2s;
+          }
+          .styled-input:focus {
+            border-color: var(--c-primary);
+            box-shadow: 0 0 0 3px rgba(var(--c-primary-rgb), 0.15);
+          }
+
+          /* Checkbox */
+          .custom-checkbox {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.9rem;
+          }
+          .custom-checkbox input { display: none; }
+          .checkmark {
+            height: 20px;
+            width: 20px;
+            background-color: var(--c-surface);
+            border: 1px solid var(--c-neutral);
+            border-radius: 4px; /* specialized radius for checkboxes usually */
+            margin-right: 10px;
+            position: relative;
+            transition: all 0.2s;
+          }
+          .custom-checkbox input:checked ~ .checkmark {
+            background-color: var(--c-primary);
+            border-color: var(--c-primary);
+          }
+          .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+            left: 6px;
+            top: 2px;
+            width: 6px;
+            height: 12px;
+            border: solid var(--c-bg);
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+          }
+          .custom-checkbox input:checked ~ .checkmark:after { display: block; }
+
+          /* Radio */
+          .custom-radio {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+          }
+          .custom-radio input { display: none; }
+          .radiomark {
+            height: 20px;
+            width: 20px;
+            background-color: var(--c-surface);
+            border: 1px solid var(--c-neutral);
+            border-radius: 50%;
+            margin-right: 10px;
+            position: relative;
+            transition: all 0.2s;
+          }
+          .custom-radio input:checked ~ .radiomark {
+             border-color: var(--c-primary);
+             box-shadow: inset 0 0 0 4px var(--c-primary);
+          }
+
+          /* Slider */
+          .styled-range {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: var(--c-neutral);
+            border-radius: 5px;
+            outline: none;
+            opacity: 0.7;
+            transition: opacity .2s;
+          }
+          .styled-range:hover { opacity: 1; }
+          .styled-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--c-primary);
+            cursor: pointer;
+            box-shadow: 0 0 0 4px rgba(var(--c-primary-rgb), 0.2);
+            transition: box-shadow 0.2s;
+          }
+          .styled-range::-webkit-slider-thumb:hover {
+             box-shadow: 0 0 0 6px rgba(var(--c-primary-rgb), 0.3);
+          }
+
+          /* Toggle Switch */
+          .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+          }
+          .toggle-switch input { opacity: 0; width: 0; height: 0; }
+          .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--c-neutral);
+            transition: .4s;
+            border-radius: 24px;
+          }
+          .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+          }
+          input:checked + .slider { background-color: var(--c-primary); }
+          input:checked + .slider:before { transform: translateX(20px); }
+
+          /* User generated layout CSS */
+          :root {
+  /* Theme Variables injected here */
+  --scanline-color: rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: 'Courier New', Courier, monospace;
+  height: 100vh;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Scanlines Overlay */
+.scanline-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent 50%, var(--scanline-color) 51%);
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0.3;
+}
+
+.hud-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 10px;
+  gap: 10px;
+}
+
+/* Header */
+.hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  border-bottom: 2px solid var(--c-neutral);
+  background: var(--c-surface);
+  position: relative;
+}
+
+.hud-header::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 30px;
+  height: 4px;
+  background: var(--c-primary);
+}
+
+.header-left, .header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.status-light {
+  width: 10px;
+  height: 10px;
+  background-color: var(--c-primary);
+  box-shadow: 0 0 8px var(--c-primary);
+  animation: blink 2s infinite;
+}
+
+.sys-id, .clock {
+  font-weight: bold;
+  color: var(--c-primary);
+  letter-spacing: 1px;
+}
+
+.mode-badge {
+  background: var(--c-neutral);
+  color: var(--c-text);
+  padding: 2px 6px;
+  font-size: 0.8rem;
+}
+
+.ticker-text {
+  color: var(--c-text-sec);
+}
+
+/* Main Grid */
+.hud-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 250px 1fr 250px;
+  gap: 10px;
+  overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+  .hud-grid {
+    grid-template-columns: 200px 1fr;
+  }
+  .right-panel {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hud-grid {
+    grid-template-columns: 1fr;
+  }
+  .left-panel {
+    display: none;
+  }
+}
+
+/* Panels */
+.hud-panel {
+  background: rgba(5, 21, 37, 0.6);
+  border: 1px solid var(--c-neutral);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2px;
+}
+
+.panel-header {
+  background: rgba(0, 240, 255, 0.1);
+  color: var(--c-primary);
+  padding: 8px 12px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--c-neutral);
+}
+
+.panel-content {
+  padding: 15px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Corner Decor - The "Bracket" look */
+.corner-decor {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  border-bottom: 2px solid var(--c-primary);
+  border-right: 2px solid var(--c-primary);
+}
+
+.hud-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-top: 2px solid var(--c-primary);
+  border-left: 2px solid var(--c-primary);
+}
+
+/* Bars & Lists */
+.stat-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.label {
+  width: 40px;
+  color: var(--c-text-sec);
+}
+
+.bar-container {
+  flex: 1;
+  height: 8px;
+  background: var(--c-neutral);
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--c-secondary);
+  box-shadow: 0 0 5px var(--c-secondary);
+}
+
+.log-list {
+  list-style: none;
+  color: var(--c-text-sec);
+  font-size: 0.9rem;
+}
+
+.log-list li {
+  margin-bottom: 5px;
+}
+
+.warning {
+  color: var(--c-accent);
+  text-shadow: 0 0 3px var(--c-accent);
+}
+
+/* Data Table */
+.table-wrapper {
+  overflow: auto;
+  border: 1px solid var(--c-neutral);
+  margin-bottom: 20px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 8px;
+  background: rgba(255,255,255,0.05);
+  color: var(--c-text-sec);
+  border-bottom: 1px solid var(--c-neutral);
+}
+
+.data-table td {
+  padding: 8px;
+  border-bottom: 1px solid rgba(26, 60, 90, 0.3);
+  color: var(--c-textMain);
+}
+
+.status-ok { color: var(--c-primary); }
+.status-warn { color: var(--c-accent); }
+.status-err { color: #ff3333; }
+
+.hud-btn {
+  background: transparent;
+  border: 1px solid var(--c-neutral);
+  color: var(--c-text-sec);
+  padding: 4px 10px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.hud-btn.active, .hud-btn:hover {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+  box-shadow: 0 0 8px rgba(0,240,255,0.3);
+}
+
+/* Modules Grid */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.module-card {
+  border: 1px solid var(--c-neutral);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(0,0,0,0.2);
+}
+
+.module-title {
+  font-size: 0.75rem;
+  color: var(--c-text-sec);
+  margin-bottom: 5px;
+}
+
+.module-status {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.cmd-input-area {
+  margin-top: 20px;
+  padding: 10px;
+  border-top: 1px solid var(--c-neutral);
+  font-family: inherit;
+}
+
+.prompt {
+  color: var(--c-primary);
+  margin-right: 5px;
+}
+
+.cursor {
+  animation: blink 1s step-end infinite;
+}
+
+/* Graph Placeholder */
+.graph-placeholder {
+  height: 100px;
+  border: 1px solid var(--c-neutral);
+  position: relative;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 19px,
+    var(--c-neutral) 20px
+  ), repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 19px,
+    var(--c-neutral) 20px
+  );
+  overflow: hidden;
+}
+
+.graph-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(90deg, transparent, var(--c-secondary));
+  clip-path: polygon(0 100%, 10% 80%, 20% 90%, 30% 60%, 40% 70%, 50% 40%, 60% 80%, 70% 50%, 80% 90%, 90% 20%, 100% 60%, 100% 100%);
+  opacity: 0.5;
+}
+
+/* Footer */
+.hud-footer {
+  display: flex;
+  border-top: 1px solid var(--c-neutral);
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  color: var(--c-text-sec);
+}
+
+.footer-seg {
+  padding: 0 10px;
+  border-right: 1px solid var(--c-neutral);
+}
+
+.flex-grow {
+  flex: 1;
+  text-align: center;
+}
+
+/* Animations */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-neutral);
+}
+::-webkit-scrollbar-track {
+  background: var(--c-bg);
+}
+        </style>
+      </head>
+      <body>
+        <div class="hud-container">
+  <div class="scanline-overlay"></div>
+  
+  <!-- Top Header -->
+  <header class="hud-header">
+    <div class="header-left">
+      <span class="status-light"></span>
+      <span class="sys-id">SYS // OMEGA_V.9</span>
+    </div>
+    <div class="header-center">
+      <div class="ticker-wrap">
+        <span class="ticker-text" id="typing-text">INITIALIZING CONNECTION...</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="clock" id="sys-clock">00:00:00</span>
+      <span class="mode-badge">SECURE</span>
+    </div>
+  </header>
+
+  <!-- Main Grid Layout -->
+  <main class="hud-grid">
+    
+    <!-- Left Sidebar: System Diagnostics -->
+    <aside class="hud-panel left-panel">
+      <div class="panel-header">DIAGNOSTICS</div>
+      <div class="panel-content">
+        <div class="stat-row">
+          <span class="label">CPU0</span>
+          <div class="bar-container"><div class="bar-fill" style="width: 45%"></div></div>
+          <span class="value dynamic-num">45%</span>
+        </div>
+        <div class="stat-row">
+          <span class="label">CPU1</span>
+          <div class="bar-container"><div class="bar-fill" style="width: 78%"></div></div>
+          <span class="value dynamic-num">78%</span>
+        </div>
+        <div class="stat-row">
+          <span class="label">MEM</span>
+          <div class="bar-container"><div class="bar-fill" style="width: 32%"></div></div>
+          <span class="value dynamic-num">32%</span>
+        </div>
+        <div class="stat-row">
+          <span class="label">NET</span>
+          <div class="bar-container"><div class="bar-fill" style="width: 90%"></div></div>
+          <span class="value dynamic-num">90%</span>
+        </div>
+        <hr class="separator">
+        <ul class="log-list">
+          <li>> PORT 8080 OPEN</li>
+          <li>> PROXY ESTABLISHED</li>
+          <li>> PACKET LOSS: 0.0%</li>
+          <li class="warning">> TRACE DETECTED</li>
+        </ul>
+      </div>
+      <div class="corner-decor"></div>
+    </aside>
+
+    <!-- Center: Data Visualization Table -->
+    <section class="hud-panel center-panel">
+      <div class="panel-header">
+        <span>DATA_STREAM // ACTIVE_THREADS</span>
+        <div class="panel-controls">
+          <button class="hud-btn">FILTER</button>
+          <button class="hud-btn active">EXPORT</button>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>PROCESS</th>
+              <th>THREAD</th>
+              <th>LATENCY</th>
+              <th>STATUS</th>
+            </tr>
+          </thead>
+          <tbody id="data-body">
+            <tr>
+              <td>0xF1</td>
+              <td>KERNEL_OPS</td>
+              <td>8922</td>
+              <td class="dynamic-num">12ms</td>
+              <td class="status-ok">ACTIVE</td>
+            </tr>
+            <tr>
+              <td>0xA4</td>
+              <td>NET_DAEMON</td>
+              <td>1024</td>
+              <td class="dynamic-num">45ms</td>
+              <td class="status-ok">ACTIVE</td>
+            </tr>
+            <tr>
+              <td>0xB9</td>
+              <td>CRYPT_SVC</td>
+              <td>4421</td>
+              <td class="dynamic-num">110ms</td>
+              <td class="status-warn">WAIT</td>
+            </tr>
+             <tr>
+              <td>0xC2</td>
+              <td>UI_RENDER</td>
+              <td>3310</td>
+              <td class="dynamic-num">04ms</td>
+              <td class="status-ok">ACTIVE</td>
+            </tr>
+            <tr>
+              <td>0xD4</td>
+              <td>EXT_LINK</td>
+              <td>0092</td>
+              <td class="dynamic-num">999ms</td>
+              <td class="status-err">FAIL</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="graph-placeholder">
+        <div class="graph-line"></div>
+        <div class="graph-grid"></div>
+      </div>
+      <div class="corner-decor"></div>
+    </section>
+
+    <!-- Right Sidebar: Modules -->
+    <aside class="hud-panel right-panel">
+      <div class="panel-header">MODULES</div>
+      <div class="panel-content grid-2">
+        <div class="module-card">
+          <div class="module-title">SHIELD</div>
+          <div class="module-status status-ok">ON</div>
+        </div>
+        <div class="module-card">
+          <div class="module-title">WEAPON</div>
+          <div class="module-status status-warn">LOCK</div>
+        </div>
+        <div class="module-card">
+          <div class="module-title">RADAR</div>
+          <div class="module-status status-ok">SCAN</div>
+        </div>
+        <div class="module-card">
+          <div class="module-title">COMMS</div>
+          <div class="module-status status-err">OFF</div>
+        </div>
+      </div>
+      <div class="cmd-input-area">
+        <span class="prompt">root@sys:~#</span>
+        <span class="cursor">_</span>
+      </div>
+      <div class="corner-decor"></div>
+    </aside>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="hud-footer">
+    <div class="footer-seg">MEM_ALLOC: 0x8849221</div>
+    <div class="footer-seg">LOC: 44.92, -93.21</div>
+    <div class="footer-seg flex-grow">/// ENCRYPTED TRANSMISSION ///</div>
+    <div class="footer-seg">VER: 2.4.1</div>
+  </footer>
+</div>
+        
+        
+
+        <script>
+          // --- Auto-Injection for Animations & Interactivity ---
+          document.addEventListener('DOMContentLoaded', () => {
+             // Scroll Reveal
+             const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+             const observer = new IntersectionObserver((entries) => {
+               entries.forEach(entry => {
+                 if (entry.isIntersecting) {
+                   entry.target.classList.add('is-visible');
+                   observer.unobserve(entry.target);
+                 }
+               });
+             }, observerOptions);
+
+             const blockSelectors = ['section', '.card', 'h1', 'p', 'img', 'button', '.btn'];
+             const blocks = document.querySelectorAll(blockSelectors.join(','));
+             blocks.forEach((block, index) => {
+               if (!block.classList.contains('animate-on-scroll')) {
+                   block.classList.add('animate-on-scroll');
+                   const delay = Math.min((index % 8) * 50, 400); 
+                   block.style.transitionDelay = `${delay}ms`;
+                   observer.observe(block);
+               }
+             });
+          });
+
+          // --- User Generated / AI Logic ---
+          try {
+            document.addEventListener('DOMContentLoaded', () => {
+  // 1. Clock functionality
+  const clockEl = document.getElementById('sys-clock');
+  setInterval(() => {
+    const now = new Date();
+    clockEl.innerText = now.toTimeString().split(' ')[0];
+  }, 1000);
+
+  // 2. Typing effect for header
+  const text = "ESTABLISHING SECURE UPLINK... DONE.";
+  const typingEl = document.getElementById('typing-text');
+  let i = 0;
+  typingEl.innerText = '';
+  
+  function typeWriter() {
+    if (i < text.length) {
+      typingEl.innerText += text.charAt(i);
+      i++;
+      setTimeout(typeWriter, 50 + Math.random() * 50);
+    }
+  }
+  setTimeout(typeWriter, 500);
+
+  // 3. Dynamic Numbers Randomization (Simulating live data)
+  const dynamicNums = document.querySelectorAll('.dynamic-num');
+  
+  setInterval(() => {
+    dynamicNums.forEach(el => {
+      // Only update randomly to avoid chaos
+      if (Math.random() > 0.7) {
+        let currentVal = el.innerText;
+        if (currentVal.includes('%')) {
+           el.innerText = Math.floor(Math.random() * 100) + '%';
+        } else if (currentVal.includes('ms')) {
+           el.innerText = Math.floor(Math.random() * 200) + 'ms';
+        }
+      }
+    });
+  }, 800);
+
+  // 4. Bar graph animation
+  const bars = document.querySelectorAll('.bar-fill');
+  setInterval(() => {
+    bars.forEach(bar => {
+       if (Math.random() > 0.6) {
+         const width = Math.floor(Math.random() * 100) + '%';
+         bar.style.width = width;
+       }
+    });
+  }, 2000);
+
+  // 5. Entrance Animation (Staggered fade-in)
+  const panels = document.querySelectorAll('.hud-panel');
+  panels.forEach((panel, index) => {
+    panel.style.opacity = '0';
+    panel.style.transform = 'translateY(20px)';
+    panel.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    
+    setTimeout(() => {
+      panel.style.opacity = '1';
+      panel.style.transform = 'translateY(0)';
+    }, 200 * index);
+  });
+});
+          } catch (e) {
+            console.warn("Error in generated theme JS:", e);
+          }
+        </script>
+      </body>
+      </html>
+    

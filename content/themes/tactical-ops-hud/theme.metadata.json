@@ -1,0 +1,15 @@
+{
+  "description": "Professional tactical operations interface with military-grade visual design. Real-time threat assessment and tactical overlay systems.",
+  "title": "Tactical Operations HUD",
+  "thumbnail": "thumb.svg",
+  "price": "$25",
+  "tags": [
+    "themes",
+    "ui",
+    "design",
+    "tactical-ops-hud"
+  ],
+  "date": "2026-06-23",
+  "category": "TACTICAL SYSTEMS",
+  "entry": "demo.html"
+}

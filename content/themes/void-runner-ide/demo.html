@@ -1,0 +1,504 @@
+
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <style>
+          :root {
+            
+      --c-primary: #4DD0E1;
+      --c-secondary: #263238;
+      --c-bg: #020405;
+      --c-surface: #0a0e12;
+      --c-text: #e0e6ed;
+      --c-text-sec: #607d8b;
+      --c-accent: #00e676;
+      --c-neutral: #37474f;
+      --border-radius: 0px;
+      --box-shadow: none;
+      --font-family: "JetBrains Mono", monospace;
+    
+          }
+          body {
+            background-color: var(--c-bg);
+            color: var(--c-text);
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 2rem;
+            transition: background-color 0.3s, color 0.3s;
+          }
+          * {
+            box-sizing: border-box;
+          }
+          /* Scrollbar styling for a cleaner look */
+          ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+          }
+          ::-webkit-scrollbar-track {
+            background: transparent;
+          }
+          ::-webkit-scrollbar-thumb {
+            background: var(--c-neutral);
+            border-radius: 4px;
+          }
+          
+          /* User generated layout CSS */
+          :root {
+  --header-height: 30px;
+  --toolbar-height: 40px;
+  --footer-height: 25px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-family);
+  font-size: 12px;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.ide-window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--c-neutral);
+}
+
+/* Header Styles */
+.app-bar {
+  background-color: var(--c-bg);
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--c-neutral);
+}
+
+.window-controls {
+  background-color: #000;
+  color: var(--c-text-sec);
+  padding: 4px 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+}
+
+.menu-bar {
+  display: flex;
+  gap: 15px;
+  padding: 4px 10px;
+  background-color: var(--c-secondary);
+  border-bottom: 1px solid var(--c-neutral);
+}
+
+.menu-bar span:hover {
+  color: var(--c-primary);
+  cursor: pointer;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  padding: 4px 10px;
+  gap: 10px;
+  background-color: var(--c-surface);
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.grow {
+  flex-grow: 1;
+}
+
+input, select, button {
+  background-color: var(--c-bg);
+  border: 1px solid var(--c-neutral);
+  color: var(--c-text);
+  padding: 4px;
+  font-family: var(--font-family);
+  font-size: 11px;
+  border-radius: var(--border-radius);
+}
+
+input[type="text"] {
+  width: 100%;
+}
+
+.short-input {
+  width: 50px;
+}
+
+button {
+  background-color: var(--c-secondary);
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+}
+
+/* Main Layout */
+.main-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 4px;
+  padding: 4px;
+  background-color: var(--c-bg);
+  overflow: hidden;
+}
+
+.sidebar {
+  display: grid;
+  grid-template-rows: 2fr 1fr;
+  gap: 4px;
+}
+
+.editors-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+/* Panels */
+.panel {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--c-neutral);
+  background-color: var(--c-surface);
+}
+
+.panel:hover {
+  border-color: var(--c-primary);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  background-color: var(--c-secondary);
+  border-bottom: 1px solid var(--c-neutral);
+  font-size: 11px;
+  color: var(--c-text-sec);
+}
+
+.panel-header .title {
+  color: var(--c-text);
+  font-weight: bold;
+}
+
+.active-tab {
+  color: var(--c-primary) !important;
+}
+
+.panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* File Tree */
+.tree-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.tree-list li {
+  padding: 2px 0;
+  padding-left: 10px;
+  color: var(--c-text-sec);
+}
+
+.tree-list li .folder {
+  color: var(--c-text-sec);
+}
+
+.tree-list li ul {
+  list-style: none;
+  padding-left: 15px;
+}
+
+.file.active {
+  color: var(--c-primary);
+  font-weight: bold;
+}
+
+/* Chat */
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.chat-line {
+  margin-bottom: 4px;
+}
+
+.chat-line .time {
+  color: var(--c-text-sec);
+  margin-right: 5px;
+}
+
+.chat-line .user {
+  color: var(--c-text);
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+.chat-line .msg {
+  color: var(--c-text-sec);
+}
+
+/* Code Editor */
+.code-view {
+  background-color: var(--c-bg);
+  color: var(--c-text);
+}
+
+.line {
+  white-space: pre;
+  font-family: var(--font-family);
+}
+
+.ln {
+  color: var(--c-neutral);
+  margin-right: 10px;
+  display: inline-block;
+  width: 20px;
+  text-align: right;
+  user-select: none;
+}
+
+.kw {
+  color: var(--c-primary);
+}
+
+.comment {
+  color: var(--c-text-sec);
+  font-style: italic;
+}
+
+.str {
+  color: var(--c-accent);
+}
+
+/* Footer */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 10px;
+  background-color: var(--c-secondary);
+  border-top: 1px solid var(--c-neutral);
+  color: var(--c-text-sec);
+  font-size: 10px;
+}
+
+.status-left span {
+  margin-right: 15px;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--c-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-neutral);
+  border: 1px solid var(--c-surface);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-primary);
+}
+        </style>
+      </head>
+      <body>
+        <div class="ide-window">
+  <!-- Top Menu Bar -->
+  <header class="app-bar">
+    <div class="window-controls">
+      <span>MCOM Server v8.0.2</span>
+      <div class="controls">
+        <span class="icon">_</span>
+        <span class="icon">□</span>
+        <span class="icon">×</span>
+      </div>
+    </div>
+    <nav class="menu-bar">
+      <span>File</span>
+      <span>Edit</span>
+      <span>Selection</span>
+      <span>Project</span>
+      <span>Build</span>
+      <span>Find</span>
+      <span>View</span>
+      <span>Tools</span>
+      <span>Test</span>
+      <span>System</span>
+      <span>Plugins</span>
+      <span>Preferences</span>
+      <span>Help</span>
+    </nav>
+    <div class="toolbar">
+      <div class="tool-group grow">
+        <span class="icon">📂</span>
+        <input type="text" value="C:\Program Files\Thinkbox\Deadline10\bin" readonly>
+      </div>
+      <div class="tool-group">
+        <label>File Type:</label>
+        <select><option>.bin_slt</option></select>
+      </div>
+      <div class="tool-group">
+        <label>Filter:</label>
+        <input type="text" value=".slt" class="short-input">
+      </div>
+      <div class="tool-group">
+        <button>SEARCH</button>
+      </div>
+      <div class="tool-group">
+        <select><option>LAYOUT 02</option></select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Grid -->
+  <main class="main-grid">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <!-- File Directory Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="title">File directory</span>
+          <div class="panel-icons"><span>−</span><span>□</span><span>×</span></div>
+        </div>
+        <div class="panel-content file-tree">
+          <div class="tree-item header">File type: *All/OKS</div>
+          <ul class="tree-list">
+            <li><span class="folder">📁</span> OKS_JD4_5009</li>
+            <li><span class="folder">📁</span> OKS_SP_0007</li>
+            <li><span class="folder">📁</span> OKS_IRS_0104</li>
+            <li><span class="folder">📁</span> OKS_PW_0005
+              <ul>
+                <li><span class="file">📄</span> PW_0005-01</li>
+                <li><span class="file active">📄</span> PW_0005-03</li>
+              </ul>
+            </li>
+            <li><span class="folder">📁</span> OKS_PW_0006</li>
+            <li><span class="folder">📁</span> OKS_SRC_2093</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Internal Chat Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="title">Internal chat</span>
+          <div class="panel-icons"><span>−</span><span>□</span><span>×</span></div>
+        </div>
+        <div class="panel-content chat-log">
+          <div class="chat-line"><span class="time">11:52</span> <span class="user">--CJ--</span> <span class="msg">Do you know correct code?</span></div>
+          <div class="chat-line"><span class="time">11:52</span> <span class="user">--Alex--</span> <span class="msg">Think yes...give me a sec...</span></div>
+          <div class="chat-line"><span class="time">11:52</span> <span class="user">--CJ--</span> <span class="msg">Sure...</span></div>
+          <div class="chat-line"><span class="time">11:52</span> <span class="user">--Alex--</span> <span class="msg">Try it, I think it should be ok</span></div>
+          <div class="chat-line"><span class="time">12:34</span> <span class="user">--CJ--</span> <span class="msg">Imperial...</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Editor Area -->
+    <section class="editors-container">
+      <!-- Editor 1 -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="title active-tab">TSK_4251-02</span>
+          <div class="panel-controls">
+            <span>Navigate ▼</span>
+            <span>Code ▼</span>
+            <span>Tasks ▼</span>
+          </div>
+        </div>
+        <div class="panel-content code-view">
+          <div class="line"><span class="ln">1</span> <span class="kw">include</span> &lt;stdio.h&gt;</div>
+          <div class="line"><span class="ln">2</span> <span class="kw">include</span> &lt;stdlib.h&gt;</div>
+          <div class="line"><span class="ln">3</span> <span class="comment">/* function main begins program execution */</span></div>
+          <div class="line"><span class="ln">4</span> <span class="kw">int</span> main( <span class="kw">void</span> ) {</div>
+          <div class="line"><span class="ln">5</span> &nbsp;&nbsp;<span class="kw">int</span> frequency1 = 0; <span class="comment">/* rolled 1 counter */</span></div>
+          <div class="line"><span class="ln">6</span> &nbsp;&nbsp;<span class="kw">int</span> frequency2 = 0; <span class="comment">/* rolled 2 counter */</span></div>
+          <div class="line"><span class="ln">7</span> &nbsp;&nbsp;<span class="kw">for</span> ( <span class="kw">int</span> roll = 1; roll <= 6000; roll++ ) {</div>
+          <div class="line"><span class="ln">8</span> &nbsp;&nbsp;&nbsp;&nbsp;face = 1 + rand() % 6;</div>
+          <div class="line"><span class="ln">9</span> &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">switch</span> ( face ) {</div>
+          <div class="line"><span class="ln">10</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">case</span> 1:</div>
+          <div class="line"><span class="ln">11</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;++frequency1;</div>
+          <div class="line"><span class="ln">12</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">break</span>;</div>
+          <div class="line"><span class="ln">13</span> &nbsp;&nbsp;&nbsp;&nbsp;}</div>
+          <div class="line"><span class="ln">14</span> &nbsp;&nbsp;}</div>
+          <div class="line"><span class="ln">15</span> }</div>
+        </div>
+      </div>
+
+      <!-- Editor 2 -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="title active-tab">TSK_4276-09</span>
+           <div class="panel-controls">
+            <span>Navigate ▼</span>
+            <span>Code ▼</span>
+            <span>Tasks ▼</span>
+          </div>
+        </div>
+        <div class="panel-content code-view">
+          <div class="line"><span class="ln">1</span> <span class="kw">void</span> Store() {</div>
+          <div class="line"><span class="ln">2</span> &nbsp;&nbsp;cout &lt;&lt; <span class="str">"The item store is not finished yet\n"</span> &lt;&lt; endl;</div>
+          <div class="line"><span class="ln">3</span> &nbsp;&nbsp;cin >> choice;</div>
+          <div class="line"><span class="ln">4</span> &nbsp;&nbsp;MainMenu();</div>
+          <div class="line"><span class="ln">5</span> }</div>
+          <div class="line"><span class="ln">6</span> </div>
+          <div class="line"><span class="ln">7</span> <span class="kw">void</span> Character() {</div>
+          <div class="line"><span class="ln">8</span> &nbsp;&nbsp;<span class="kw">int</span> PlayerHp, PlayerStr, PlayerMana;</div>
+          <div class="line"><span class="ln">9</span> &nbsp;&nbsp;cout &lt;&lt; <span class="str">"Your character has:\n\n"</span>;</div>
+          <div class="line"><span class="ln">10</span> &nbsp;&nbsp;cout &lt;&lt; PlayerHp &lt;&lt; <span class="str">" Health"</span> &lt;&lt; endl;</div>
+          <div class="line"><span class="ln">11</span> }</div>
+          <div class="line"><span class="ln">12</span> </div>
+          <div class="line"><span class="ln">13</span> <span class="kw">void</span> Wilderness() {</div>
+          <div class="line"><span class="ln">14</span> &nbsp;&nbsp;cout &lt;&lt; <span class="str">"You search the Jungle and find:\n"</span> &lt;&lt; endl;</div>
+          <div class="line"><span class="ln">15</span> &nbsp;&nbsp;string Creatures[10];</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Status Bar -->
+  <footer class="status-bar">
+    <div class="status-left">
+      <span>IP: 224.128.109.90</span>
+      <span>View F4</span>
+      <span>Copy F7</span>
+      <span>Collect F10</span>
+      <span>Search F11</span>
+      <span>Directory F12</span>
+    </div>
+    <div class="status-right">
+      <span>Status: Linked</span>
+    </div>
+  </footer>
+</div>
+      </body>
+      </html>
+    
