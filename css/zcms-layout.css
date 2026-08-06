@@ -515,6 +515,24 @@ a.zl-chip:hover { color: #6ac4d4; border-color: #4a9ead; text-decoration: none; 
 
 html { scroll-behavior: smooth; }
 
+/* ---------- log entry thumbnails (front-matter image:) ---------- */
+
+.zl-entry-has-thumb { display: flex; gap: 1.2rem; align-items: flex-start; }
+.zl-entry-text { flex: 1; min-width: 0; }
+.zl-entry-thumb { flex-shrink: 0; display: block; }
+.zl-entry-thumb img {
+  width: 150px;
+  height: 84px;
+  object-fit: cover;
+  border: 1px solid #1a3040;
+  display: block;
+}
+.zl-entry-thumb:hover img { border-color: #4a9ead; }
+.zl-entry-featured .zl-entry-thumb img { width: 210px; height: 118px; }
+@media (max-width: 720px) {
+  .zl-entry-thumb img, .zl-entry-featured .zl-entry-thumb img { width: 96px; height: 54px; }
+}
+
 /* ---------- breadcrumbs ---------- */
 
 .zl-crumbs {
