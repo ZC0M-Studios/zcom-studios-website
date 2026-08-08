@@ -8,6 +8,34 @@
    bg #000810 · surface #0d1520/#101a28 · line #2a4050 · dim-line #1a3040
    ink #c8d8e8 · dim #7090a8 · faint #405060 · accent #4a9ead · amber #d4a040 */
 
+/* ---------- main content panel ---------- */
+
+/* Frosted glass column over the animated canvas — the same treatment the
+   fixed footer uses (rgba(16,26,40) + blur), at a lower opacity so the
+   canvas still reads through it.
+
+   Body becomes a flex column purely so main can fill the viewport on short
+   pages without overflowing it: the navbar is the only other in-flow child
+   (the canvas is absolute, the footer and back-to-top button are fixed), so
+   `flex: 1` resolves to "viewport height minus the navbar" with no magic
+   numbers. */
+body.cyber-theme {
+  display: flex;
+  flex-direction: column;
+}
+
+main.zl-main {
+  flex: 1 0 auto;
+  background: rgba(16, 26, 40, 0.25);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  /* replaces Bootstrap's `my-5` (3rem margins): as padding the panel now
+     covers that space while the content stays where it was. Extra at the
+     bottom so the last item clears the fixed footer. */
+  padding-top: 3rem;
+  padding-bottom: 6rem;
+}
+
 /* ---------- shared section chrome ---------- */
 
 .zl-section {

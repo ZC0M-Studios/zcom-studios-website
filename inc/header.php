@@ -70,7 +70,7 @@ $fullTitle   = $pageTitle !== $site_name ? $pageTitle . ' | ' . $site_name : $si
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="/css/style-cyberterm.css">
     <link rel="stylesheet" href="/css/zcms-bridge.css">
-    <link rel="stylesheet" href="/css/zcms-layout.css?v=7">
+    <link rel="stylesheet" href="/css/zcms-layout.css?v=8">
     <link rel="stylesheet" href="/css/syntax.css?v=1">
 
     <!-- Scripts -->
@@ -121,4 +121,4 @@ $fullTitle   = $pageTitle !== $site_name ? $pageTitle . ' | ' . $site_name : $si
 
 <canvas id="headerCanvas"></canvas>
 
-<main class="container my-5" style="z-index: 3; pointer-events: auto;">
+<main class="container zl-main" style="z-index: 3; pointer-events: auto;">
