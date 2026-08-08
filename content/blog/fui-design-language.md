@@ -3,6 +3,7 @@ title: The Design Language of Sci-Fi Interfaces: A Field Guide to FUI
 date: 2026-08-04
 tags: [design, ui, fui, css]
 excerpt: Corner brackets, scanlines, monospace type, restrained glow — why fictional movie interfaces look "advanced", and how to borrow their vocabulary for real screens without turning your app into a film prop.
+image: header.jpg
 ---
 
 FUI — fictional (or fantasy) user interface — is the design language of

@@ -4,6 +4,7 @@ date: 2026-07-17
 tags: [gmod, glua, lua, tutorial, swep]
 excerpt: Build a reusable Throwable Weapon Base and a matching Projectile SENT Base in GLua — the foundation every child grenade, flare, or thrown gadget will inherit from.
 draft: false
+image: header.png
 ---
 
 # Garry's Mod GLua: Creating a SWEP Base
