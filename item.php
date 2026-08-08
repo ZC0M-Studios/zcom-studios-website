@@ -108,9 +108,37 @@ include __DIR__ . '/inc/header.php';
         <?php endif; ?>
         <?php if (!empty($m['description'])): ?><p class="lede"><?= e($m['description']) ?></p><?php endif; ?>
         <?php if (!empty($m['body'])): ?><div class="prose"><p><?= nl2br(e($m['body'])) ?></p></div><?php endif; ?>
+
+        <?php /* Release spec table — renders only the fields an item actually declares. */
+        $specs = array_filter([
+            'VERSION'      => $m['version']      ?? '',
+            'PLATFORM'     => $m['platform']     ?? '',
+            'REQUIREMENTS' => $m['requirements'] ?? '',
+            'SIZE'         => $m['size']         ?? '',
+            'LICENSE'      => $m['license']      ?? '',
+        ], fn($v) => is_scalar($v) && (string) $v !== '');
+        if ($specs): ?>
+            <dl class="zl-specs">
+                <?php foreach ($specs as $k => $v): ?>
+                    <dt><?= e($k) ?></dt><dd><?= e((string) $v) ?></dd>
+                <?php endforeach; ?>
+            </dl>
+        <?php endif; ?>
+
+        <?php
+        /* The entry button links to a file inside the item folder; it only
+           renders when that file exists, so a not-yet-uploaded release shows
+           its status instead of a dead link. */
+        $entryRel  = !empty($m['entry']) ? ltrim($m['entry'], '/') : null;
+        $entryHref = $entryRel && is_file($item['path'] . '/' . $entryRel)
+            ? '/' . $item['webdir'] . '/' . $entryRel : null;
+        $isDownload = $type === 'downloads';
+        ?>
         <div class="actions">
-            <?php if (!empty($m['entry'])): ?>
-                <a class="btn-scifi btn-scifi-primary" href="/<?= e($item['webdir'] . '/' . ltrim($m['entry'], '/')) ?>"><?= e(strtoupper($m['entry_label'] ?? 'OPEN / LIVE DEMO')) ?></a>
+            <?php if ($entryHref): ?>
+                <a class="btn-scifi btn-scifi-primary" href="/<?= e(ltrim($entryHref, '/')) ?>"<?= $isDownload ? ' download' : '' ?>><?= e(strtoupper($m['entry_label'] ?? ($isDownload ? 'DOWNLOAD' : 'OPEN / LIVE DEMO'))) ?></a>
+            <?php elseif ($isDownload): ?>
+                <span class="btn-scifi btn-scifi-pending"><?= e(strtoupper($m['status'] ?? 'NOT YET AVAILABLE')) ?></span>
             <?php endif; ?>
             <?php foreach (($m['links'] ?? []) as $label => $href): ?>
                 <a class="btn-scifi" href="<?= e($href) ?>" rel="noopener"><?= e(strtoupper($label)) ?></a>

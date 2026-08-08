@@ -1,0 +1,16 @@
+{
+  "title": "Nano Agent Hive",
+  "date": "2026-08-08",
+  "description": "A standalone, self-contained agentic workspace housing The Hive — a command center for a swarm of 10 to 1,000,000 self-organizing Nano-Agents, with a web dashboard that visualizes the whole process.",
+  "body": "Nano Agent Hive is a self-contained agentic workspace and sandbox environment. Inside it runs The Hive: the virtual command center for a swarm of variable size, from ten Nano-Agents up to a million.\n\nNano-Agents are purpose-built to self-organize, replicate, communicate and coordinate — duplicating, splitting and fusing together as the work demands. You enter a prompt the same way you would with an LLM, and the swarm gets to work forming a response.\n\nA custom web dashboard visualizes the entire run at a granular scale, from the first agent spawned to the final answer.",
+  "category": "AI / AGENTS",
+  "status": "COMING SOON",
+  "version": "",
+  "platform": "",
+  "requirements": "",
+  "size": "",
+  "tags": ["downloads", "ai", "agents", "swarm", "sandbox"],
+  "thumbnail": "thumb.svg",
+  "entry": "",
+  "entry_label": "DOWNLOAD"
+}

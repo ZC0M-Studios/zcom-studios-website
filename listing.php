@@ -28,9 +28,10 @@ include __DIR__ . '/inc/breadcrumbs.php'; ?>
         $showChip = true; ?>
     </ol>
 
-<?php elseif ($type === 'utilities'): /* tools → toolbelt rows */ ?>
+<?php elseif (($CONFIG['types'][$type]['layout'] ?? '') === 'rows'): /* tools / downloads → rows */ ?>
     <div class="zl-tools">
-        <?php foreach ($items as $item) include __DIR__ . '/inc/tool-row.php'; ?>
+        <?php $rowPartial = $type === 'downloads' ? '/inc/download-row.php' : '/inc/tool-row.php';
+        foreach ($items as $item) include __DIR__ . $rowPartial; ?>
     </div>
 
 <?php else: /* themes / portfolio → visual mosaic */ ?>

@@ -1,0 +1,16 @@
+{
+  "title": "Source Engine Development Toolkit",
+  "date": "2026-08-08",
+  "description": "A Python application with a simple GUI wrapped around a collection of Source SDK utilities, console applications, and related development tools.",
+  "body": "Source engine development means juggling a pile of separate command-line utilities, each with its own flags and quirks. This toolkit puts a straightforward graphical front end over that collection, so the common tasks are a few clicks instead of a remembered incantation.\n\nBuilt in Python, it wraps the Source SDK tools and console applications into one launcher.",
+  "category": "DEVELOPER TOOLS",
+  "status": "COMING SOON",
+  "version": "",
+  "platform": "",
+  "requirements": "",
+  "size": "",
+  "tags": ["downloads", "source-engine", "python", "gamedev", "tools"],
+  "thumbnail": "thumb.svg",
+  "entry": "",
+  "entry_label": "DOWNLOAD"
+}

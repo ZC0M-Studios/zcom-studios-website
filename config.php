@@ -16,7 +16,8 @@ return [
         'prompts'   => ['kind' => 'markdown', 'label' => 'Prompts'],
         'portfolio' => ['kind' => 'folder',   'label' => 'Portfolio'],
         'clients'   => ['kind' => 'folder',   'label' => 'Client Sites'],
-        'utilities' => ['kind' => 'folder',   'label' => 'Web Utilities'],
+        'utilities' => ['kind' => 'folder',   'label' => 'Web Utilities', 'layout' => 'rows'],
+        'downloads' => ['kind' => 'folder',   'label' => 'Downloads',     'layout' => 'rows'],
         'themes'    => ['kind' => 'folder',   'label' => 'Themes'],
     ],
 ];
