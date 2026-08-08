@@ -515,6 +515,52 @@ a.zl-chip:hover { color: #6ac4d4; border-color: #4a9ead; text-decoration: none; 
 
 html { scroll-behavior: smooth; }
 
+/* ---------- navbar dropdowns (channel groups) ----------
+   Bootstrap's default menu is light-themed; restyle it for cyberterm. */
+
+.navbar-nav .dropdown-toggle::after {
+  border-top-color: currentColor;
+  opacity: 0.7;
+  margin-left: 0.4em;
+}
+.navbar-nav .dropdown-menu {
+  background: #0a1018;
+  border: 1px solid #2a4050;
+  border-radius: 0;
+  padding: 0.3rem 0;
+  margin-top: 0.2rem;
+  min-width: 11rem;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
+}
+.navbar-nav .dropdown-item {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: #a8bccb;
+  padding: 0.42rem 1rem;
+  background: none;
+}
+.navbar-nav .dropdown-item:hover,
+.navbar-nav .dropdown-item:focus {
+  color: #6ac4d4;
+  background: rgba(74, 158, 173, 0.12);
+}
+.navbar-nav .dropdown-item:focus-visible {
+  outline: 1px solid #4a9ead;
+  outline-offset: -2px;
+}
+/* Collapsed (mobile) menu: flatten into the stacked nav instead of floating */
+@media (max-width: 991.98px) {
+  .navbar-nav .dropdown-menu {
+    border: none;
+    box-shadow: none;
+    background: none;
+    padding: 0 0 0 1rem;
+    margin: 0;
+  }
+  .navbar-nav .dropdown-item { padding-left: 0; }
+}
+
 /* ---------- downloads rows + release specs ---------- */
 
 .zl-dl { grid-template-columns: 15rem 1fr auto auto; }

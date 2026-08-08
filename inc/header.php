@@ -70,7 +70,7 @@ $fullTitle   = $pageTitle !== $site_name ? $pageTitle . ' | ' . $site_name : $si
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="/css/style-cyberterm.css">
     <link rel="stylesheet" href="/css/zcms-bridge.css">
-    <link rel="stylesheet" href="/css/zcms-layout.css?v=5">
+    <link rel="stylesheet" href="/css/zcms-layout.css?v=6">
     <link rel="stylesheet" href="/css/syntax.css?v=1">
 
     <!-- Scripts -->
@@ -88,8 +88,29 @@ $fullTitle   = $pageTitle !== $site_name ? $pageTitle . ' | ' . $site_name : $si
     </button>
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
       <div class="navbar-nav">
-        <?php foreach ($CONFIG['types'] as $t => $cfg): ?>
-          <a class="nav-link" href="/<?= e(url_list($t)) ?>"><?= e($cfg['label']) ?></a>
+        <?php
+        /* Channels collapse into dropdowns by their config 'group'. A type
+           with no group renders as its own top-level link, so adding one to
+           config.php still needs no template change. */
+        $navGroups = [];
+        $navSolo   = [];
+        foreach ($CONFIG['types'] as $t => $cfg) {
+            if (!empty($cfg['group'])) $navGroups[$cfg['group']][$t] = $cfg['label'];
+            else $navSolo[$t] = $cfg['label'];
+        }
+        foreach ($navGroups as $groupLabel => $members):
+            $groupId = 'nav-' . strtolower(preg_replace('/[^A-Za-z0-9]+/', '-', $groupLabel)); ?>
+          <div class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="<?= e($groupId) ?>" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><?= e($groupLabel) ?></a>
+            <div class="dropdown-menu" aria-labelledby="<?= e($groupId) ?>">
+              <?php foreach ($members as $t => $label): ?>
+                <a class="dropdown-item" href="/<?= e(url_list($t)) ?>"><?= e($label) ?></a>
+              <?php endforeach; ?>
+            </div>
+          </div>
+        <?php endforeach; ?>
+        <?php foreach ($navSolo as $t => $label): ?>
+          <a class="nav-link" href="/<?= e(url_list($t)) ?>"><?= e($label) ?></a>
         <?php endforeach; ?>
         <a class="nav-link" href="/tag.php">Tags</a>
         <a class="nav-link" href="/testimonials.php">Testimonials</a>
