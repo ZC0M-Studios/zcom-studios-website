@@ -7,7 +7,7 @@ $file = $rel && is_file($item['path'] . '/' . $rel) ? '/' . $item['webdir'] . '/
 $ver  = $item['meta']['version'] ?? '';
 ?>
 <div class="zl-tool zl-dl">
-  <a class="zl-tool-name" href="/<?= e(url_item($item)) ?>"><?= e($item['slug']) ?></a>
+  <a class="zl-tool-name" href="/<?= e(url_item($item)) ?>"><?= e($item['title']) ?></a>
   <p class="zl-tool-desc"><?= e($item['excerpt']) ?></p>
   <span class="zl-dl-meta">
     <?php if ($ver !== ''): ?>v<?= e($ver) ?><?php endif; ?>
