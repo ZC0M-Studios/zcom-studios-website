@@ -48,11 +48,15 @@
         var html = '';
         for (var i = 0; i < Math.min(results.length, 30); i++) {
             var r = results[i].item;
+            var tagLinks = '';
+            for (var j = 0; j < (r.tags || []).length; j++) {
+                tagLinks += ' <a class="zl-tag" href="/search.php?tag=' + encodeURIComponent(r.tags[j]) + '">' + esc(r.tags[j]) + '</a>';
+            }
             html += '<li>' +
                 '<a class="zl-sr-title" href="' + esc(r.url) + '">' + esc(r.title) + '</a>' +
                 (r.excerpt ? '<p class="zl-sr-excerpt">' + esc(r.excerpt) + '</p>' : '') +
-                '<p class="zl-sr-meta">' + esc(r.label.toUpperCase()) + ' — ' + esc(r.date) +
-                (r.tags && r.tags.length ? ' — #' + esc(r.tags.join(' #')) : '') + '</p>' +
+                '<p class="zl-sr-meta">' + esc(r.label.toUpperCase()) + ' — ' + esc(r.date) + '</p>' +
+                (tagLinks ? '<div class="zl-tagrow">' + tagLinks + '</div>' : '') +
                 '</li>';
         }
         list.innerHTML = html;

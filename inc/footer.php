@@ -3,8 +3,7 @@
 <footer class="footer mb-0 py-0 text-center">
     <p>&copy; <?= date('Y') ?> <?= e($CONFIG['site_name']) ?> LLC. All rights reserved.</p>
     <p class="footer-links">
-        <a href="/about.php">About</a> &middot;
-        <a href="/testimonials.php">Testimonials</a> &middot;
+        <a href="/contact.php">Contact</a> &middot;
         <a href="mailto:dev@zcom-studios.com">dev@zcom-studios.com</a> &middot;
         <a href="/feed.php">RSS</a>
     </p>

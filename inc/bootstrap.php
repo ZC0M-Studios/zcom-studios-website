@@ -9,7 +9,7 @@ if (!function_exists('e')) {
     /** URL helpers — swap these out if you later add .htaccess pretty URLs. */
     function url_list(string $type): string  { return 'listing.php?type=' . urlencode($type); }
     function url_item(array $item): string   { return 'item.php?type=' . urlencode($item['type']) . '&slug=' . urlencode($item['slug']); }
-    function url_tag(string $tag): string    { return 'tag.php?tag=' . urlencode($tag); }
+    function url_tag(string $tag): string    { return 'search.php?tag=' . urlencode($tag); }
 
     /** Root-relative web path of a markdown item's front-matter image
      *  ("image:" or alias "header:"), or null if unset/missing on disk.

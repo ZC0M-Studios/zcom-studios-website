@@ -144,7 +144,7 @@ include __DIR__ . '/inc/header.php';
                 <a class="btn-scifi" href="<?= e($href) ?>" rel="noopener"><?= e(strtoupper($label)) ?></a>
             <?php endforeach; ?>
             <?php if (!empty($m['price'])): ?>
-                <a class="btn-scifi" href="/about.php">INQUIRE &mdash; LICENSE <?= e($m['price']) ?></a>
+                <a class="btn-scifi" href="/contact.php">INQUIRE &mdash; LICENSE <?= e($m['price']) ?></a>
             <?php endif; ?>
         </div>
     <?php endif; ?>

@@ -70,7 +70,7 @@ $fullTitle   = $pageTitle !== $site_name ? $pageTitle . ' | ' . $site_name : $si
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="/css/style-cyberterm.css">
     <link rel="stylesheet" href="/css/zcms-bridge.css">
-    <link rel="stylesheet" href="/css/zcms-layout.css?v=6">
+    <link rel="stylesheet" href="/css/zcms-layout.css?v=7">
     <link rel="stylesheet" href="/css/syntax.css?v=1">
 
     <!-- Scripts -->
@@ -112,10 +112,8 @@ $fullTitle   = $pageTitle !== $site_name ? $pageTitle . ' | ' . $site_name : $si
         <?php foreach ($navSolo as $t => $label): ?>
           <a class="nav-link" href="/<?= e(url_list($t)) ?>"><?= e($label) ?></a>
         <?php endforeach; ?>
-        <a class="nav-link" href="/tag.php">Tags</a>
-        <a class="nav-link" href="/testimonials.php">Testimonials</a>
         <a class="nav-link" href="/search.php">Search</a>
-        <a class="nav-link" href="/about.php">About</a>
+        <a class="nav-link" href="/contact.php">Contact</a>
       </div>
     </div>
   </div>

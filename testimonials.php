@@ -8,6 +8,11 @@
    JSON-LD. Never presents sample content as genuine feedback. */
 require __DIR__ . '/inc/bootstrap.php';
 
+/* TEMPORARILY DISABLED — flip to true to bring the page back. Everything
+   below is left intact so re-enabling is a one-line change. */
+$ENABLED = false;
+if (!$ENABLED) { include __DIR__ . '/404.php'; exit; }
+
 $raw = @file_get_contents($CONFIG['content_dir'] . '/testimonials/testimonials.json');
 $reviews = is_string($raw) ? json_decode($raw, true) : null;
 if (!is_array($reviews)) $reviews = [];

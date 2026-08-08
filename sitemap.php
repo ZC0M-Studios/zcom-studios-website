@@ -12,15 +12,14 @@ $add = function (string $loc, ?string $lastmod = null) use (&$urls) {
 };
 
 $add($base . '/');
-$add($base . '/about.php');
-$add($base . '/testimonials.php');
+$add($base . '/contact.php');
 foreach ($CONFIG['types'] as $type => $cfg) {
     $add($base . '/' . url_list($type));
     foreach ($cms->getItems($type) as $item) {
         $add($base . '/' . url_item($item), date('c', filemtime($item['path'])));
     }
 }
-$add($base . '/tag.php');
+$add($base . '/search.php');
 foreach (array_keys($cms->getAllTags()) as $tag) {
     $add($base . '/' . url_tag($tag));
 }
