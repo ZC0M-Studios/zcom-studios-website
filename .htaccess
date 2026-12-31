@@ -8,6 +8,12 @@ Options -Indexes
 # The content index cache contains draft items and server paths — pretend it doesn't exist
 RedirectMatch 404 ^/cache/
 
+# Internals and unpublished sources: not for direct download
+RedirectMatch 404 ^/(engine|inc)/
+RedirectMatch 404 ^/config\.php$
+RedirectMatch 404 ^/content/.*\.md$
+RedirectMatch 404 /\.(?!well-known/)
+
 <IfModule mod_expires.c>
     ExpiresActive On
     ExpiresByType text/css              "access plus 30 days"
@@ -17,9 +23,16 @@ RedirectMatch 404 ^/cache/
     ExpiresByType image/jpeg            "access plus 30 days"
     ExpiresByType image/webp            "access plus 30 days"
     ExpiresByType image/x-icon          "access plus 30 days"
+    ExpiresByType text/javascript        "access plus 30 days"
     ExpiresByType font/woff2            "access plus 30 days"
 </IfModule>
 
 <IfModule mod_headers.c>
     Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/rss+xml application/xml
 </IfModule>

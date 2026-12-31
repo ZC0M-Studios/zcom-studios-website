@@ -38,7 +38,7 @@
 }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":".htaccess Rewrite Rule Tester","description":"Free online .htaccess tester. Paste your mod_rewrite rules and a URL to see which RewriteRule matches, how conditions evaluate, and what the final rewritten path is.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"ZCOM Studios","url":"https://zcomstudios.com"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":".htaccess Rewrite Rule Tester","description":"Free online .htaccess tester. Paste your mod_rewrite rules and a URL to see which RewriteRule matches, how conditions evaluate, and what the final rewritten path is.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"ZCOM Studios","url":"https://zcom-studios.com"}}
 </script>
 </head>
 <body>
@@ -73,7 +73,7 @@
                 </div>
 
                 <label class="tool-label mt-3" for="hostInput">HTTP Host</label>
-                <input type="text" id="hostInput" class="tool-input" value="zcomstudios.com" spellcheck="false">
+                <input type="text" id="hostInput" class="tool-input" value="zcom-studios.com" spellcheck="false">
 
                 <div class="tool-actions">
                     <button type="button" class="btn-scifi-primary" id="btnTest">TEST</button>
@@ -685,7 +685,7 @@
             $('rulesInput').value = SAMPLE_RULES;
             $('urlInput').value = '/article/42';
             $('isHttps').checked = true;
-            $('hostInput').value = 'zcomstudios.com';
+            $('hostInput').value = 'zcom-studios.com';
             test();
         });
 

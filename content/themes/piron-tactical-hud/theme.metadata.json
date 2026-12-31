@@ -1,7 +1,8 @@
 {
   "description": "Complete tactical HUD system with full-site integration. Advanced warfare interface with comprehensive status monitoring and control systems.",
   "title": "Piron Tactical HUD",
-  "thumbnail": "thumb.svg",
+  "featured": 4,
+  "thumbnail": "screen.jpg",
   "price": "$25",
   "tags": [
     "themes",

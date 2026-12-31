@@ -68,36 +68,58 @@ plus a `project.metadata.json` (any name ending in `.metadata.json` works):
 "Open / Live demo" button. Folders **without** a metadata file are ignored —
 upload assets first, metadata last, and the project only goes live when complete.
 
-## Local testing (XAMPP)
+## Site structure
 
-Copy the `zcms/` contents into `C:\xampp\htdocs\` (or a subfolder), start
-Apache, open `http://localhost/`. PHP 8.0+ required.
+`config.php` defines three sections (`groups`): Apps, Projects and Content. Each
+content type belongs to one, and a section or type with nothing published stays
+out of the navigation until its first item appears.
+
+To choose which projects fill the diagonal strip on the homepage, set
+`"featured": 1` to `5` in their metadata. Themes, portfolio projects and client
+sites are shown as screenshots, so give them a real one (8:5, around 1120 x 700,
+JPG) as `thumbnail`.
+
+## Local testing
+
+PHP 8.0+ is the only requirement:
+
+```
+php -S localhost:8000
+```
+
+XAMPP also works: copy the files into `htdocs/`. The site must sit at the web
+root, not in a subfolder.
 
 ## Deploying (HostGator cPanel)
 
-1. Upload everything once (File Manager or FTP) into `public_html/`.
-2. Make sure `cache/` is writable (755 usually suffices; 775 if needed).
-3. From then on, publishing = uploading a single `.md` file or project folder
-   into the right `content/` subdirectory. That's the entire workflow.
+1. Build the upload package (development files are left out by `.gitattributes`):
+   `git archive --format=zip -o zcom-studios-site.zip HEAD`
+2. In cPanel File Manager, back up the current `public_html/`, then upload the
+   zip there and choose Extract.
+3. In cPanel MultiPHP Manager, set the domain to PHP 8.0 or newer.
+4. If pages load slowly, check that `cache/` exists and is writable (755).
+
+From then on, publishing is uploading one `.md` file or project folder into the
+right `content/` subdirectory.
 
 ## Files
 
-- `config.php` — site name + content type registry. Add a type here, create
-  the matching `content/<type>/` folder, done.
-- `engine/ContentEngine.php` — scanner, front-matter parser, cache, tag index,
-  related-content scoring.
-- `engine/Markdown.php` — minimal Markdown renderer. For full CommonMark,
-  drop [Parsedown.php](https://github.com/erusev/parsedown) into `engine/` —
-  it's auto-detected, no config change.
-- `inc/` — bootstrap + header/footer/card partials (restyle to match your site).
-- `index.php`, `listing.php`, `item.php`, `tag.php` — the four page types.
-- `content/` — your content. The only directory you touch day-to-day.
+- `config.php`: site name, domain, email, sections and content types.
+- `index.php`, `listing.php`, `item.php`, `search.php`, `contact.php`: the pages.
+- `inc/`: shared header, footer and list layouts (`list-*.php`, picked by a
+  type's `layout`).
+- `css/site.css`, `js/site.js`, `fonts/`: the front end. No CDN or build step.
+- `css/style-*.css`, `css/tool-shell.css`, `js/tool-common.js`: used by the theme
+  demos and web tools, not by the site itself.
+- `engine/`: content scanner, cache and Markdown renderer. To get full
+  CommonMark, drop [Parsedown.php](https://github.com/erusev/parsedown) in here.
+- `content/`: your content, the only directory you touch day to day.
 
 ## SEO / tag interlinking
 
-Tags work across all content types. Every item page shows a "Related content"
-section (scored by shared tags), every card links its tags, and `tag.php`
-is a crawlable hub page — this preserves the internal-linking strategy from
+Tags work across all content types. Every item page links its tags and shows a
+"Related" section (scored by shared tags), and `search.php?tag=X` is a crawlable
+hub page — this preserves the internal-linking strategy from
 the old CMS without any database.
 
 ## Retiring the old CMS

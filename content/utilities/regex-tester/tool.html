@@ -69,7 +69,7 @@
 }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Regex Tester & Debugger","description":"Free online regex tester with live match highlighting, capture group tables, replace preview and a built-in cheat sheet. Runs safely in your browser with backtracking protection.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"ZCOM Studios","url":"https://zcomstudios.com"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Regex Tester & Debugger","description":"Free online regex tester with live match highlighting, capture group tables, replace preview and a built-in cheat sheet. Runs safely in your browser with backtracking protection.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"ZCOM Studios","url":"https://zcom-studios.com"}}
 </script>
 </head>
 <body>
@@ -205,10 +205,10 @@
     var timer = null;
     var lastMatches = [];
 
-    var SAMPLE_TEXT = 'Contact us at support@zcomstudios.com or sales@example.com.\n'
+    var SAMPLE_TEXT = 'Contact us at support@zcom-studios.com or sales@example.com.\n'
         + 'Order #10432 shipped 2026-08-04, order #10433 ships 2026-08-11.\n'
         + 'Server 10.0.0.14 responded in 240ms; server 10.0.0.27 timed out.\n'
-        + 'Visit https://zcomstudios.com/tools for more utilities.';
+        + 'Visit https://zcom-studios.com/tools for more utilities.';
 
     /* Worker source - runs the regex in an isolated thread we can terminate */
     var WORKER_SRC = [

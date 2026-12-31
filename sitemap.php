@@ -4,7 +4,7 @@
 require __DIR__ . '/inc/bootstrap.php';
 header('Content-Type: application/xml; charset=utf-8');
 
-$base = rtrim($CONFIG['site_url'] ?: 'https://zcomstudios.com', '/');
+$base = rtrim($CONFIG['site_url'], '/');
 
 $urls = [];
 $add = function (string $loc, ?string $lastmod = null) use (&$urls) {
