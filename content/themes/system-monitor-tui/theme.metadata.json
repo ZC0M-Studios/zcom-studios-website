@@ -1,7 +1,7 @@
 {
   "description": "Terminal user interface for system monitoring. Classic retro terminal aesthetic with real-time system status and performance metrics.",
   "title": "System Monitor TUI",
-  "thumbnail": "thumb.svg",
+  "thumbnail": "screen.jpg",
   "price": "$25",
   "tags": [
     "themes",

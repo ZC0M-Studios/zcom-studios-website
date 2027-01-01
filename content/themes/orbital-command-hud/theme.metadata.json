@@ -1,7 +1,8 @@
 {
   "description": "Space-based command interface with orbital mechanics visualization. Perfect for space simulation and command center themes.",
   "title": "Orbital Command HUD",
-  "thumbnail": "thumb.svg",
+  "featured": 1,
+  "thumbnail": "screen.jpg",
   "price": "$25",
   "tags": [
     "themes",

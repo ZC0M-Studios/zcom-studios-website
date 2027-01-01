@@ -1,7 +1,8 @@
 {
   "description": "Command center interface with cyan and blue color scheme. Military-style operations dashboard with status displays and tactical overlays.",
   "title": "Cyan Operations Command",
-  "thumbnail": "thumb.svg",
+  "featured": 3,
+  "thumbnail": "screen.jpg",
   "price": "$25",
   "tags": [
     "themes",

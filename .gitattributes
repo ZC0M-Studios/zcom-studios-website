@@ -1,0 +1,10 @@
+# Left out of the upload package (git archive)
+/.claude        export-ignore
+/.gitattributes export-ignore
+/.gitignore     export-ignore
+/README.md      export-ignore
+/meta           export-ignore
+/meta.bat       export-ignore
+/assets         export-ignore
+*.scss          export-ignore
+*.css.map       export-ignore

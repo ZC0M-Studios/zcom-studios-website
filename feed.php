@@ -4,7 +4,7 @@
 require __DIR__ . '/inc/bootstrap.php';
 header('Content-Type: application/rss+xml; charset=utf-8');
 
-$base = rtrim($CONFIG['site_url'] ?: 'https://zcomstudios.com', '/');
+$base = rtrim($CONFIG['site_url'], '/');
 
 $items = [];
 foreach (['blog', 'tutorials', 'prompts'] as $t) {

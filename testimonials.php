@@ -22,14 +22,12 @@ usort($reviews, fn($a, $b) => strcmp($b['date'] ?? '', $a['date'] ?? ''));
 $real = array_values(array_filter($reviews, fn($r) => empty($r['placeholder'])));
 $allSample = $reviews && !$real;
 
-$ratings = array_map(fn($r) => max(1, min(5, (int) ($r['rating'] ?? 5))), $reviews);
-$avg = $ratings ? round(array_sum($ratings) / count($ratings), 1) : 0;
 
 $pageTitle = 'Testimonials';
 $metaDescription = 'Client feedback on ZCOM Studios projects — websites, themes, and tools.';
 if ($allSample || !$reviews) $robots = 'noindex, follow';
 
-$base = rtrim($CONFIG['site_url'] ?: 'https://zcomstudios.com', '/');
+$base = rtrim($CONFIG['site_url'], '/');
 if ($real) {
     $realRatings = array_map(fn($r) => max(1, min(5, (int) ($r['rating'] ?? 5))), $real);
     $structuredData = [[
@@ -54,66 +52,21 @@ if ($real) {
 }
 include __DIR__ . '/inc/header.php';
 
-function zl_stars(int $n): string {
-    $n = max(1, min(5, $n));
-    return str_repeat('★', $n) . str_repeat('☆', 5 - $n);
-}
 ?>
-<?php $crumbs = [['Home', '/index.php'], ['Testimonials', null]];
-include __DIR__ . '/inc/breadcrumbs.php'; ?>
-<header class="zl-page-head">
-    <p class="zl-eyebrow">Client.Feedback — <em><?= sprintf('%02d', count($reviews)) ?> ENTRIES</em></p>
-    <h1 class="zl-page-title">TESTIMONIALS</h1>
-</header>
-
-<?php if ($allSample): ?>
-    <p class="zl-sample-notice">/// SAMPLE CONTENT — these are placeholder entries showing the page layout.
-    Real client feedback will replace them.</p>
-<?php endif; ?>
-
-<?php if (!$reviews): ?>
-    <p class="zl-eyebrow">No feedback on this channel yet.</p>
-<?php else: ?>
-
-<div class="zl-agg" role="group" aria-label="Overall rating">
-    <span class="zl-agg-score"><?= e(number_format($avg, 1)) ?></span>
-    <span class="zl-agg-detail">
-        <span class="zl-stars" aria-hidden="true"><?= zl_stars((int) round($avg)) ?></span>
-        <span class="zl-agg-count">AVERAGE ACROSS <?= count($reviews) ?> PROJECT<?= count($reviews) === 1 ? '' : 'S' ?></span>
-    </span>
-</div>
-
-<div class="zl-reviews">
+<div class="wrap page">
+  <header class="page-head">
+    <h1>Testimonials</h1>
+    <?php if ($allSample): ?><p class="lede">Sample content showing the page layout. Real client feedback will replace it.</p><?php endif; ?>
+  </header>
+  <?php if (!$reviews): ?><p>No feedback yet.</p><?php endif; ?>
+  <ul class="posts">
     <?php foreach ($reviews as $r): ?>
-    <article class="zl-review">
-        <div class="zl-review-top">
-            <span class="zl-stars" aria-label="<?= (int) ($r['rating'] ?? 5) ?> out of 5"><?= zl_stars((int) ($r['rating'] ?? 5)) ?></span>
-            <?php if (!empty($r['placeholder'])): ?><span class="zl-sample-badge">SAMPLE</span><?php endif; ?>
-        </div>
-        <blockquote class="zl-review-quote"><?= e($r['quote'] ?? '') ?></blockquote>
-        <footer class="zl-review-who">
-            <span class="zl-review-author"><?= e($r['author'] ?? 'Anonymous') ?></span>
-            <?php if (!empty($r['role'])): ?><span class="zl-review-role"><?= e($r['role']) ?></span><?php endif; ?>
-            <span class="zl-review-meta">
-                <?php if (!empty($r['project'])): ?><?= e(strtoupper($r['project'])) ?> — <?php endif; ?>
-                <?= e($r['date'] ?? '') ?>
-            </span>
-        </footer>
-    </article>
+    <li class="post"><div>
+      <blockquote><?= e($r['quote'] ?? '') ?></blockquote>
+      <p class="note"><?= !empty($r['placeholder']) ? 'Sample: ' : '' ?><?= e(implode(', ', array_filter([$r['author'] ?? 'Anonymous', $r['role'] ?? '', $r['project'] ?? '']))) ?>. <?= max(1, min(5, (int) ($r['rating'] ?? 5))) ?> out of 5</p>
+    </div></li>
     <?php endforeach; ?>
+  </ul>
+  <a class="btn" href="mailto:<?= e($CONFIG['email']) ?>?subject=Testimonial">Send feedback</a>
 </div>
-<?php endif; ?>
-
-<section class="zl-section">
-    <header class="zl-mark">
-        <h2 class="zl-mark-title">Add.Your.Voice</h2>
-        <span class="zl-mark-rule" aria-hidden="true"></span>
-        <span class="zl-mark-link">FEEDBACK CHANNEL</span>
-    </header>
-    <p class="lede">Worked with me on a project? I'd love to feature your experience here.</p>
-    <div class="actions">
-        <a class="btn-scifi btn-scifi-primary" href="mailto:dev@zcom-studios.com?subject=Testimonial%20for%20ZCOM%20Studios">SEND FEEDBACK</a>
-        <a class="btn-scifi" href="/<?= e(url_list('clients')) ?>">VIEW CLIENT SITES</a>
-    </div>
-</section>
 <?php include __DIR__ . '/inc/footer.php'; ?>

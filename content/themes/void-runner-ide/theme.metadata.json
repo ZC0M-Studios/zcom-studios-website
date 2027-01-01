@@ -1,7 +1,8 @@
 {
   "description": "Integrated development environment with dark, immersive aesthetic. Cyberpunk-inspired code editor interface with glowing elements.",
   "title": "Void Runner IDE",
-  "thumbnail": "thumb.svg",
+  "featured": 2,
+  "thumbnail": "screen.jpg",
   "price": "$25",
   "tags": [
     "themes",
